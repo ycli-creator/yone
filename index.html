@@ -5,55 +5,310 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yone</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
-<body>
-  <div class="page">
-    <div class="bar">
-      <a class="brand" href="index.html">Yone</a>
+<body data-page="home">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="brand" href="index.html">Yone</a>
+    <nav class="jump" aria-label="On this page">
+      <a href="#works" data-i="navWorks">作品</a>
+      <a href="#motion" data-i="navMotion">影像</a>
+      <a href="#stills" data-i="navStills">静帧</a>
+      <a href="#index" data-i="navIndex">索引</a>
+      <a href="#about" data-i="navAbout">关于</a>
+    </nav>
+    <div class="bar-end">
+      <time class="clock"></time>
       <div class="lang">
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
+  </header>
 
-    <header class="hero">
-      <h1 class="name">Yone</h1>
+  <main>
+    <section class="hero">
       <p class="role" data-i="role">交互 / 视觉 / 动效</p>
-      <p class="bio" data-i="bio">做界面时先问手感对不对。装饰可以后加，判断必须先在。</p>
-    </header>
+      <h1 class="name">Yone</h1>
+      <p class="bio" data-zh="做界面时先问手感对不对。装饰可以后加，判断必须先在。" data-en="I start with how a thing feels in the hand. Decoration can wait.">做界面时先问手感对不对。装饰可以后加，判断必须先在。</p>
+      <p class="cue"><span data-i="cue">继续往下</span><i></i></p>
+    </section>
 
-    <nav class="portals" aria-label="Works">
-      <a class="portal" data-key="resume" href="resume.html">
-        <div class="portal-head">
+    <section class="manifest" aria-label="Notes">
+      <div class="manifest-pin">
+        <p class="line" data-zh="手感先于装饰。" data-en="Feel comes before decoration.">手感先于装饰。</p>
+        <p class="line" data-zh="进出走同一条路。" data-en="In and out share one path.">进出走同一条路。</p>
+        <p class="line" data-zh="按下立刻有回声。" data-en="A press should answer at once.">按下立刻有回声。</p>
+        <p class="line" data-zh="空白也是内容。" data-en="Empty space is still content.">空白也是内容。</p>
+        <p class="line" data-zh="动，是为了让人更清楚。" data-en="Motion exists to make things clearer.">动，是为了让人更清楚。</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="works">
+      <div class="chapter-head">
+        <p class="kicker" data-i="worksKicker">选件</p>
+        <h2 data-zh="先把房间留好。" data-en="The rooms come first.">先把房间留好。</h2>
+        <p class="chapter-lead" data-zh="作品文件还没进来。每一张都是留给后面的位置，先把间距、重量和进出做完。" data-en="The files are not here yet. Each card is a reserved room — spacing, weight and motion first.">作品文件还没进来。每一张都是留给后面的位置，先把间距、重量和进出做完。</p>
+      </div>
+      <div class="works-grid">
+        <a class="work work--tall tone-clay" href="stills.html">
+          <div class="work-stage"><span class="work-glyph">纸</span></div>
+          <div class="work-meta">
+            <h3 data-zh="纸上系统" data-en="Paper system">纸上系统</h3>
+            <span data-zh="静帧 · 占位" data-en="Still · reserved">静帧 · 占位</span>
+          </div>
+        </a>
+        <a class="work tone-ash" href="stills.html">
+          <div class="work-stage"><span class="work-glyph">界</span></div>
+          <div class="work-meta">
+            <h3 data-zh="未命名界面" data-en="Untitled interface">未命名界面</h3>
+            <span data-zh="静帧 · 占位" data-en="Still · reserved">静帧 · 占位</span>
+          </div>
+        </a>
+        <a class="work tone-slate" href="video.html">
+          <div class="work-stage"><span class="work-glyph">夜</span><i class="playhead"></i></div>
+          <div class="work-meta">
+            <h3 data-zh="夜间通勤" data-en="Night commute">夜间通勤</h3>
+            <span data-zh="影像 · 占位" data-en="Motion · reserved">影像 · 占位</span>
+          </div>
+        </a>
+        <a class="work tone-dusk" href="stills.html">
+          <div class="work-stage"><span class="work-glyph">折</span></div>
+          <div class="work-meta">
+            <h3 data-zh="折叠菜单" data-en="Folded menu">折叠菜单</h3>
+            <span data-zh="静帧 · 占位" data-en="Still · reserved">静帧 · 占位</span>
+          </div>
+        </a>
+        <a class="work work--wide tone-ink" href="video.html">
+          <div class="work-stage"><span class="work-glyph">轴</span><i class="playhead"></i></div>
+          <div class="work-meta">
+            <h3 data-zh="时间轴草稿" data-en="Timeline draft">时间轴草稿</h3>
+            <span data-zh="影像 · 占位" data-en="Motion · reserved">影像 · 占位</span>
+          </div>
+        </a>
+        <a class="work tone-clay" href="stills.html">
+          <div class="work-stage"><span class="work-glyph">玻</span></div>
+          <div class="work-meta">
+            <h3 data-zh="玻璃上的字" data-en="Type on glass">玻璃上的字</h3>
+            <span data-zh="静帧 · 占位" data-en="Still · reserved">静帧 · 占位</span>
+          </div>
+        </a>
+        <a class="work tone-slate" href="video.html">
+          <div class="work-stage"><span class="work-glyph">按</span><i class="playhead"></i></div>
+          <div class="work-meta">
+            <h3 data-zh="一次按压" data-en="A press">一次按压</h3>
+            <span data-zh="影像 · 占位" data-en="Motion · reserved">影像 · 占位</span>
+          </div>
+        </a>
+        <a class="work tone-ash" href="stills.html">
+          <div class="work-stage"><span class="work-glyph">空</span></div>
+          <div class="work-meta">
+            <h3 data-zh="空白海报" data-en="Empty poster">空白海报</h3>
+            <span data-zh="静帧 · 占位" data-en="Still · reserved">静帧 · 占位</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="reel-wrap" id="motion">
+      <div class="reel-pin">
+        <div class="chapter-head chapter-head--row">
+          <div>
+            <p class="kicker" data-i="reelKicker">影像带</p>
+            <h2 data-zh="会动的东西横着走。" data-en="Things that move, sideways.">会动的东西横着走。</h2>
+          </div>
+          <a class="text-link" href="video.html" data-i="reelMore">进入影像页</a>
+        </div>
+        <div class="reel-track">
+          <a class="reel-card" href="video.html">
+            <div class="reel-stage tone-slate"><span>滚</span><i class="playhead"></i></div>
+            <h3 data-zh="滚动里的句子" data-en="Sentence in a scroll">滚动里的句子</h3>
+            <p data-zh="字跟着滚，停在该停的地方。" data-en="Type rides the scroll and stops where it should.">字跟着滚，停在该停的地方。</p>
+          </a>
+          <a class="reel-card" href="video.html">
+            <div class="reel-stage tone-ink"><span>势</span><i class="playhead"></i></div>
+            <h3 data-zh="手势笔记" data-en="Gesture notes">手势笔记</h3>
+            <p data-zh="按下、拖、松手，三条路径。" data-en="Press, drag, release — three paths.">按下、拖、松手，三条路径。</p>
+          </a>
+          <a class="reel-card" href="video.html">
+            <div class="reel-stage tone-dusk"><span>冷</span><i class="playhead"></i></div>
+            <h3 data-zh="冷光" data-en="Cold light">冷光</h3>
+            <p data-zh="一层很慢的亮度，像屏幕自己在呼吸。" data-en="A slow brightness, like a screen breathing.">一层很慢的亮度，像屏幕自己在呼吸。</p>
+          </a>
+          <a class="reel-card" href="video.html">
+            <div class="reel-stage tone-clay"><span>帧</span><i class="playhead"></i></div>
+            <h3 data-zh="未冲洗的帧" data-en="Unwashed frame">未冲洗的帧</h3>
+            <p data-zh="先留下时间码，后放成片。" data-en="Timecode first. The cut comes later.">先留下时间码，后放成片。</p>
+          </a>
+          <a class="reel-card" href="video.html">
+            <div class="reel-stage tone-ash"><span>桌</span><i class="playhead"></i></div>
+            <h3 data-zh="桌面残留" data-en="Desk residue">桌面残留</h3>
+            <p data-zh="关掉软件之后还在桌上的东西。" data-en="What stays on the desk after the file is closed.">关掉软件之后还在桌上的东西。</p>
+          </a>
+          <a class="reel-card" href="video.html">
+            <div class="reel-stage tone-slate"><span>静</span><i class="playhead"></i></div>
+            <h3 data-zh="静音界面" data-en="Mute UI">静音界面</h3>
+            <p data-zh="没有声音时，动效要自己把节奏说完。" data-en="With the sound off, motion has to keep the beat.">没有声音时，动效要自己把节奏说完。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="stills">
+      <div class="chapter-head">
+        <p class="kicker" data-i="stillsKicker">静帧场</p>
+        <h2 data-zh="停住的帧排成一片。" data-en="Frames that stay, laid out.">停住的帧排成一片。</h2>
+        <p class="chapter-lead" data-zh="界面、海报、一张被裁过的屏幕。现在先用字占位置。" data-en="Interfaces, posters, a cropped screen. Type holds the seat for now.">界面、海报、一张被裁过的屏幕。现在先用字占位置。</p>
+      </div>
+      <div class="stills-field">
+        <a class="still still--a tone-clay" href="stills.html"><b>甲</b><span data-zh="封面草稿" data-en="Cover draft">封面草稿</span></a>
+        <a class="still still--b tone-ash" href="stills.html"><b>乙</b><span data-zh="图标一列" data-en="A row of icons">图标一列</span></a>
+        <a class="still still--c tone-dusk" href="stills.html"><b>丙</b><span data-zh="夜间模式" data-en="Night mode">夜间模式</span></a>
+        <a class="still still--d tone-slate" href="stills.html"><b>丁</b><span data-zh="车票" data-en="Ticket">车票</span></a>
+        <a class="still still--e tone-ink" href="stills.html"><b>戊</b><span data-zh="目录页" data-en="Contents">目录页</span></a>
+        <a class="still still--f tone-clay" href="stills.html"><b>己</b><span data-zh="残页" data-en="A torn page">残页</span></a>
+        <a class="still still--g tone-ash" href="stills.html"><b>庚</b><span data-zh="标签" data-en="Label">标签</span></a>
+        <a class="still still--h tone-dusk" href="stills.html"><b>辛</b><span data-zh="窗" data-en="Window">窗</span></a>
+        <a class="still still--i tone-slate" href="stills.html"><b>壬</b><span data-zh="未命名-09" data-en="Untitled-09">未命名-09</span></a>
+      </div>
+      <a class="text-link chapter-more" href="stills.html" data-i="stillsMore">进入静帧页</a>
+    </section>
+
+    <section class="doors" aria-label="Entries">
+      <a class="door" href="resume.html">
+        <div class="door-head">
           <h2 data-i="resume">简历</h2>
           <p data-i="resumeHint">经历与联系</p>
         </div>
-        <div class="preview"><div class="preview-inner"></div></div>
+        <div class="door-preview tone-clay"></div>
       </a>
-      <a class="portal" data-key="video" href="video.html">
-        <div class="portal-head">
+      <a class="door" href="video.html">
+        <div class="door-head">
           <h2 data-i="video">影像</h2>
           <p data-i="videoHint">视频与时间轴</p>
         </div>
-        <div class="preview"><div class="preview-inner"></div></div>
+        <div class="door-preview tone-slate"></div>
       </a>
-      <a class="portal" data-key="stills" href="stills.html">
-        <div class="portal-head">
+      <a class="door" href="stills.html">
+        <div class="door-head">
           <h2 data-i="stills">静帧</h2>
           <p data-i="stillsHint">界面与平面</p>
         </div>
-        <div class="preview"><div class="preview-inner"></div></div>
+        <div class="door-preview tone-dusk"></div>
       </a>
-    </nav>
+    </section>
 
-    <footer class="site">
-      <span data-i="foot">内容稍后放入。动效先可用。</span>
-      <span>2026</span>
-    </footer>
-  </div>
+    <section class="index-wrap" id="index">
+      <div class="chapter-head">
+        <p class="kicker" data-i="indexKicker">索引</p>
+        <h2 data-zh="所有会放进来的东西。" data-en="Everything that will land here.">所有会放进来的东西。</h2>
+      </div>
+      <div class="index-list">
+        <a class="index-row" href="stills.html" data-mark="纸" data-tone="#cfc6ba">
+          <span class="index-title" data-zh="纸上系统" data-en="Paper system">纸上系统</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="stills.html" data-mark="界" data-tone="#c9cdc8">
+          <span class="index-title" data-zh="未命名界面" data-en="Untitled interface">未命名界面</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="video.html" data-mark="夜" data-tone="#b8c0c6">
+          <span class="index-title" data-zh="夜间通勤" data-en="Night commute">夜间通勤</span>
+          <span class="index-kind" data-zh="影像" data-en="Motion">影像</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="stills.html" data-mark="折" data-tone="#b7b3ad">
+          <span class="index-title" data-zh="折叠菜单" data-en="Folded menu">折叠菜单</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2025</span>
+        </a>
+        <a class="index-row" href="video.html" data-mark="轴" data-tone="#1a1a1a">
+          <span class="index-title" data-zh="时间轴草稿" data-en="Timeline draft">时间轴草稿</span>
+          <span class="index-kind" data-zh="影像" data-en="Motion">影像</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="stills.html" data-mark="玻" data-tone="#cfc6ba">
+          <span class="index-title" data-zh="玻璃上的字" data-en="Type on glass">玻璃上的字</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2025</span>
+        </a>
+        <a class="index-row" href="video.html" data-mark="按" data-tone="#b8c0c6">
+          <span class="index-title" data-zh="一次按压" data-en="A press">一次按压</span>
+          <span class="index-kind" data-zh="影像" data-en="Motion">影像</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="stills.html" data-mark="空" data-tone="#c9cdc8">
+          <span class="index-title" data-zh="空白海报" data-en="Empty poster">空白海报</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2024</span>
+        </a>
+        <a class="index-row" href="video.html" data-mark="滚" data-tone="#b8c0c6">
+          <span class="index-title" data-zh="滚动里的句子" data-en="Sentence in a scroll">滚动里的句子</span>
+          <span class="index-kind" data-zh="影像" data-en="Motion">影像</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="video.html" data-mark="势" data-tone="#1a1a1a">
+          <span class="index-title" data-zh="手势笔记" data-en="Gesture notes">手势笔记</span>
+          <span class="index-kind" data-zh="影像" data-en="Motion">影像</span>
+          <span class="index-year">2025</span>
+        </a>
+        <a class="index-row" href="video.html" data-mark="冷" data-tone="#b7b3ad">
+          <span class="index-title" data-zh="冷光" data-en="Cold light">冷光</span>
+          <span class="index-kind" data-zh="影像" data-en="Motion">影像</span>
+          <span class="index-year">2025</span>
+        </a>
+        <a class="index-row" href="stills.html" data-mark="甲" data-tone="#cfc6ba">
+          <span class="index-title" data-zh="封面草稿" data-en="Cover draft">封面草稿</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2024</span>
+        </a>
+        <a class="index-row" href="resume.html" data-mark="历" data-tone="#d8d4cb">
+          <span class="index-title" data-zh="简历正文" data-en="Resume body">简历正文</span>
+          <span class="index-kind" data-zh="简历" data-en="Resume">简历</span>
+          <span class="index-year">2026</span>
+        </a>
+        <a class="index-row" href="stills.html" data-mark="壬" data-tone="#b8c0c6">
+          <span class="index-title" data-zh="未命名-09" data-en="Untitled-09">未命名-09</span>
+          <span class="index-kind" data-zh="静帧" data-en="Still">静帧</span>
+          <span class="index-year">2026</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="kicker" data-i="aboutKicker">现在</p>
+      <h2 data-zh="正在把 2027 的作品集搭起来。" data-en="Building the 2027 book.">正在把 2027 的作品集搭起来。</h2>
+      <div class="about-grid">
+        <p data-zh="Yone。做交互、视觉和动效。这一页先把滚动、进出和手感做完整；图片和视频你稍后放进来，格子已经留好。" data-en="Yone. Interaction, visual and motion. This page finishes the scroll, the doors and the hand-feel first. Pictures and films come later — the rooms are already here.">Yone。做交互、视觉和动效。这一页先把滚动、进出和手感做完整；图片和视频你稍后放进来，格子已经留好。</p>
+        <p data-zh="主页像一条长走廊：宣言停住、影像横着走、静帧铺开、索引可以一直往下。三个入口分别通向简历、影像和静帧。" data-en="The home is a long corridor: a pinned statement, a sideways reel, a field of stills, an index that keeps going. Three doors lead to resume, motion and stills.">主页像一条长走廊：宣言停住、影像横着走、静帧铺开、索引可以一直往下。三个入口分别通向简历、影像和静帧。</p>
+        <p data-zh="Skills 目录还在 Works-2026。秋招表是另一份私有页，不会出现在这里。" data-en="The skills index still lives on Works-2026. The campus tracker is a separate private page and will not appear here.">Skills 目录还在 Works-2026。秋招表是另一份私有页，不会出现在这里。</p>
+      </div>
+      <div class="about-actions">
+        <button type="button" class="copy" data-copy="Yone — contact coming">
+          <span data-i="copy">复制联系占位</span>
+        </button>
+        <a class="text-link" href="resume.html" data-i="toResume">看简历页</a>
+        <a class="text-link" href="https://ycli-creator.github.io/Works-2026/" target="_blank" rel="noreferrer">Works-2026</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span data-i="foot">内容稍后放入。结构和动效先完整。</span>
+    <span>2026</span>
+  </footer>
+
+  <div class="index-preview" aria-hidden="true"><span></span></div>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
