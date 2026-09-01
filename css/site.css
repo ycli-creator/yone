@@ -1,0 +1,218 @@
+:root {
+  --paper: #f3f3ef;
+  --ink: #111111;
+  --mute: #6b6b66;
+  --line: #d5d5ce;
+  --soft: #e9e9e3;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--paper); }
+body {
+  min-height: 100vh;
+  font-family: "Satoshi", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.page {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 80px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.brand {
+  font-family: "Cabinet Grotesk", "Satoshi", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 15px;
+}
+
+.lang {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.lang button[aria-pressed="true"] { color: var(--ink); }
+
+.hero {
+  padding: 18vh 0 8vh;
+}
+
+h1.name {
+  margin: 0;
+  font-family: "Cabinet Grotesk", "Satoshi", sans-serif;
+  font-weight: 800;
+  font-size: clamp(4.6rem, 16vw, 11.5rem);
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+}
+
+.role {
+  margin: 22px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.bio {
+  max-width: 28ch;
+  margin: 18px 0 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.portals { margin-top: 14vh; border-top: 1px solid var(--line); }
+
+.portal {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+}
+
+.portal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 0 22px;
+}
+
+.portal h2 {
+  margin: 0;
+  font-family: "Cabinet Grotesk", "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.portal p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.preview {
+  height: 0;
+  overflow: hidden;
+}
+.preview-inner {
+  height: 88px;
+  margin: 0 0 18px;
+  background: var(--soft);
+}
+
+.portal[data-key="resume"] .preview-inner { background: #d8d4cb; }
+.portal[data-key="video"] .preview-inner { background: #c7ced4; }
+.portal[data-key="stills"] .preview-inner { background: #d3ccc2; }
+
+.inner {
+  padding: 12vh 0 0;
+  max-width: 720px;
+}
+
+.kicker {
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.inner h1 {
+  margin: 0;
+  font-family: "Cabinet Grotesk", "Satoshi", sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.2rem, 10vw, 6.4rem);
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+.inner .lead {
+  max-width: 34ch;
+  margin: 22px 0 0;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+
+.placeholder {
+  display: grid;
+  gap: 12px;
+  margin-top: 56px;
+}
+
+.ph {
+  min-height: 180px;
+  background: var(--soft);
+  display: grid;
+  align-content: end;
+  padding: 16px 18px;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.ph:nth-child(2) { min-height: 240px; background: #e3e3dd; }
+.ph:nth-child(3) { min-height: 160px; background: #dad7cf; }
+
+footer.site {
+  margin-top: 18vh;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.back:hover { color: var(--ink); }
+
+@media (max-width: 720px) {
+  .page { width: calc(100% - 32px); }
+  .hero { padding: 14vh 0 6vh; }
+  .portal-head { flex-direction: column; gap: 8px; }
+  .portals { margin-top: 10vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview { height: auto; }
+  .preview-inner { margin-top: 0; }
+}
+
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease);
+}
