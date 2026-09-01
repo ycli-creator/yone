@@ -60,7 +60,7 @@ button {
 .lang button[aria-pressed="true"] { color: var(--ink); }
 
 .hero {
-  padding: 18vh 0 8vh;
+  padding: 10vh 0 5vh;
 }
 
 h1.name {
@@ -88,7 +88,7 @@ h1.name {
   line-height: 1.3;
 }
 
-.portals { margin-top: 14vh; border-top: 1px solid var(--line); }
+.portals { margin-top: 8vh; border-top: 1px solid var(--line); }
 
 .portal {
   display: block;
