@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yone · AE 文字</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script src="js/mark.js"></script>
+</head>
+<body data-page="studio">
+  <header class="bar">
+    <a class="brand back" href="index.html">回主页</a>
+    <div class="bar-end">
+      <div class="mark-pick">
+        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="标记色">
+          <i class="mark-dot"></i>
+        </button>
+        <div class="mark-menu" id="mark-menu" role="listbox" hidden>
+          <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
+          <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
+          <button type="button" role="option" data-swatch="moss" aria-label="Moss"></button>
+          <button type="button" role="option" data-swatch="lake" aria-label="Lake"></button>
+          <button type="button" role="option" data-swatch="iris" aria-label="Iris"></button>
+          <button type="button" role="option" data-swatch="ink" aria-label="Ink"></button>
+        </div>
+      </div>
+      <time class="clock"></time>
+      <div class="lang">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio">
+    <header class="studio-head">
+      <p class="kicker">AE 文字</p>
+      <h1>四条路径，挑一条上首页。</h1>
+      <p>都在循环。点卡片会记住你的选择，回头跟我说编号即可。</p>
+    </header>
+    <div class="studio-grid">
+      <article class="studio-card" data-ae="wipe">
+        <p class="kicker">01 / 色块擦出</p>
+        <h2>Block wipe</h2>
+        <p class="note">色块从左长出来，字被它带着出现。最像你给的 Building。</p>
+        <div class="studio-stage" data-stage="wipe"></div>
+      </article>
+      <article class="studio-card" data-ae="rise">
+        <p class="kicker">02 / 字盒上滑</p>
+        <h2>Masked rise</h2>
+        <p class="note">每个字关在盒子里，从下面滑上来。AE 文字动画器最常见的一条。</p>
+        <div class="studio-stage" data-stage="rise"></div>
+      </article>
+      <article class="studio-card" data-ae="track">
+        <p class="kicker">03 / 字距收束</p>
+        <h2>Tracking collapse</h2>
+        <p class="note">字距先拉开并带一层雾，再收到位。片头、片名常用。</p>
+        <div class="studio-stage" data-stage="track"></div>
+      </article>
+      <article class="studio-card" data-ae="spin">
+        <p class="kicker">04 / 翻转切入</p>
+        <h2>Rotate X</h2>
+        <p class="note">沿底边翻进来，像三维文字动画器。比弹跳更硬、更片头。</p>
+        <div class="studio-stage" data-stage="spin"></div>
+      </article>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/ae.js"></script>
+</body>
+</html>

@@ -10,12 +10,41 @@
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css" />
+  <script src="js/mark.js"></script>
 </head>
 <body data-page="resume">
-  <div class="progress" aria-hidden="true"></div>
+  <aside class="ruler" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="progressLabel" aria-label="浏览进度">
+    <div class="ruler-rail">
+      <i class="ruler-minor"></i>
+      <i class="ruler-major"></i>
+    </div>
+    <div class="ruler-needle">
+      <i class="ruler-arrow"></i>
+      <i class="ruler-line"></i>
+    </div>
+  </aside>
   <header class="bar">
-    <a class="brand back" href="index.html" data-i="back">回主页</a>
+    <a class="brand" href="index.html" data-door="home">Yone</a>
+    <nav class="jump" aria-label="Site">
+      <a href="index.html#about" data-door="about" data-i="navAbout">关于</a>
+      <a href="index.html#work" data-door="work" data-i="navWork">作品</a>
+      <a href="index.html#skills" data-door="skills" data-i="navSkills">技能</a>
+      <a href="index.html#contact" data-door="contact" data-i="navContact">联系</a>
+    </nav>
     <div class="bar-end">
+      <div class="mark-pick">
+        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
+          <i class="mark-dot"></i>
+        </button>
+        <div class="mark-menu" id="mark-menu" role="listbox" hidden>
+          <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
+          <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
+          <button type="button" role="option" data-swatch="moss" aria-label="Moss"></button>
+          <button type="button" role="option" data-swatch="lake" aria-label="Lake"></button>
+          <button type="button" role="option" data-swatch="iris" aria-label="Iris"></button>
+          <button type="button" role="option" data-swatch="ink" aria-label="Ink"></button>
+        </div>
+      </div>
       <time class="clock"></time>
       <div class="lang">
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
@@ -24,63 +53,205 @@
     </div>
   </header>
 
-  <article class="page-inner">
-    <header class="inner-hero">
-      <p class="kicker" data-i="resumeKicker">简历</p>
-      <h1 data-i="resumeTitle">经历</h1>
-      <p class="lead" data-i="resumeLead">实习、项目和联系方式会写在这条时间轴上。现在先把年份和进出留好。</p>
-    </header>
+  <article class="page-inner cv-page">
+    <p class="kicker" data-i="resumeKicker">简历</p>
 
-    <div class="timeline">
-      <div class="time-row">
-        <b>2023</b>
-        <div>
-          <h3 data-i="y2023t">学校</h3>
-          <p data-i="y2023d">占位。课程、工作室或竞赛之后补上。</p>
+    <div class="cv">
+      <aside class="cv-side">
+        <div class="cv-id">
+          <figure class="cv-photo-wrap">
+            <div class="cv-photo">
+              <img src="img/resume/yone.png" alt="李永超" width="300" height="447" />
+            </div>
+          </figure>
+          <p class="cv-nick">YONE</p>
+          <ul class="cv-contact">
+            <li>
+              <img src="img/resume/icon-pin.svg" alt="" width="14" height="14" />
+              <span data-zh="河南 濮阳" data-en="Puyang, Henan">河南 濮阳</span>
+            </li>
+            <li>
+              <img src="img/resume/icon-mail.svg" alt="" width="14" height="14" />
+              <a href="mailto:liyc592@nenu.edu.cn">liyc592@nenu.edu.cn</a>
+            </li>
+            <li>
+              <img src="img/resume/icon-phone.svg" alt="" width="14" height="14" />
+              <a href="tel:17639375175">17639375175</a>
+            </li>
+            <li>
+              <img src="img/resume/icon-cake.svg" alt="" width="14" height="14" />
+              <span>2000.07.25</span>
+            </li>
+          </ul>
         </div>
-      </div>
-      <div class="time-row">
-        <b>2024</b>
-        <div>
-          <h3 data-i="y2024t">练习</h3>
-          <p data-i="y2024d">占位。独立练习和一次还没放进来的展览。</p>
-        </div>
-      </div>
-      <div class="time-row">
-        <b>2025</b>
-        <div>
-          <h3 data-i="y2025t">实习</h3>
-          <p data-i="y2025d">占位。公司名、组和做了什么，等简历来了再写。</p>
-        </div>
-      </div>
-      <div class="time-row">
-        <b>2026</b>
-        <div>
-          <h3 data-i="y2026t">作品集</h3>
-          <p data-i="y2026d">正在搭这一站。结构和动效先完整。</p>
-        </div>
-      </div>
-      <div class="time-row">
-        <b>2027</b>
-        <div>
-          <h3 data-i="y2027t">秋招</h3>
-          <p data-i="y2027d">面向 2027 届。投递进度在另一份私有页。</p>
-        </div>
-      </div>
-    </div>
 
-    <div class="skill-list">
-      <p class="kicker" data-zh="会做的事" data-en="What I work with">会做的事</p>
-      <div class="skill-row"><strong data-i="sk1">交互</strong><span data-i="sk1d">路径、反馈、打断</span></div>
-      <div class="skill-row"><strong data-i="sk2">视觉</strong><span data-i="sk2d">字重、留白、材料</span></div>
-      <div class="skill-row"><strong data-i="sk3">动效</strong><span data-i="sk3d">时间轴、手感、滚动</span></div>
-      <div class="skill-row"><strong data-i="sk4">界面</strong><span data-i="sk4d">系统、状态、边界</span></div>
+        <section class="cv-sec cv-sec-skills">
+          <header class="cv-label">
+            <h2 data-zh="_相关技能" data-en="_Skills">_相关技能</h2>
+            <p class="cv-en">
+              skills
+              <img class="cv-scribble" src="img/resume/scribble-skills.svg" alt="" width="21" height="4" />
+            </p>
+          </header>
+          <ul class="cv-bars">
+            <li>
+              <span>Figma</span>
+              <i class="cv-bar" style="--p:94%"><i></i></i>
+            </li>
+            <li>
+              <span>Illustrator</span>
+              <i class="cv-bar" style="--p:84%"><i></i></i>
+            </li>
+            <li>
+              <span>Photoshop</span>
+              <i class="cv-bar" style="--p:66%"><i></i></i>
+            </li>
+            <li>
+              <span>After Effects</span>
+              <i class="cv-bar" style="--p:62%"><i></i></i>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-sec cv-sec-edu">
+          <header class="cv-label">
+            <h2 data-zh="_教育" data-en="_Education">_教育</h2>
+            <p class="cv-en">
+              EDucation
+              <img class="cv-scribble" src="img/resume/scribble-edu.svg" alt="" width="25" height="4" />
+            </p>
+          </header>
+          <ol class="cv-edu">
+            <li>
+              <time>2024.9 - 2027.6</time>
+              <p>
+                <strong data-zh="东北师范大学" data-en="Northeast Normal University">东北师范大学</strong>
+                <em>211</em>
+              </p>
+              <span data-zh="硕士研究生 - 设计" data-en="M.A. Design">硕士研究生 - 设计</span>
+            </li>
+            <li>
+              <time>2020.9 - 2024.6</time>
+              <p>
+                <strong data-zh="东北师范大学" data-en="Northeast Normal University">东北师范大学</strong>
+                <em>211</em>
+              </p>
+              <span data-zh="本科 - 视觉传达设计" data-en="B.A. Visual Communication">本科 - 视觉传达设计</span>
+            </li>
+          </ol>
+        </section>
+      </aside>
+
+      <div class="cv-main">
+        <header class="cv-who">
+          <h1 class="cv-name">
+            <b>李</b>
+            <strong>永超</strong>
+            <i>li</i>
+            <em>yongchao</em>
+          </h1>
+          <p class="cv-role">UI/UX Designer</p>
+        </header>
+
+        <section class="cv-sec cv-sec-me">
+          <header class="cv-label cv-label-me">
+            <img class="cv-doodle cv-doodle-smile" src="img/resume/smiley.svg" alt="" width="35" height="35" />
+            <h2 data-zh="_我" data-en="_Me">_我</h2>
+            <p class="cv-en">
+              Myself
+              <img class="cv-scribble" src="img/resume/scribble-myself.svg" alt="" width="41" height="5" />
+            </p>
+          </header>
+          <div class="cv-copy">
+            <p data-zh="我的优势：" data-en="What I bring:">我的优势：</p>
+            <p data-zh="本人性格开朗、心态好、抗压能力强；熟知 UI 设计规范，了解 Apple Design、Material Design、Fluent UI 等应用规范，熟知组件使用；积极拥抱 AI。" data-en="I stay even under pressure and I like working with people. I know Apple Design, Material Design and Fluent UI, and I use their component systems. I also work with AI tools.">本人性格开朗、心态好、抗压能力强；熟知 UI 设计规范，了解 Apple Design、Material Design、Fluent UI 等应用规范，熟知组件使用；积极拥抱 AI。</p>
+            <p data-zh="能够遵守设计规范、使用组件库等独立制作 UI 界面；能够使用 DevTools 验收设计稿，使用 Codex、Cursor 进行 D2C 像素级还原。" data-en="I can ship an interface from a system and a component library on my own. I check design in DevTools and use Codex and Cursor for pixel-level design to code.">能够遵守设计规范、使用组件库等独立制作 UI 界面；能够使用 DevTools 验收设计稿，使用 Codex、Cursor 进行 D2C 像素级还原。</p>
+            <p data-zh="基础设计能力：版式设计、海报设计、视频剪辑、手绘。" data-en="Base craft: layout, posters, video edit, drawing.">基础设计能力：版式设计、海报设计、视频剪辑、手绘。</p>
+          </div>
+
+          <p class="cv-sub" data-zh="我的一些其他经历：" data-en="A few other notes:">我的一些其他经历：</p>
+          <ul class="cv-notes">
+            <li>
+              <time>2024.9 - current</time>
+              <strong data-zh="设计专业班长" data-en="Design class monitor">设计专业班长</strong>
+              <span data-zh="班级工作上传下达，日常琐事" data-en="Class notes and daily errands">班级工作上传下达，日常琐事</span>
+            </li>
+            <li>
+              <time>2022.9 - 2024.6</time>
+              <strong data-zh="学校社团部长" data-en="School club lead">学校社团部长</strong>
+              <span data-zh="举办多次百人左右活动，强化组织力" data-en="Ran several events of about 100 people">举办多次百人左右活动，强化组织力</span>
+            </li>
+            <li>
+              <time>2025.6</time>
+              <strong data-zh="华灿奖国二" data-en="Huacan Award, national 2nd">华灿奖国二</strong>
+              <span data-zh="UI设计 -《搭伙 · 运动校园》" data-en='UI: "搭伙 · 运动校园"'>UI设计 -《搭伙 · 运动校园》</span>
+            </li>
+            <li>
+              <time>2022.3</time>
+              <strong data-zh="华灿奖国优" data-en="Huacan Award, national excellence">华灿奖国优</strong>
+              <span data-zh="IP设计 -《荆楚文化漆器》" data-en='IP: "荆楚文化漆器"'>IP设计 -《荆楚文化漆器》</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-sec cv-sec-exp">
+          <header class="cv-label cv-label-exp">
+            <h2 data-zh="_实习经历" data-en="_Internships">_实习经历</h2>
+            <p class="cv-en">
+              EXperience
+              <img class="cv-scribble" src="img/resume/scribble-exp.svg" alt="" width="31" height="4" />
+            </p>
+            <img class="cv-doodle cv-doodle-arrow" src="img/resume/arrow.svg" alt="" width="44" height="44" />
+          </header>
+
+          <article class="cv-job">
+            <header>
+              <h3>
+                Converge.ai
+                <small data-zh="（北京坤启无限科技有限公司）" data-en="(Beijing Kunqi Infinite)">（北京坤启无限科技有限公司）</small>
+              </h3>
+              <time>2026.3 - 2026.8</time>
+              <p data-zh="UI/UX 设计实习生" data-en="UI/UX design intern">UI/UX 设计实习生</p>
+            </header>
+            <div class="cv-job-body">
+              <p data-zh="协助 MT 负责公司产品线之一 <b>Combos.fun</b> 的 UI/UX 设计，覆盖 web 端、移动端和日常运营物料。该产品是 Gaming AI agent。" data-en="Helped the MT own <b>Combos.fun</b>, a gaming AI agent. Work covered web, mobile, and daily ops art.">协助 MT 负责公司产品线之一 <b>Combos.fun</b> 的 UI/UX 设计，覆盖 web 端、移动端和日常运营物料。该产品是 Gaming AI agent。</p>
+              <p><b data-zh="设计方向：" data-en="Design:">设计方向：</b></p>
+              <ol>
+                <li data-zh="负责已有功能完善、部分功能 0-1 链路搭建；如素材生成页无限对话流、Discover 页面、意图识别导流链路、移动端愿望卡片等。" data-en="Shipped existing-feature polish and a few 0-to-1 flows: infinite chat on the asset page, Discover, intent-based routing, and the mobile wish card.">负责已有功能完善、部分功能 0-1 链路搭建；如素材生成页无限对话流、Discover 页面、意图识别导流链路、移动端愿望卡片等。</li>
+                <li data-zh="对接 PM、研发、运营，理解需求，把设计稿准确还原落地。" data-en="Worked with PM, engineering and ops so the design landed as drawn.">对接 PM、研发、运营，理解需求，把设计稿准确还原落地。</li>
+                <li data-zh="借助 Codex、Cursor 完成 design to code，像素级还原设计稿。" data-en="Used Codex and Cursor for design-to-code at pixel level.">借助 Codex、Cursor 完成 design to code，像素级还原设计稿。</li>
+                <li data-zh="走查产品，提出改进意见与方案。" data-en="Reviewed the live product and wrote fix proposals.">走查产品，提出改进意见与方案。</li>
+              </ol>
+              <p data-zh="目前该产品已上线 App Store 和 Google Play，仍在继续优化中，欢迎体验。" data-en="The app is on the App Store and Google Play. It is still being refined. Come try it.">目前该产品已上线 App Store 和 Google Play，仍在继续优化中，欢迎体验。</p>
+              <p><b data-zh="产品运营方向：" data-en="Ops:">产品运营方向：</b></p>
+              <ol>
+                <li data-zh="活动 banner、海报设计；例：科隆游戏展宣传海报、运营配图。" data-en="Event banners and posters, including Gamescom art and daily ops images.">活动 banner、海报设计；例：科隆游戏展宣传海报、运营配图。</li>
+                <li data-zh="竞品分析、功能提需，以及新功能全链路设计。" data-en="Competitor notes, feature requests, and full-flow design for new work.">竞品分析、功能提需，以及新功能全链路设计。</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="cv-job">
+            <header>
+              <h3 data-zh="广州广电仲达数字科技有限公司" data-en="Guangzhou GDTV Zhongda Digital">广州广电仲达数字科技有限公司</h3>
+              <time>2025.6 - 2025.9</time>
+              <p data-zh="UI 设计实习生" data-en="UI design intern">UI 设计实习生</p>
+            </header>
+            <div class="cv-job-body">
+              <p data-zh="为期三个月。主要负责公司 web 端界面维护与更新设计。" data-en="A three-month internship. Main work was keeping and updating the company web UI.">为期三个月。主要负责公司 web 端界面维护与更新设计。</p>
+              <p data-zh="其他职责包括日常海报、公众号、宣传册和效果图设计。" data-en="Also made posters, WeChat art, booklets and mockups for daily needs.">其他职责包括日常海报、公众号、宣传册和效果图设计。</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <img class="cv-doodle cv-doodle-spark" src="img/resume/sparkle.svg" alt="" width="35" height="35" />
     </div>
   </article>
 
   <footer class="site">
-    <span data-i="foot">内容稍后放入。结构和动效先完整。</span>
-    <a class="text-link" href="index.html" data-i="back">回主页</a>
+    <span data-zh="东北师范大学 · UI/UX Designer" data-en="Northeast Normal University · UI/UX Designer">东北师范大学 · UI/UX Designer</span>
+    <a class="text-link" href="index.html" data-door="home" data-i="back">回主页</a>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
