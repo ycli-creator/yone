@@ -13,6 +13,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bar: 48px;
   --ruler: 12px;
+  --ruler-shift: 40px;
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +25,7 @@ html {
 }
 body {
   min-height: 100dvh;
-  padding-left: var(--ruler);
+  padding-left: calc(var(--ruler) + var(--ruler-shift));
   font-family: "Satoshi", "PingFang SC", "Hiragino Sans GB", sans-serif;
   background-color: var(--paper);
   background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 0.7px, transparent 0.75px);
@@ -91,10 +92,10 @@ button {
   position: fixed;
   top: 50%;
   bottom: auto;
-  left: 0;
+  left: var(--ruler-shift);
   z-index: 56;
   width: var(--ruler);
-  height: 30svh;
+  height: 15svh;
   transform: translateY(-50%);
   pointer-events: none;
   background: none;
@@ -105,7 +106,7 @@ button {
   filter: grayscale(1);
 }
 .ruler-sub {
-  left: 16px;
+  left: calc(var(--ruler-shift) + 16px);
   height: 0;
   opacity: 0;
   transform: translateY(-50%) scaleY(0.4);
@@ -113,7 +114,7 @@ button {
   transition: height 480ms var(--ease), opacity 320ms var(--ease), transform 480ms var(--ease);
 }
 body.is-room .ruler-sub {
-  height: 36svh;
+  height: 18svh;
   opacity: 1;
   transform: translateY(-50%) scaleY(1);
 }
@@ -237,7 +238,7 @@ body.is-room .ruler-sub {
   justify-content: space-between;
   gap: 20px;
   min-height: var(--bar);
-  padding: 0 28px 0 calc(var(--ruler) + 16px);
+  padding: 0 28px 0 calc(var(--ruler) + var(--ruler-shift) + 16px);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(14px);
 }
@@ -871,8 +872,8 @@ html.is-doored::after {
   position: relative;
   z-index: 1;
   margin: 0;
-  overflow: hidden;
-  background: #111;
+  overflow: visible;
+  background: transparent;
 }
 
 .portrait-plane {
@@ -1122,8 +1123,8 @@ footer.site {
   width: 148px;
 }
 .cv-photo {
-  overflow: hidden;
-  background: #111;
+  overflow: visible;
+  background: transparent;
 }
 .cv-photo img {
   display: block;
@@ -1176,26 +1177,6 @@ footer.site {
   line-height: 1.1;
 }
 .cv-label-me h2 { color: var(--mark); }
-.cv-en {
-  position: relative;
-  display: inline-block;
-  margin: 4px 0 0;
-  font-family: "Cabinet Grotesk", "Satoshi", sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 42%, var(--paper));
-}
-.cv-scribble {
-  position: absolute;
-  left: 42%;
-  top: 6px;
-  width: 58%;
-  height: 5px;
-  opacity: 0.55;
-  pointer-events: none;
-}
 
 .cv-bars {
   list-style: none;
@@ -1369,7 +1350,6 @@ footer.site {
 .cv-notes strong { font-size: 13px; letter-spacing: -0.02em; }
 .cv-notes span { color: var(--mute); }
 
-.cv-label-exp { padding-right: 48px; }
 .cv-doodle {
   display: block;
   pointer-events: none;
@@ -1378,20 +1358,6 @@ footer.site {
   position: absolute;
   left: -42px;
   top: -18px;
-  width: 35px;
-  height: 35px;
-}
-.cv-doodle-arrow {
-  position: absolute;
-  right: 0;
-  top: -6px;
-  width: 44px;
-  height: 44px;
-}
-.cv-doodle-spark {
-  position: absolute;
-  right: 0;
-  bottom: -8px;
   width: 35px;
   height: 35px;
 }
@@ -1632,7 +1598,7 @@ body.is-chamber {
 @media (max-width: 860px) {
   .clock { display: none; }
   .jump { gap: 12px; font-size: 11px; }
-  .bar { padding: 0 18px 0 calc(var(--ruler) + 10px); }
+  .bar { padding: 0 18px 0 calc(var(--ruler) + var(--ruler-shift) + 10px); }
   :root { --ruler: 10px; }
   .ruler-line { width: 8px; }
   .ruler-major { width: 6px; }
@@ -1690,7 +1656,6 @@ body.is-chamber {
   .cv-sec-exp { order: 4; }
   .cv-sec-skills { order: 5; }
   .cv-sec-edu { order: 6; }
-  .cv-doodle-spark { order: 7; position: relative; right: auto; bottom: auto; align-self: end; }
   .cv-photo-wrap { width: 120px; }
   .cv-who { grid-template-columns: 1fr; gap: 16px; }
   .cv-role {
@@ -1716,7 +1681,7 @@ body.is-chamber {
   }
   .craft-track .craft-card { width: min(72vw, 260px); }
   .craft-stage { min-height: 200px; }
-  .ruler-sub { left: 10px; }
+  .ruler-sub { left: calc(var(--ruler-shift) + 10px); }
   .chamber-close { right: 18px; }
   .mini-stack, .icon-field, .micro-stack, .scroll-stack { margin-top: 8vh; }
   .mini-stack { grid-template-columns: 1fr; }
