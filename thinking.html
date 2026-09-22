@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Thinking · Yone</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/thinking.css" />
+  <script src="js/mark.js"></script>
+</head>
+<body data-page="thinking">
+  <a class="skip" href="#experiments">Skip to experiments</a>
+  <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress">
+    <div class="ruler-rail"><i class="ruler-minor"></i><i class="ruler-major"></i></div>
+    <div class="ruler-needle"><i class="ruler-arrow"></i><i class="ruler-line"></i></div>
+  </aside>
+
+  <header class="bar">
+    <a class="brand" href="index.html" data-door="home">Yone</a>
+    <nav class="jump" aria-label="Design thinking sections">
+      <a href="#principles">Principles</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#responsive">Responsive</a>
+      <a href="index.html#work" data-door="work">Work</a>
+    </nav>
+    <div class="bar-end">
+      <div class="mark-pick">
+        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="Mark color"><i class="mark-dot"></i></button>
+        <div class="mark-menu" id="mark-menu" role="listbox" hidden>
+          <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
+          <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
+          <button type="button" role="option" data-swatch="moss" aria-label="Moss"></button>
+          <button type="button" role="option" data-swatch="lake" aria-label="Lake"></button>
+          <button type="button" role="option" data-swatch="iris" aria-label="Iris"></button>
+          <button type="button" role="option" data-swatch="ink" aria-label="Ink"></button>
+        </div>
+      </div>
+      <time class="clock"></time>
+    </div>
+  </header>
+
+  <main class="thinking">
+    <section class="dt-hero" id="top">
+      <h1>Good defaults.<br /><span class="slab">Visible reasons.</span></h1>
+      <p class="dt-lead">UI decisions become useful when people can feel the tradeoff. These experiments expose the variable, the recommendation and the reason behind it.</p>
+      <a class="dt-down" href="#experiments">Try the controls <span>↓</span></a>
+    </section>
+
+    <section class="dt-principles" id="principles">
+      <p class="dt-side-label">Operating principles</p>
+      <div class="dt-principle-list">
+        <article><span>01</span><h2>Clarity before decoration.</h2><p>A visual choice earns its place by improving hierarchy, orientation or feedback.</p></article>
+        <article><span>02</span><h2>Behavior is part of the form.</h2><p>A button is not only a rectangle. It has anticipation, response, recovery and edge states.</p></article>
+        <article><span>03</span><h2>Recommendations need context.</h2><p>There is no universal radius or font size. The useful answer is a range tied to device, density and intent.</p></article>
+      </div>
+    </section>
+
+    <section class="dt-experiments" id="experiments">
+      <header class="dt-section-head">
+        <h2>Move the rule.<br />Watch the system answer.</h2>
+      </header>
+
+      <article class="lab" id="radius-lab">
+        <header class="lab-head">
+          <div><span class="lab-index">01</span><h3>Corner radius</h3></div>
+          <p>Radius changes the perceived speed and character of an action before the label is read.</p>
+          <span class="touch-note">Better with touch</span>
+        </header>
+        <div class="lab-body">
+          <div class="lab-control">
+            <label for="radius-range">Radius <output data-radius-output>14 px</output></label>
+            <input id="radius-range" data-radius type="range" min="0" max="32" value="14" />
+            <div class="range-scale"><span>0</span><span class="recommended-band">Recommended 10–16</span><span>32</span></div>
+            <p class="lab-verdict is-good" data-radius-verdict>Balanced for a medium primary action.</p>
+          </div>
+          <div class="lab-stage radius-stage">
+            <button type="button" class="radius-sample" data-radius-sample>Continue <span>→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="lab" id="type-lab">
+        <header class="lab-head">
+          <div><span class="lab-index">02</span><h3>Type hierarchy</h3></div>
+          <p>Adjust the hierarchy, then switch the typeface without changing the content.</p>
+        </header>
+        <div class="font-switch" role="group" aria-label="Typeface">
+          <button type="button" class="is-on" data-font="satoshi">Satoshi</button>
+          <button type="button" data-font="cabinet">Cabinet</button>
+          <button type="button" data-font="system">System Sans</button>
+          <button type="button" data-font="arial">Arial</button>
+        </div>
+        <div class="lab-body">
+          <div class="lab-control control-stack">
+            <label for="title-size">Title <output data-title-output>48 px</output></label>
+            <input id="title-size" data-title-size type="range" min="28" max="72" value="48" />
+            <p class="control-hint">Desktop recommendation: 40–56 px</p>
+            <label for="body-size">Body <output data-body-output>17 px</output></label>
+            <input id="body-size" data-body-size type="range" min="14" max="22" value="17" />
+            <p class="control-hint">Reading recommendation: 16–18 px</p>
+          </div>
+          <div class="lab-stage type-stage" data-type-stage>
+            <p class="sample-kicker">A useful hierarchy</p>
+            <h4 data-type-title>Make the next action obvious.</h4>
+            <p data-type-body>Hierarchy is not a collection of sizes. It is the order in which a person understands what matters, what supports it and what can wait.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="lab" id="spacing-lab">
+        <header class="lab-head">
+          <div><span class="lab-index">03</span><h3>Spacing rhythm</h3></div>
+          <p>Spacing is a relationship signal. Too little merges groups; too much breaks the sequence.</p>
+          <span class="touch-note">Better with touch</span>
+        </header>
+        <div class="lab-body">
+          <div class="lab-control">
+            <label for="spacing-range">Group gap <output data-spacing-output>24 px</output></label>
+            <input id="spacing-range" data-spacing type="range" min="8" max="64" value="24" />
+            <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 20–32</span><span>64</span></div>
+            <p class="lab-verdict is-good" data-spacing-verdict>Related items still read as one group.</p>
+          </div>
+          <div class="lab-stage spacing-stage" data-spacing-stage>
+            <div><i>A</i><span><b>Morning run</b><small>Today · 07:30</small></span><em>Join</em></div>
+            <div><i>B</i><span><b>Badminton</b><small>Friday · 18:00</small></span><em>Join</em></div>
+            <div><i>C</i><span><b>Night cycling</b><small>Saturday · 20:00</small></span><em>Join</em></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lab" id="contrast-lab">
+        <header class="lab-head">
+          <div><span class="lab-index">04</span><h3>Text contrast</h3></div>
+          <p>Contrast is not a mood slider. It decides whether information remains available to more people.</p>
+        </header>
+        <div class="lab-body">
+          <div class="lab-control">
+            <label for="contrast-range">Ink strength <output data-contrast-output>86%</output></label>
+            <input id="contrast-range" data-contrast type="range" min="20" max="100" value="86" />
+            <p class="contrast-score"><b data-contrast-ratio>12.1:1</b><span data-contrast-grade>AAA for normal text</span></p>
+            <p class="control-hint">Recommended: at least 4.5:1 for normal text.</p>
+          </div>
+          <div class="lab-stage contrast-stage" data-contrast-stage>
+            <p class="sample-kicker">Readable by design</p>
+            <h4>Contrast carries meaning.</h4>
+            <p>Muted does not need to mean unavailable. Secondary copy can stay quiet while remaining readable.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="lab" id="state-lab">
+        <header class="lab-head">
+          <div><span class="lab-index">05</span><h3>Button states</h3></div>
+          <p>A component is complete only when its waiting, pressed and unavailable moments are designed.</p>
+          <span class="touch-note">Try press on mobile</span>
+        </header>
+        <div class="state-switch" role="group" aria-label="Button state">
+          <button type="button" class="is-on" data-button-state="default">Default</button>
+          <button type="button" data-button-state="hover">Hover</button>
+          <button type="button" data-button-state="pressed">Pressed</button>
+          <button type="button" data-button-state="loading">Loading</button>
+          <button type="button" data-button-state="disabled">Disabled</button>
+        </div>
+        <div class="state-stage">
+          <button type="button" class="state-sample" data-state-sample><span data-state-label>Save changes</span><i></i></button>
+          <p data-state-note>Ready, legible and clearly actionable.</p>
+        </div>
+      </article>
+
+      <article class="lab" id="responsive">
+        <header class="lab-head">
+          <div><span class="lab-index">06</span><h3>Responsive priority</h3></div>
+          <p>Responsive design is not shrinking. It is deciding what remains primary when space disappears.</p>
+        </header>
+        <div class="lab-control viewport-control">
+          <label for="viewport-range">Preview width <output data-viewport-output>390 px</output></label>
+          <input id="viewport-range" data-viewport type="range" min="320" max="720" value="390" />
+          <p class="lab-verdict is-good" data-viewport-verdict>Mobile: one action, one column, shorter labels.</p>
+        </div>
+        <div class="viewport-shell">
+          <div class="viewport-frame" data-viewport-frame>
+            <nav><b>Yone</b><span>Work&nbsp;&nbsp; Thinking&nbsp;&nbsp; Contact</span><i>Menu</i></nav>
+            <div class="viewport-copy"><small>Selected work · 04</small><h4>Interfaces built to be understood.</h4><p>Product cases, interaction studies and the reasoning that connects them.</p><button type="button">View work</button></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dt-outro">
+      <h2>The interface should explain itself before the case study does.</h2>
+      <p>These controls are not universal laws. They show how I test a decision, state a recommendation and leave room for context.</p>
+      <a href="index.html#work" data-door="work">Return to product work <span>→</span></a>
+    </section>
+  </main>
+
+  <footer class="site"><span>Li Yongchao · UI/UX Designer</span><span>2026</span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/thinking.js"></script>
+</body>
+</html>

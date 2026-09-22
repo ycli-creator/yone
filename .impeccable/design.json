@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-20T18:32:00+08:00",
+  "title": "Design System: Yone Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Signal Mark", "canonical": "#ff3d00", "tonalRamp": ["#451500", "#702100", "#a33000", "#d83b00", "#ff5e2d", "#ff8c6b", "#ffbba7", "#ffe9e1"] },
+      "paper": { "role": "neutral", "displayName": "Warm Paper", "canonical": "#e6e6e2", "tonalRamp": ["#242422", "#444442", "#666663", "#898985", "#adada8", "#cececa", "#e6e6e2", "#f7f7f4"] },
+      "ink": { "role": "neutral", "displayName": "Near-black Ink", "canonical": "#101010", "tonalRamp": ["#101010", "#2b2b2b", "#484848", "#666666", "#858585", "#a6a6a6", "#c8c8c8", "#eeeeee"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Compressed Display", "purpose": "First-view statements, case titles and major section claims." },
+      "body": { "displayName": "Neutral Body", "purpose": "Readable product explanation and supporting copy." },
+      "label": { "displayName": "Measured Label", "purpose": "Indices, values, status and navigation metadata." }
+    },
+    "shadows": [
+      { "name": "device-preview", "value": "0 22px 60px rgba(16,16,16,0.12)", "purpose": "Only for the simulated responsive viewport." }
+    ],
+    "motion": [
+      { "name": "ease-directional", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Navigation indicators, responsive frames and direct-manipulation feedback." },
+      { "name": "curtain-transition", "value": "620ms power4.inOut", "purpose": "Preserves context between the portfolio index and a case chamber." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "860px" },
+      { "name": "wide", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A compact square action that changes from ink to the active mark.",
+      "html": "<button class=\"ds-btn-primary\">Continue <span>→</span></button>",
+      "css": ".ds-btn-primary{min-width:190px;padding:14px 20px;display:flex;justify-content:space-between;gap:24px;border:0;background:var(--ink,#101010);color:var(--paper,#e6e6e2);font:700 14px Satoshi,sans-serif;transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 220ms ease}.ds-btn-primary:hover{background:var(--mark,#ff3d00)}.ds-btn-primary:focus-visible{outline:1px solid var(--mark,#ff3d00);outline-offset:3px}.ds-btn-primary:active{transform:scale(.975)}"
+    },
+    {
+      "name": "Work Row",
+      "kind": "custom",
+      "refersTo": "work-row",
+      "description": "The main portfolio index unit: mark, title, explanation and a real image preview.",
+      "html": "<a class=\"ds-work-row\" href=\"#\"><i>菜</i><span><b>Youcai Market</b><small>Mobile commerce · UI/UX</small></span><em>01</em></a>",
+      "css": ".ds-work-row{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:22px 0;border-top:1px solid var(--line,#c4c4be);border-bottom:1px solid var(--line,#c4c4be);color:var(--ink,#101010);text-decoration:none}.ds-work-row i{width:64px;height:64px;display:grid;place-items:center;background:var(--clay,#cfc6ba);font:800 28px 'Cabinet Grotesk',sans-serif;font-style:normal}.ds-work-row span{display:grid;gap:4px}.ds-work-row b{font:700 24px 'Cabinet Grotesk',sans-serif;letter-spacing:-.04em}.ds-work-row small,.ds-work-row em{color:var(--mute,#5e5e59);font:400 11px 'IBM Plex Mono',monospace;font-style:normal}.ds-work-row:hover b{color:var(--mark,#ff3d00)}.ds-work-row:focus-visible{outline:1px solid var(--mark,#ff3d00);outline-offset:3px}"
+    },
+    {
+      "name": "Range Control",
+      "kind": "input",
+      "description": "A measured track paired with a live value and a written recommendation.",
+      "html": "<label class=\"ds-range\">Radius <output>14 px</output><input type=\"range\" min=\"0\" max=\"32\" value=\"14\"></label>",
+      "css": ".ds-range{display:grid;grid-template-columns:1fr auto;gap:12px;font:700 14px Satoshi,sans-serif;color:var(--ink,#101010)}.ds-range output{color:var(--mark-ink,#e82f00);font:400 12px 'IBM Plex Mono',monospace}.ds-range input{grid-column:1/-1;width:100%;accent-color:var(--mark,#ff3d00)}.ds-range input:focus-visible{outline:1px solid var(--mark,#ff3d00);outline-offset:4px}"
+    },
+    {
+      "name": "Fixed Navigation",
+      "kind": "nav",
+      "description": "A compact uppercase index with an accent active rule.",
+      "html": "<nav class=\"ds-nav\"><a class=\"is-on\" href=\"#\">Work</a><a href=\"#\">Thinking</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:22px;font:600 12px Satoshi,sans-serif;letter-spacing:.06em;text-transform:uppercase}.ds-nav a{position:relative;color:var(--ink,#101010);text-decoration:none}.ds-nav a:hover{color:var(--mark-ink,#e82f00)}.ds-nav a.is-on{color:var(--mark-ink,#e82f00)}.ds-nav a.is-on:after{content:'';position:absolute;left:40%;right:40%;bottom:-3px;height:1px;background:var(--mark,#ff3d00)}.ds-nav a:focus-visible{outline:1px solid var(--mark,#ff3d00);outline-offset:3px}"
+    },
+    {
+      "name": "Case Metadata",
+      "kind": "custom",
+      "description": "Three measured facts before the primary case image.",
+      "html": "<dl class=\"ds-meta\"><div><dt>Role</dt><dd>UI/UX design</dd></div><div><dt>Focus</dt><dd>Browse · Trust</dd></div><div><dt>Platform</dt><dd>Mobile app</dd></div></dl>",
+      "css": ".ds-meta{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid var(--line,#c4c4be);border-bottom:1px solid var(--line,#c4c4be)}.ds-meta div{padding:16px 16px 16px 0}.ds-meta dt{margin-bottom:5px;color:var(--mute,#5e5e59);font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.ds-meta dd{margin:0;color:var(--ink,#101010);font:400 14px Satoshi,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked Design Notebook",
+    "overview": "The portfolio behaves like a vertical working book: warm-grey paper, black ink, measured rules and one active signal mark. It is experimental without becoming obscure. Product imagery supplies material richness while the interface stays typographic, quiet and precise.",
+    "keyCharacteristics": ["Large compressed display type against calm body copy.", "One changeable accent used as a mark, not as surface decoration.", "Hairline dividers, measured spacing and square editorial frames.", "Real project imagery inside restrained containers.", "Fast, directional motion with complete reduced-motion fallbacks."],
+    "rules": [
+      { "name": "The One Mark Rule", "body": "Use the active accent for less than roughly ten percent of a screen. Its rarity is what makes it directional.", "section": "colors" },
+      { "name": "The Compression Rule", "body": "Tight tracking belongs to large Cabinet Grotesk headings only. Body copy keeps natural spacing and generous line-height.", "section": "typography" },
+      { "name": "The Flat-by-default Rule", "body": "Do not add card shadows to ordinary content. Use rules, tone and motion to separate hierarchy.", "section": "elevation" }
+    ],
+    "dos": ["Do use real project screenshots as the dominant material in product cases.", "Do explain an interaction decision with a recommendation and a visible response.", "Do keep motion directional, brief and reversible, with reduced-motion support.", "Do preserve the paper, ink, rule and signal-mark relationship on new surfaces."],
+    "donts": ["Don't turn every section into a rounded floating card.", "Don't introduce gradients, glass effects or decorative shadows into the flat notebook world.", "Don't use the accent as a broad background unless it is the focal mark or a state response.", "Don't fill empty categories with invented work; label unfinished material honestly."]
+  }
+}

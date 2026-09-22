@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,22 +21,16 @@
     FORM: Dennis door on Yone tokens.
     FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review
   -->
-  <a class="skip" href="#about" data-i="skip">跳到个人信息</a>
+  <a class="skip" href="#about" data-i="skip">Skip to about</a>
   <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="progressLabel" aria-label="浏览进度">
-    <div class="ruler-rail">
-      <i class="ruler-minor"></i>
-      <i class="ruler-major"></i>
-    </div>
+    <div class="ruler-rail"></div>
     <div class="ruler-needle">
       <i class="ruler-arrow"></i>
       <i class="ruler-line"></i>
     </div>
   </aside>
   <aside class="ruler ruler-sub" data-ruler="room" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="roomLabel" aria-label="房间进度">
-    <div class="ruler-rail">
-      <i class="ruler-minor"></i>
-      <i class="ruler-major"></i>
-    </div>
+    <div class="ruler-rail"></div>
     <div class="ruler-needle">
       <i class="ruler-arrow"></i>
       <i class="ruler-line"></i>
@@ -45,10 +39,11 @@
   <header class="bar">
     <a class="brand" href="#top" data-door="home">Yone</a>
     <nav class="jump" aria-label="On this page">
-      <a href="#about" data-door="about" data-i="navAbout">关于</a>
-      <a href="#work" data-door="work" data-i="navWork">作品</a>
-      <a href="#skills" data-door="skills" data-i="navSkills">技能</a>
-      <a href="#contact" data-door="contact" data-i="navContact">联系</a>
+      <a href="#about" data-door="about" data-i="navAbout">About</a>
+      <a href="#work" data-door="work" data-i="navWork">Work</a>
+      <a href="thinking.html" data-door="thinking" data-i="navThinking">Thinking</a>
+      <a href="#skills" data-door="skills" data-i="navSkills">Practice</a>
+      <a href="#contact" data-door="contact" data-i="navContact">Contact</a>
     </nav>
     <div class="bar-end">
       <div class="mark-pick">
@@ -75,8 +70,8 @@
   <main>
     <section class="hero" id="top">
       <div class="hero-core">
-        <p class="role" data-i="role">交互 / 视觉 / 动效</p>
-        <h1 class="name" data-zh="<span class='slab'>手感</span>先于装饰。" data-en="<span class='slab'>Feel</span> comes first."><span class="slab">手感</span>先于装饰。</h1>
+        <p class="role" data-i="role">Interaction / Visual / Motion</p>
+        <h1 class="name" data-zh="<span class='slab'>手感</span>先于装饰。" data-en="<span class='slab'>Feel</span> comes first."><span class="slab">Feel</span> comes first.</h1>
       </div>
       <a class="orb" href="#about" data-orb data-door="about">
         <svg class="orb-ring" viewBox="0 0 140 140" aria-hidden="true">
@@ -94,17 +89,14 @@
 
     <section class="intro" id="about">
       <div class="intro-visual">
-        <i class="intro-chip tone-clay" aria-hidden="true"></i>
-        <i class="intro-chip tone-ash" aria-hidden="true"></i>
-        <i class="intro-chip tone-slate" aria-hidden="true"></i>
         <figure class="portrait">
-          <img class="portrait-plane" data-portrait src="img/resume/yone.png" alt="李永超" width="300" height="447" />
+          <img class="portrait-plane" data-portrait src="img/resume/yone-portrait-cutout.png" alt="李永超，UI/UX 设计师" width="1112" height="1415" />
         </figure>
       </div>
       <div class="intro-copy">
-        <p data-zh="Yone。李永超。做<span class='chip tone-clay'>交互</span>、<span class='chip tone-ash'>视觉</span>和<span class='chip tone-slate'>动效</span>。东北师范大学设计硕士，UI/UX Designer，面向 2027 届。" data-en="Yone. Li Yongchao. <span class='chip tone-clay'>Interaction</span>, <span class='chip tone-ash'>visual</span> and <span class='chip tone-slate'>motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.">Yone。李永超。做<span class="chip tone-clay">交互</span>、<span class="chip tone-ash">视觉</span>和<span class="chip tone-slate">动效</span>。东北师范大学设计硕士，UI/UX Designer，面向 2027 届。</p>
-        <p data-zh="熟知 Apple Design、Material Design、Fluent UI。能按规范独立做界面，也能用 Cursor、Codex 把稿还原成代码。" data-en="I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.">熟知 Apple Design、Material Design、Fluent UI。能按规范独立做界面，也能用 Cursor、Codex 把稿还原成代码。</p>
-        <p data-zh="作品以一行一行列出。指针靠近时，预览跟着走。经历写在简历里。" data-en="Work sits in a list. When the pointer comes close, a preview follows. The record is on the resume.">作品以一行一行列出。指针靠近时，预览跟着走。经历写在简历里。</p>
+        <p data-zh="Yone。李永超。做<span class='chip tone-clay'>交互</span>、<span class='chip tone-ash'>视觉</span>和<span class='chip tone-slate'>动效</span>。东北师范大学设计硕士，UI/UX Designer，面向 2027 届。" data-en="Yone. Li Yongchao. <span class='chip tone-clay'>Interaction</span>, <span class='chip tone-ash'>visual</span> and <span class='chip tone-slate'>motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.">Yone. Li Yongchao. <span class="chip tone-clay">Interaction</span>, <span class="chip tone-ash">visual</span> and <span class="chip tone-slate">motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.</p>
+        <p data-zh="熟知 Apple Design、Material Design、Fluent UI。能按规范独立做界面，也能用 Cursor、Codex 把稿还原成代码。" data-en="I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.">I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.</p>
+        <p data-zh="作品以一行一行列出。指针靠近时，预览跟着走。经历写在简历里。" data-en="Work sits in a list. Each case opens into the problem, the interface and the next design question.">Work sits in a list. Each case opens into the problem, the interface and the next design question.</p>
         <ul class="help">
           <li>
             <b data-i="sk1">交互</b>
@@ -137,94 +129,97 @@
     </section>
 
     <section class="folio" id="work">
-      <h2 data-zh="作品集" data-en="Work">作品集</h2>
+      <header class="section-head">
+        <h2 data-zh="产品案例" data-en="Product work">Product work</h2>
+        <p>Four products across commerce, campus social, AI tools and private relationship rituals.</p>
+      </header>
       <div class="folio-list">
-        <a class="folio-row" href="#work/stills" data-chamber="stills" data-chapter="work" data-door="stills">
-          <span class="folio-stage tone-clay">静</span>
+        <a class="folio-row" href="#work/youcai" data-chamber="youcai" data-chapter="work" data-door="youcai">
+          <span class="folio-stage tone-clay">菜</span>
           <span class="folio-copy">
-            <b data-zh="静态 UI" data-en="Static UI">静态 UI</b>
-            <i data-zh="Combos.fun、荆楚漆器、科隆海报。界面和平面先排在这一行。" data-en="Combos.fun, Chu lacquerware, Gamescom. Interfaces and stills sit in this row.">Combos.fun、荆楚漆器、科隆海报。界面和平面先排在这一行。</i>
+            <b>Youcai Market</b>
+            <i>Mobile grocery shopping shaped around freshness, trust and a shorter route to purchase.</i>
           </span>
           <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile tone-clay" style="--sx:8%;--sy:-18%;--sr:-8deg;--sw:92px;--sh:118px">界</i>
-            <i class="scatter-tile tone-ash" style="--sx:42%;--sy:22%;--sr:7deg;--sw:70px;--sh:86px">格</i>
-            <i class="scatter-tile tone-slate" style="--sx:68%;--sy:-8%;--sr:3deg;--sw:78px;--sh:64px">态</i>
+            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
           </span>
-          <span class="folio-year">2026</span>
+          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
         </a>
-        <a class="folio-row" href="#work/film" data-chamber="film" data-chapter="work" data-door="film">
-          <span class="folio-stage tone-ink">智<i class="playhead"></i></span>
+        <a class="folio-row" href="#work/dahuo" data-chamber="dahuo" data-chapter="work" data-door="dahuo">
+          <span class="folio-stage tone-ash">搭</span>
           <span class="folio-copy">
-            <b data-zh="AIGC 视频" data-en="AIGC film">AIGC 视频</b>
-            <i data-zh="生成、剪、再判断。成片位子先留着。" data-en="Generate, cut, judge. The seats for the films are reserved.">生成、剪、再判断。成片位子先留着。</i>
+            <b>Dahuo · Campus Sport</b>
+            <i>A social sports experience that turns intent into a nearby activity and a reliable teammate.</i>
           </span>
           <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile tone-ink" style="--sx:4%;--sy:-12%;--sr:6deg;--sw:100px;--sh:72px">剪</i>
-            <i class="scatter-tile tone-dusk" style="--sx:38%;--sy:28%;--sr:-5deg;--sw:64px;--sh:96px">轴</i>
-            <i class="scatter-tile tone-slate" style="--sx:66%;--sy:4%;--sr:10deg;--sw:84px;--sh:84px">夜</i>
+            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
           </span>
-          <span class="folio-year">2026</span>
+          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
         </a>
-        <a class="folio-row" href="#work/mini" data-chamber="mini" data-chapter="work" data-door="mini">
-          <span class="folio-stage tone-ash">程</span>
+        <a class="folio-row" href="#work/combos" data-chamber="combos" data-chapter="work" data-door="combos">
+          <span class="folio-stage tone-ink">C</span>
           <span class="folio-copy">
-            <b data-zh="搭伙 · 运动校园" data-en="搭伙 · Campus sport">搭伙 · 运动校园</b>
-            <i data-zh="华灿奖国二。校园运动界面，路径要短，按下去要有回声。" data-en="Huacan Award, national 2nd. A campus sport interface. Short paths. A press should answer.">华灿奖国二。校园运动界面，路径要短，按下去要有回声。</i>
+            <b>Combos.fun</b>
+            <i>Production UI/UX for a gaming AI agent across web, mobile and live operations.</i>
           </span>
           <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile tone-ash" style="--sx:12%;--sy:16%;--sr:-6deg;--sw:76px;--sh:108px">径</i>
-            <i class="scatter-tile tone-clay" style="--sx:48%;--sy:-20%;--sr:8deg;--sw:88px;--sh:68px">按</i>
-            <i class="scatter-tile tone-dusk" style="--sx:72%;--sy:24%;--sr:2deg;--sw:60px;--sh:60px">短</i>
+            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
           </span>
-          <span class="folio-year">2025</span>
+          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
         </a>
-        <a class="folio-row" href="#work/motion" data-chamber="motion" data-chapter="work" data-door="motion">
-          <span class="folio-stage tone-slate">动<i class="playhead"></i></span>
+        <a class="folio-row" href="#work/love-points" data-chamber="love-points" data-chapter="work" data-door="lovePoints">
+          <span class="folio-stage love-stage">♥</span>
           <span class="folio-copy">
-            <b data-zh="动效视频" data-en="Motion film">动效视频</b>
-            <i data-zh="时间轴、手感、一次完整进出。" data-en="Timeline, hand-feel, one complete in and out.">时间轴、手感、一次完整进出。</i>
+            <b>Love Points</b>
+            <i>A private WeChat Mini Program for shared tasks, points, rewards and small daily rituals.</i>
           </span>
           <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile tone-slate" style="--sx:6%;--sy:-16%;--sr:-8deg;--sw:96px;--sh:80px">轴</i>
-            <i class="scatter-tile tone-clay" style="--sx:40%;--sy:26%;--sr:-9deg;--sw:72px;--sh:104px">感</i>
-            <i class="scatter-tile tone-ash" style="--sx:70%;--sy:0%;--sr:4deg;--sw:68px;--sh:68px">出</i>
+            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
+            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
           </span>
-          <span class="folio-year">2026</span>
+          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
         </a>
       </div>
     </section>
 
     <section class="craft" id="skills">
-      <h2 data-zh="技能" data-en="Craft">技能</h2>
+      <header class="section-head">
+        <h2 data-zh="实践" data-en="Practice">Practice</h2>
+        <p>Methods, static work and an intentionally empty seat for moving images.</p>
+      </header>
       <div class="craft-viewport">
         <div class="craft-track">
+          <a class="craft-card" href="thinking.html" data-door="thinking">
+            <div class="craft-stage thinking-stage">
+              <b>↔</b>
+              <span>Design Thinking · Interactive</span>
+            </div>
+            <p>Adjust radius, type, spacing and contrast. See the recommendation while you make the decision.</p>
+          </a>
           <article class="craft-card" data-chamber="poster" data-chapter="skills" data-door="poster" tabindex="0" role="button">
             <div class="craft-stage tone-dusk">
               <b>报</b>
-              <span data-zh="海报" data-en="Poster">海报</span>
+              <span data-zh="海报" data-en="Posters · Static archive">Posters · Static archive</span>
             </div>
-            <p data-zh="一张纸上的重量：字、边、空。" data-en="Weight on one sheet: type, edge, air.">一张纸上的重量：字、边、空。</p>
+            <p>Weight on one sheet: type, edge and air. A static entry ready for future material.</p>
           </article>
-          <article class="craft-card" data-chamber="icons" data-chapter="skills" data-door="icons" tabindex="0" role="button">
-            <div class="craft-stage tone-ash craft-icons">
-              <i>甲</i><i>乙</i><i>丙</i><i>丁</i>
-              <span data-zh="图标" data-en="Icons">图标</span>
+          <article class="craft-card is-pending" aria-label="Video, coming soon">
+            <div class="craft-stage tone-ink">
+              <b>00</b>
+              <span>Video · Coming soon</span>
             </div>
-            <p data-zh="图标要能排成一列，还认得出来。" data-en="Icons should stand in a row and still be themselves.">图标要能排成一列，还认得出来。</p>
-          </article>
-          <article class="craft-card" data-chamber="micro" data-chapter="skills" data-door="micro" tabindex="0" role="button">
-            <div class="craft-stage tone-clay">
-              <b>按</b>
-              <span data-zh="微动效" data-en="Micro">微动效</span>
-            </div>
-            <p data-zh="按下、回弹、被接住。点进去再试。" data-en="Press, rebound, catch. Open it to try.">按下、回弹、被接住。点进去再试。</p>
-          </article>
-          <article class="craft-card" data-chamber="scroll" data-chapter="skills" data-door="scroll" tabindex="0" role="button">
-            <div class="craft-stage tone-slate">
-              <b>滚</b>
-              <span data-zh="滚动" data-en="Scroll">滚动</span>
-            </div>
-            <p data-zh="字跟着页面走，走到该停的高度。" data-en="Words follow the page, and stop where they should.">字跟着页面走，走到该停的高度。</p>
+            <p>No placeholder film. This slot stays honest until there is a finished piece worth watching.</p>
           </article>
         </div>
       </div>
@@ -263,94 +258,82 @@
     <div class="chamber-scroll" data-chamber-scroll></div>
   </div>
 
-  <template data-chamber="stills">
+  <template data-chamber="youcai">
     <article class="page-inner">
-      <header class="inner-hero">
-        <p class="kicker" data-i="stillsKicker">静帧</p>
-        <h1 id="chamber-title" data-i="stillsTitle">停住的帧</h1>
-        <p class="lead" data-zh="界面、海报和静帧会落在这些格子里。先把已经做过的名字排上。" data-en="Interfaces, posters and stills land in these rooms. The names that already exist sit first.">界面、海报和静帧会落在这些格子里。先把已经做过的名字排上。</p>
+      <header class="inner-hero case-head">
+        <h1 id="chamber-title">Youcai Market</h1>
+        <p class="lead">A grocery shopping concept that makes fresh food feel easy to scan, compare and trust.</p>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>UI/UX design</dd></div>
+          <div><dt>Focus</dt><dd>Browse · Trust · Checkout</dd></div>
+          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+        </dl>
       </header>
-      <div class="poster-field">
-        <article class="poster tone-clay" data-beat><b>搭</b><span data-zh="搭伙 · 运动校园" data-en="搭伙 · Campus sport">搭伙 · 运动校园</span></article>
-        <article class="poster tone-ash" data-beat><b>C</b><span>Combos.fun</span></article>
-        <article class="poster tone-dusk" data-beat><b>漆</b><span data-zh="荆楚文化漆器" data-en="Chu lacquerware">荆楚文化漆器</span></article>
-        <article class="poster tone-slate"><b>科</b><span data-zh="科隆游戏展海报" data-en="Gamescom poster">科隆游戏展海报</span></article>
-        <article class="poster tone-ink" data-beat><b>愿</b><span data-zh="愿望卡片" data-en="Wish card">愿望卡片</span></article>
-        <article class="poster tone-clay"><b>D</b><span data-zh="Discover 页" data-en="Discover">Discover 页</span></article>
-        <article class="poster tone-ash" data-beat><b>流</b><span data-zh="无限对话流" data-en="Infinite chat">无限对话流</span></article>
-        <article class="poster tone-dusk"><b>导</b><span data-zh="意图识别导流" data-en="Intent routing">意图识别导流</span></article>
-        <article class="poster tone-slate" data-beat><b>运</b><span data-zh="运营配图" data-en="Ops art">运营配图</span></article>
-        <article class="poster tone-ink"><b>册</b><span data-zh="宣传册" data-en="Booklet">宣传册</span></article>
+      <figure class="case-visual case-visual-warm" data-beat><img src="img/projects/youcai-market.png" alt="Youcai Market case-study screens" /></figure>
+      <div class="case-notes">
+        <article data-beat><span>01</span><h2>Make freshness legible</h2><p>Produce is difficult to judge through a screen. The visual system uses warm market color, large product imagery and direct status cues so quality is read before detail.</p></article>
+        <article data-beat><span>02</span><h2>Reduce the buying path</h2><p>Discovery, choice and confirmation stay close together. The interface avoids decorative detours when the user is ready to act.</p></article>
+        <article data-beat><span>03</span><h2>Next question</h2><p>I would test whether delivery expectations, origin information and substitution rules appear early enough to support trust.</p></article>
       </div>
     </article>
   </template>
 
-  <template data-chamber="film">
+  <template data-chamber="dahuo">
     <article class="page-inner">
-      <header class="inner-hero">
-        <p class="kicker" data-i="videoKicker">影像</p>
-        <h1 id="chamber-title" data-zh="生成的片子" data-en="Generated film">生成的片子</h1>
-        <p class="lead" data-zh="生成、剪、再判断。成片稍后放入，先记下做过的方向。" data-en="Generate, cut, judge. The films come later. The directions are already here.">生成、剪、再判断。成片稍后放入，先记下做过的方向。</p>
+      <header class="inner-hero case-head">
+        <h1 id="chamber-title">Dahuo</h1>
+        <p class="lead">A campus sports product that helps students find an activity, form a team and show up with less uncertainty.</p>
+        <dl class="case-meta">
+          <div><dt>Recognition</dt><dd>Huacan Award · National 2nd</dd></div>
+          <div><dt>Focus</dt><dd>Matching · Safety · Momentum</dd></div>
+          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+        </dl>
       </header>
-      <div class="film-stack">
-        <article class="film" data-beat>
-          <div class="film-stage tone-ink"><b>剪</b><i class="playhead"></i></div>
-          <h3 data-zh="夜间通勤" data-en="Night commute">夜间通勤</h3>
-          <p data-zh="一条还没剪完的路。光线、速度、停一下。" data-en="A road not cut yet. Light, speed, a pause.">一条还没剪完的路。光线、速度、停一下。</p>
-        </article>
-        <article class="film" data-beat>
-          <div class="film-stage tone-dusk"><b>轴</b><i class="playhead"></i></div>
-          <h3 data-zh="时间轴草稿" data-en="Timeline draft">时间轴草稿</h3>
-          <p data-zh="关键帧先标在纸上，再放进软件。" data-en="Keyframes on paper before they enter the file.">关键帧先标在纸上，再放进软件。</p>
-        </article>
-        <article class="film" data-beat>
-          <div class="film-stage tone-slate"><b>夜</b><i class="playhead"></i></div>
-          <h3 data-zh="冷光" data-en="Cold light">冷光</h3>
-          <p data-zh="很慢的一层亮度，像屏幕自己在呼吸。" data-en="A slow wash of brightness, like a screen breathing.">很慢的一层亮度，像屏幕自己在呼吸。</p>
-        </article>
+      <figure class="case-visual case-visual-dahuo" data-beat><img src="img/projects/dahuo-campus.png" alt="Dahuo campus sports case-study screens" /></figure>
+      <div class="case-notes">
+        <article data-beat><span>01</span><h2>Lower the social cost</h2><p>The real barrier is not finding a sport. It is asking, coordinating and trusting a stranger. The flow makes time, place and expectations visible before commitment.</p></article>
+        <article data-beat><span>02</span><h2>Keep energy in the interface</h2><p>Bold yellow and purple create pace, while repeated cards and clear actions keep the experience usable rather than noisy.</p></article>
+        <article data-beat><span>03</span><h2>Design for the handoff</h2><p>A successful match is not the finish. Reminders, meeting cues and post-activity feedback help the digital plan become a real event.</p></article>
       </div>
     </article>
   </template>
 
-  <template data-chamber="mini">
+  <template data-chamber="combos">
     <article class="page-inner">
-      <header class="inner-hero">
-        <p class="kicker" data-zh="小程序" data-en="Mini program">小程序</p>
-        <h1 id="chamber-title" data-zh="短路径" data-en="Short path">短路径</h1>
-        <p class="lead" data-zh="《搭伙 · 运动校园》。华灿奖国二。路径要短，按下去要有回声。" data-en='"搭伙 · Campus sport." Huacan Award, national 2nd. Short paths. A press should answer.'>《搭伙 · 运动校园》。华灿奖国二。路径要短，按下去要有回声。</p>
+      <header class="inner-hero case-head">
+        <h1 id="chamber-title">Combos.fun</h1>
+        <p class="lead">Production work for a gaming AI agent, from 0-to-1 product flows to cross-platform polish and daily operations.</p>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>UI/UX design intern</dd></div>
+          <div><dt>Company</dt><dd>Converge.ai</dd></div>
+          <div><dt>Scope</dt><dd>Web · Mobile · Operations</dd></div>
+        </dl>
       </header>
-      <div class="mini-stack">
-        <article class="mini-frame tone-ash" data-beat><b>径</b><span data-zh="校园入口" data-en="Campus entry">校园入口</span></article>
-        <article class="mini-frame tone-clay" data-beat><b>搭</b><span data-zh="组队" data-en="Pair up">组队</span></article>
-        <article class="mini-frame tone-dusk" data-beat><b>动</b><span data-zh="开跑" data-en="Start">开跑</span></article>
-        <article class="mini-frame tone-slate" data-beat><b>伙</b><span data-zh="结算" data-en="Settle">结算</span></article>
+      <figure class="case-visual case-visual-dark" data-beat><img src="img/projects/combos-fun.png" alt="Combos.fun internship case-study screen" /></figure>
+      <div class="case-notes">
+        <article data-beat><span>01</span><h2>Work inside a live system</h2><p>The task was not a visual reset. It was to improve existing features while respecting product logic, engineering limits and an active design language.</p></article>
+        <article data-beat><span>02</span><h2>Own full paths</h2><p>Work included infinite conversation for asset generation, Discover, intent-based routing and a mobile wish card, alongside banners and Gamescom campaign material.</p></article>
+        <article data-beat><span>03</span><h2>Close the gap to code</h2><p>I reviewed the live product, aligned with PM, engineering and operations, and used design-to-code workflows to make implementation more faithful.</p></article>
       </div>
     </article>
   </template>
 
-  <template data-chamber="motion">
+  <template data-chamber="love-points">
     <article class="page-inner">
-      <header class="inner-hero">
-        <p class="kicker" data-zh="动效" data-en="Motion">动效</p>
-        <h1 id="chamber-title" data-zh="一次进出" data-en="In and out">一次进出</h1>
-        <p class="lead" data-zh="时间轴、手感、一次完整进出。播放头先在走。" data-en="Timeline, hand-feel, one complete in and out. The playhead is already walking.">时间轴、手感、一次完整进出。播放头先在走。</p>
+      <header class="inner-hero case-head">
+        <h1 id="chamber-title">Love Points</h1>
+        <p class="lead">A private WeChat Mini Program that turns shared chores, care and small promises into visible, reciprocal progress.</p>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>Product · UI/UX · Build</dd></div>
+          <div><dt>System</dt><dd>Tasks · Points · Rewards</dd></div>
+          <div><dt>Status</dt><dd>Development build</dd></div>
+        </dl>
       </header>
-      <div class="film-stack">
-        <article class="film" data-beat>
-          <div class="film-stage tone-slate"><b>轴</b><i class="playhead"></i></div>
-          <h3 data-zh="进入" data-en="In">进入</h3>
-          <p data-zh="从停住到开始走，前 200 毫秒。" data-en="The first 200 milliseconds, from still to moving.">从停住到开始走，前 200 毫秒。</p>
-        </article>
-        <article class="film" data-beat>
-          <div class="film-stage tone-clay"><b>感</b><i class="playhead"></i></div>
-          <h3 data-zh="被接住" data-en="Caught">被接住</h3>
-          <p data-zh="速度不能散掉。松手之后还要落在格子里。" data-en="Velocity has to land. After release it still has to sit in the grid.">速度不能散掉。松手之后还要落在格子里。</p>
-        </article>
-        <article class="film" data-beat>
-          <div class="film-stage tone-ash"><b>出</b><i class="playhead"></i></div>
-          <h3 data-zh="离开" data-en="Out">离开</h3>
-          <p data-zh="走完再停。停的位置要比开始更安静。" data-en="Finish, then stop. The stop should be quieter than the start.">走完再停。停的位置要比开始更安静。</p>
-        </article>
+      <figure class="case-visual case-visual-love" data-beat><img src="img/projects/love-points.png" alt="Love Points interactive prototype with its full screen index" /></figure>
+      <div class="case-notes">
+        <article data-beat><span>01</span><h2>Make care concrete</h2><p>Tasks, points and rewards create a shared language without turning the relationship into a leaderboard. The tone stays warm, private and lightly playful.</p></article>
+        <article data-beat><span>02</span><h2>Design the relationship states</h2><p>The product covers pairing, invitations, approvals, redemption, records, privacy and unbinding. Edge states matter because they affect two people, not one account.</p></article>
+        <article data-beat><span>03</span><h2>Prototype the whole system</h2><p>A native TypeScript Mini Program and a 16-screen interactive web prototype keep product logic, UI states and implementation decisions connected.</p></article>
       </div>
     </article>
   </template>

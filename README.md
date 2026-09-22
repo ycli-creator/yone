@@ -1,6 +1,6 @@
 # Yone
 
-个人作品集：主页，以及简历、影像、静帧三个入口。内容先占位，交互和动效先做完。
+English-first UI/UX portfolio for job applications and personal presentation. The site combines four product cases with a hands-on Design Thinking notebook.
 
 在线预览（GitHub Pages）：https://ycli-creator.github.io/yone/
 
@@ -14,9 +14,12 @@ npx serve
 
 ## 结构
 
-- `index.html` 主页
-- `resume.html` 简历
-- `video.html` 影像 / 动效
-- `stills.html` 静帧 / 界面
+- `index.html` portfolio home and four product cases
+- `thinking.html` interactive design experiments
+- `resume.html` resume
+- `video.html` reserved video archive
+- `stills.html` static work archive
+- `PRODUCT.md` product scope and content truth
+- `DESIGN.md` visual system reference
 
-中英可切换，选择会记在本地。
+English is the default. The language and accent-color preferences are stored locally.
