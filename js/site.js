@@ -7,6 +7,7 @@ const I18N = {
     navStills: "静帧",
     navAbout: "关于",
     navSkills: "技能",
+    navThinking: "思考",
     navContact: "联系",
     doorHome: "Yone",
     doorAbout: "关于",
@@ -40,6 +41,11 @@ const I18N = {
     doorIcons: "图标",
     doorMicro: "微动效",
     doorScroll: "滚动",
+    doorThinking: "设计思考",
+    doorYoucai: "有菜市场",
+    doorDahuo: "搭伙",
+    doorCombos: "Combos.fun",
+    doorLovePoints: "Love Points",
     resumeKicker: "简历",
     resumeTitle: "李永超",
     resumeLead: "东北师范大学，UI/UX 设计。实习、教育和联系都写在这一页。",
@@ -75,7 +81,8 @@ const I18N = {
     navMotion: "Motion",
     navStills: "Stills",
     navAbout: "About",
-    navSkills: "Skills",
+    navSkills: "Practice",
+    navThinking: "Thinking",
     navContact: "Contact",
     doorHome: "Yone",
     doorAbout: "About",
@@ -109,6 +116,11 @@ const I18N = {
     doorIcons: "Icons",
     doorMicro: "Micro",
     doorScroll: "Scroll",
+    doorThinking: "Design thinking",
+    doorYoucai: "Youcai Market",
+    doorDahuo: "Dahuo",
+    doorCombos: "Combos.fun",
+    doorLovePoints: "Love Points",
     resumeKicker: "Resume",
     resumeTitle: "Li Yongchao",
     resumeLead: "Northeast Normal University, UI/UX design. Internships, school and a way to reach me sit here.",
@@ -152,7 +164,7 @@ const MARKS = {
 };
 
 function currentLang() {
-  return localStorage.getItem("yone-lang") === "en" ? "en" : "zh";
+  return localStorage.getItem("yone-lang") === "zh" ? "zh" : "en";
 }
 
 function applyLang(next) {
@@ -375,6 +387,7 @@ function bindRuler() {
   };
 
   const apply = (progress) => {
+    ruler.style.setProperty("--progress", String(locked ? lockProgress : progress));
     paint(needle, rail, locked ? lockProgress : progress);
     ruler.setAttribute("aria-valuenow", String(Math.round((locked ? lockProgress : progress) * 100)));
     spy(progress);
@@ -382,6 +395,7 @@ function bindRuler() {
 
   const paintRoom = (progress) => {
     if (!room || !roomNeedle || !roomRail) return;
+    room.style.setProperty("--progress", String(progress));
     paint(roomNeedle, roomRail, progress);
     room.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
   };
@@ -571,7 +585,12 @@ function doorName(key) {
     poster: t.doorPoster,
     icons: t.doorIcons,
     micro: t.doorMicro,
-    scroll: t.doorScroll
+    scroll: t.doorScroll,
+    thinking: t.doorThinking,
+    youcai: t.doorYoucai,
+    dahuo: t.doorDahuo,
+    combos: t.doorCombos,
+    lovePoints: t.doorLovePoints
   };
   return map[key] || t.doorHome;
 }
@@ -581,6 +600,7 @@ function doorKeyFromHref(href) {
   if (href.includes("resume.html")) return "resume";
   if (href.includes("video.html")) return "video";
   if (href.includes("stills.html")) return "stills";
+  if (href.includes("thinking.html")) return "thinking";
   const hash = href.includes("#") ? href.slice(href.indexOf("#") + 1) : "";
   if (hash === "about" || hash === "work" || hash === "skills" || hash === "contact") return hash;
   return "home";
@@ -686,7 +706,7 @@ function bindDoor() {
   }
 
   if (pending) {
-    gsap.set(curtain, { yPercent: 0 });
+    if (hasGsap() && !reduceMotion.matches) gsap.set(curtain, { yPercent: 0 });
     const label = curtain.querySelector("b");
     if (label) label.textContent = pending.name || doorName(pending.key);
     requestAnimationFrame(() => {
@@ -785,10 +805,47 @@ function bindMagnet() {
 }
 
 function bindScatter() {
-  if (!finePointer.matches) return;
-  document.querySelectorAll(".folio-row").forEach((row) => {
+  const layouts = [
+    [
+      ["2%", "12%", "38%", "54%", "-4deg", "18% 28%"],
+      ["36%", "2%", "30%", "46%", "3deg", "52% 16%"],
+      ["61%", "34%", "35%", "60%", "-2deg", "82% 54%"],
+      ["27%", "58%", "31%", "38%", "5deg", "45% 84%"]
+    ],
+    [
+      ["4%", "36%", "34%", "56%", "3deg", "18% 66%"],
+      ["25%", "2%", "35%", "48%", "-5deg", "46% 18%"],
+      ["59%", "12%", "37%", "52%", "4deg", "82% 34%"],
+      ["43%", "58%", "28%", "38%", "-3deg", "58% 86%"]
+    ],
+    [
+      ["1%", "6%", "32%", "58%", "-3deg", "14% 22%"],
+      ["30%", "40%", "31%", "54%", "5deg", "48% 70%"],
+      ["60%", "4%", "36%", "48%", "-4deg", "84% 20%"],
+      ["65%", "57%", "26%", "37%", "3deg", "78% 88%"]
+    ],
+    [
+      ["3%", "30%", "35%", "60%", "4deg", "20% 62%"],
+      ["29%", "1%", "31%", "46%", "-3deg", "48% 18%"],
+      ["56%", "32%", "40%", "58%", "3deg", "80% 68%"],
+      ["36%", "55%", "27%", "40%", "-5deg", "52% 88%"]
+    ]
+  ];
+
+  document.querySelectorAll(".folio-row").forEach((row, rowIndex) => {
     const tiles = row.querySelectorAll(".scatter-tile");
     if (!tiles.length) return;
+    tiles.forEach((tile, tileIndex) => {
+      const [x, y, width, height, rotation, position] = layouts[rowIndex % layouts.length][tileIndex];
+      tile.style.setProperty("--sx", x);
+      tile.style.setProperty("--sy", y);
+      tile.style.setProperty("--sw", width);
+      tile.style.setProperty("--sh", height);
+      tile.style.setProperty("--sr", rotation);
+      tile.style.setProperty("--so", position);
+    });
+
+    if (!finePointer.matches) return;
     const show = () => {
       row.classList.add("is-hot");
       if (!hasGsap() || reduceMotion.matches) return;
