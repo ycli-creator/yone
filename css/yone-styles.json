@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "pages": {
+    "home": {
+      "page/root": {
+        "background-color": "#ffffff"
+      },
+      "page/@skills": {
+        "background-color": "#ffffff"
+      },
+      "page/@skills/section:1/div:1/div:1/ul:1": {
+        "background-color": "#ffffff"
+      },
+      "page/@skills/section:1/div:1/div:2": {
+        "background-color": "#ffffff"
+      },
+      "page/@contact": {
+        "background-color": "#ffffff"
+      }
+    }
+  },
+  "design": {
+    "typography": {},
+    "colors": {},
+    "bindings": {
+      "home": {
+        "page/@hero-lead": {
+          "typography": "body",
+          "text": "muted"
+        }
+      }
+    }
+  }
+}

@@ -9,21 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
   <style>
     body[data-page="promo"] { background-image: none; }
     .promo-wrap {
       max-width: 1120px;
       margin: 0 auto;
       padding: calc(var(--bar) + 48px) 24px 80px;
-    }
-    .promo-kicker {
-      font-family: "IBM Plex Mono", monospace;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-size: 12px;
-      color: var(--mute);
-      margin: 0 0 12px;
     }
     .promo-wrap h1 {
       font-family: "Cabinet Grotesk", "PingFang SC", sans-serif;
@@ -35,19 +27,8 @@
     .promo-note {
       color: var(--mute);
       max-width: 36em;
+      font-size: var(--reading-size);
       margin: 0 0 28px;
-    }
-    .promo-stage {
-      background: #101010;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-    }
-    .promo-stage video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #101010;
     }
   </style>
 </head>
@@ -61,13 +42,12 @@
       <a href="index.html#contact">联系</a>
     </nav>
   </header>
-  <main class="promo-wrap">
-    <p class="promo-kicker">另加的一页</p>
+  <main class="promo-wrap" data-pig-food-area="carrot">
     <h1>首页宣传</h1>
-    <p class="promo-note">这一页是新加的试看，现有首页和其它页面没有改。片子用站点自己的纸、墨、橙标拍首页。</p>
-    <div class="promo-stage">
-      <video controls playsinline src="promo/out/yone-home.mp4"></video>
-    </div>
+    <p class="promo-note">宣传片待补充。可以先到作品区翻看项目和设计原稿。</p>
+    <a class="ui-button ui-button-primary" href="index.html#work">查看作品</a>
   </main>
+  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
 </body>
 </html>

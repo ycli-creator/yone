@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
   <script src="js/mark.js"></script>
 </head>
 <body data-page="resume">
@@ -19,7 +19,7 @@
       <i class="ruler-major"></i>
     </div>
     <div class="ruler-needle">
-      <i class="ruler-arrow"></i>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
@@ -33,8 +33,8 @@
     </nav>
     <div class="bar-end">
       <div class="mark-pick">
-        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
-          <i class="mark-dot"></i>
+        <button type="button" class="mark-btn ui-button ui-button-icon" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#palette"></use></svg>
         </button>
         <div class="mark-menu" id="mark-menu" role="listbox" hidden>
           <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
@@ -46,14 +46,14 @@
         </div>
       </div>
       <time class="clock"></time>
-      <div class="lang">
+      <div class="lang ui-segments" role="group" aria-label="Language">
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
 
-  <article class="page-inner cv-page">
+  <article class="page-inner cv-page" data-pig-food-area="apple">
     <p class="kicker" data-i="resumeKicker">简历</p>
 
     <div class="cv">
@@ -147,7 +147,10 @@
 
         <section class="cv-sec cv-sec-me">
           <header class="cv-label cv-label-me">
-            <img class="cv-doodle cv-doodle-smile" src="img/resume/smiley.svg" alt="" width="35" height="35" />
+            <svg class="cv-doodle cv-doodle-smile ink-mark" viewBox="0 0 42 42" data-ink="mark" aria-hidden="true">
+              <path d="M19 3 Q20 16 22 19 Q29 20 39 17 Q29 22 25 25 Q24 31 25 39 Q22 31 17 26 Q12 25 3 25 Q11 22 16 17 Q18 12 19 3" stroke-width="2.4" />
+              <path d="M5 9 L9 13" stroke-width="2.1" />
+            </svg>
             <h2 data-zh="_我" data-en="_Me">_我</h2>
           </header>
           <div class="cv-copy">
@@ -233,11 +236,13 @@
 
   <footer class="site">
     <span data-zh="东北师范大学 · UI/UX Designer" data-en="Northeast Normal University · UI/UX Designer">东北师范大学 · UI/UX Designer</span>
-    <a class="text-link" href="index.html" data-door="home" data-i="back">回主页</a>
+    <a class="text-link ui-button" href="index.html" data-door="home"><svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg> <span data-i="back">回主页</span></a>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=20261123-pig-food"></script>
+  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
 </body>
 </html>

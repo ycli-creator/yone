@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#22211d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g data-part="shadow" stroke-width="2.4" opacity=".36">
+    <path d="M113 194q59 8 126-1"/>
+  </g>
+  <g data-part="steam" stroke-width="2.5" opacity=".58">
+    <path d="M133 112c-12-11 6-17 1-28-1-3-3-6-7-9"/>
+    <path d="M157 104c9-11-5-16-2-26 1-4 4-7 7-9"/>
+    <path d="M177 111q7-6 4-13"/>
+  </g>
+  <g data-part="bowl">
+    <path d="M101 139c4 22 26 43 53 49 13 3 40 4 53 0 27-7 45-26 51-49"/>
+    <path d="M102 139c0-9 32-17 77-17 43 0 79 7 79 17s-35 18-80 18c-43 0-76-8-76-18Z"/>
+    <path d="M114 139q11 5 27 7m81 1q12-2 22-7" stroke-width="2.4"/>
+    <path d="M146 182q33 8 65-1m-84-16q8 5 17 8" stroke-width="2.5"/>
+    <path d="M138 137c6-11 16-9 21-5 6 5-2 12-12 11-5 0-10-2-9-6Z" stroke-width="2.4"/>
+    <path d="M144 138q3-5 8-3m61 7 4-4m4 7 4-3m-10-10 5-2" stroke-width="2.3"/>
+  </g>
+  <g data-part="lift">
+    <g data-part="noodles">
+      <path d="M183 98q6 11 0 22-6 10 1 22m10-46q7 11 1 22-5 11 1 23m8-47q7 12 1 23-5 11 1 20" stroke-width="2.6"/>
+    </g>
+    <path d="m173 100 113-51m-108 56 121-45"/>
+    <path d="m264 59 7-3m3 14 7-3" stroke-width="2.4"/>
+  </g>
+</svg>

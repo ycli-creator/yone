@@ -3,100 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="yone-style-config" content="css/yone-styles.json" />
   <title>Yone</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261124-white" />
+  <link rel="stylesheet" href="css/practice.css?v=20261124-sections" />
+  <link rel="stylesheet" href="css/galleries.css?v=20261124-sections" />
   <script src="js/mark.js"></script>
+  <script>
+    document.documentElement.classList.add("ink-opening");
+    window.setTimeout(() => document.documentElement.classList.remove("ink-opening"), 2200);
+  </script>
 </head>
 <body data-page="home">
-  <!--
-    THESIS: A vertical book. First screen is a mark, not a paragraph.
-    OWN-WORLD: paper / ink / mark, Cabinet Grotesk + Satoshi, pinned lines + ink curtain.
-    STORY: Land in a visual, read Yone one line at a time, enter four rooms, see craft, leave a way to write.
-    FIRST VIEWPORT: Centered slab headline, orbiting mark. No list.
-    FORM: Dennis door on Yone tokens.
-    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review
-  -->
   <a class="skip" href="#about" data-i="skip">Skip to about</a>
   <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="progressLabel" aria-label="浏览进度">
     <div class="ruler-rail"></div>
     <div class="ruler-needle">
-      <i class="ruler-arrow"></i>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
   <aside class="ruler ruler-sub" data-ruler="room" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="roomLabel" aria-label="房间进度">
     <div class="ruler-rail"></div>
     <div class="ruler-needle">
-      <i class="ruler-arrow"></i>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
-  <header class="bar">
-    <a class="brand" href="#top" data-door="home">Yone</a>
+  <header class="bar bar-cover">
+    <a class="brand" href="#top" data-door="home" lang="en">Yone</a>
     <nav class="jump" aria-label="On this page">
-      <a href="#about" data-door="about" data-i="navAbout">About</a>
+      <svg class="jump-ink-filter" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore>
+        <filter id="jump-ink-merge" x="-35%" y="-80%" width="170%" height="260%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" />
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6.5" />
+        </filter>
+      </svg>
+      <span class="jump-ink" aria-hidden="true" data-edit-ignore hidden><i></i></span>
       <a href="#work" data-door="work" data-i="navWork">Work</a>
-      <a href="thinking.html" data-door="thinking" data-i="navThinking">Thinking</a>
+      <a href="#about" data-door="about" data-i="navAbout">About</a>
       <a href="#skills" data-door="skills" data-i="navSkills">Practice</a>
       <a href="#contact" data-door="contact" data-i="navContact">Contact</a>
     </nav>
     <div class="bar-end">
-      <div class="mark-pick">
-        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
-          <i class="mark-dot"></i>
-        </button>
-        <div class="mark-menu" id="mark-menu" role="listbox" hidden>
-          <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
-          <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
-          <button type="button" role="option" data-swatch="moss" aria-label="Moss"></button>
-          <button type="button" role="option" data-swatch="lake" aria-label="Lake"></button>
-          <button type="button" role="option" data-swatch="iris" aria-label="Iris"></button>
-          <button type="button" role="option" data-swatch="ink" aria-label="Ink"></button>
-        </div>
-      </div>
-      <time class="clock"></time>
-      <div class="lang">
-        <button type="button" data-lang="zh" aria-pressed="true">中</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <a class="cover-resume ui-button" href="resume.html" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a>
+      <div class="lang ui-segments" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-label="中文" aria-pressed="false">中</button>
+        <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="top">
-      <div class="hero-core">
-        <p class="role" data-i="role">Interaction / Visual / Motion</p>
-        <h1 class="name" data-zh="<span class='slab'>手感</span>先于装饰。" data-en="<span class='slab'>Feel</span> comes first."><span class="slab">Feel</span> comes first.</h1>
+    <section class="hero home-panel" id="top" aria-labelledby="cover-title" data-pig-food-area="apple">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="cover-title" data-edit-key="hero-title">
+            <span class="hero-name" data-edit-key="hero-name">Yone.
+              <svg class="ink-mark hero-underline" viewBox="0 0 170 15" data-ink="mark" aria-hidden="true">
+                <path d="M3 10 C43 5 102 3 165 5" stroke-width="3.3" />
+                <path d="M71 12 C97 10 125 9 151 10" stroke-width="1.6" />
+              </svg>
+            </span>
+            <span class="hero-position"><span class="hero-discipline" data-edit-key="hero-discipline">UI/UX</span>
+            <span class="hero-role" data-edit-key="hero-role" data-zh="设计师" data-en="Designer">Designer</span></span>
+          </h1>
+          <p class="hero-lead" data-edit-key="hero-lead" data-zh="我做界面与交互设计。这里收录了我在消费、校园社交与 AI 产品中的实践。" data-en="I design interfaces and interactions. Here’s my work across commerce, campus social, and AI products.">I design interfaces and interactions. Here’s my work across commerce, campus social, and AI products.</p>
+          <a class="hero-action ui-button ui-button-primary" href="#work" data-door="work" data-edit-key="hero-action">
+            <span data-zh="查看作品" data-en="View work">View work</span>
+            <svg class="ui-icon" data-nudge="down" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#down"></use></svg>
+          </a>
+        </div>
+        <div class="hero-portrait">
+          <div class="hero-scene">
+            <svg class="hero-character ink-portrait" data-ink="cover" data-edit-key="hero-character"
+              viewBox="0 0 390 360" role="img" aria-labelledby="hero-portrait-title">
+              <title id="hero-portrait-title" data-zh="Yone 挥手打招呼的上半身线稿" data-en="Hand-drawn portrait of Yone waving">Hand-drawn portrait of Yone waving</title>
+              <defs>
+                <filter id="ink-brush" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="2" seed="17" />
+                  <feDisplacementMap in="SourceGraphic" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+              <g filter="url(#ink-brush)">
+                <path stroke-width="7.4" d="M119 145 C100 140 94 117 103 96 C113 72 136 52 161 47 Q151 42 145 41 Q166 37 181 45 Q178 36 174 31 Q187 32 196 43 C222 38 248 53 261 75 C278 100 274 131 258 151 Q260 132 253 120 C248 132 240 140 229 143 Q233 133 230 127 C224 139 211 148 201 149 Q203 136 199 128 C192 139 181 146 169 148 L170 130 C162 140 150 147 136 150 L139 137 Q128 144 122 155 Q117 151 119 145" />
+                <path stroke-width="6.6" d="M122 155 C122 181 130 201 150 216 C173 232 193 238 216 225 C242 211 255 180 258 151" />
+                <path d="M122 158 Q107 146 105 160 Q105 175 125 181" />
+                <path d="M258 154 Q274 145 273 159 Q271 175 253 180" />
+                <path stroke-width="4.6" d="M119 103 Q134 77 156 70" />
+                <path stroke-width="4.5" d="M215 61 Q222 79 212 103" />
+                <path stroke-width="9.4" d="M154 167 L153.5 171" />
+                <path stroke-width="9.4" d="M218 167 L217.6 171" />
+                <path stroke-width="4.3" d="M184 176 Q180 184 185 186" />
+                <path stroke-width="5.1" d="M165 197 Q183 214 205 196" />
+                <path stroke-width="7.1" d="M154 220 Q150 237 129 242 C77 248 53 273 46 326" />
+                <path stroke-width="7.1" d="M223 221 Q224 238 255 243 C284 246 303 257 310 240 L315 224" />
+                <g class="ink-wave-hand">
+                  <path stroke-width="6.4" d="M315 224 C312 210 295 202 295 194 Q293 187 299 187 Q305 186 313 194 L309 167 Q307 159 313 158 Q319 156 322 178 L323 154 Q323 146 329 146 Q336 146 335 154 L335 179 L343 162 Q348 154 353 160 Q357 165 351 174 L345 191 C344 206 340 216 339 224" />
+                </g>
+                <path stroke-width="6.8" d="M339 224 C344 254 339 278 320 291 Q305 301 279 287 L283 326" />
+                <path stroke-width="4.9" d="M315 224 Q327 230 339 224" />
+                <path stroke-width="5.5" d="M151 236 Q161 246 183 256 L157 277 L134 243" />
+                <path stroke-width="5.5" d="M228 235 Q210 250 194 256 L220 275 L242 241" />
+                <path stroke-width="4.8" d="M183 256 L178 266 L189 279 L200 267 L194 256" />
+                <path stroke-width="5" d="M189 279 Q183 300 179 326 Q189 329 201 326 Q199 304 191 279" />
+                <path stroke-width="3.8" d="M185 299 L196 307" />
+                <path stroke-width="5.4" d="M41 328 Q146 323 288 328" />
+                <g class="ink-flick">
+                  <path stroke-width="5.5" d="M301 148 Q296 140 289 136" />
+                  <path stroke-width="5.5" d="M348 140 Q354 132 360 131" />
+                </g>
+              </g>
+            </svg>
+            <div class="pig-slot hero-pig" data-pig-slot></div>
+          </div>
+        </div>
       </div>
-      <a class="orb" href="#about" data-orb data-door="about">
-        <svg class="orb-ring" viewBox="0 0 140 140" aria-hidden="true">
-          <defs>
-            <path id="orb-path" d="M70,70 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0" />
-          </defs>
-          <text>
-            <textPath href="#orb-path" data-zh="进行中  2027  手感  进行中  2027  手感  " data-en="In progress  2027  Feel  In progress  2027  Feel  ">进行中  2027  手感  进行中  2027  手感  </textPath>
-          </text>
-        </svg>
-        <i class="orb-core"></i>
-        <span class="visually-hidden" data-i="orbLabel">进行中，2027</span>
-      </a>
     </section>
 
-    <section class="intro" id="about">
-      <div class="intro-visual">
-        <figure class="portrait">
-          <img class="portrait-plane" data-portrait src="img/resume/yone-portrait-cutout.png" alt="李永超，UI/UX 设计师" width="1112" height="1415" />
-        </figure>
+    <section class="folio home-panel" id="work" aria-labelledby="work-title" data-pig-food-area="carrot">
+      <header class="section-head folio-head">
+        <h2 class="ink-heading" id="work-title"><span data-zh="产品案例" data-en="Product work">Product work</span>
+          <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+            <path d="M3 9 C32 9 74 2 140 5" stroke-width="3.1" />
+            <path d="M93 10 Q114 8 134 10" stroke-width="1.6" />
+          </svg>
+        </h2>
+        <p data-zh="从生鲜市集、校园运动，到游戏 AI 和双人小程序。" data-en="Four cases in commerce, campus sport, gaming AI and social design.">Four cases in commerce, campus sport, gaming AI and social design.</p>
+        <div class="folio-scene">
+          <svg class="folio-portrait ink-portrait" viewBox="0 0 400 280" data-ink="portrait" filter="url(#ink-brush)" aria-hidden="true">
+            <path stroke-width="7.6" d="M236 133 C224 124 222 108 229 94 C239 74 253 59 272 54 L263 46 Q279 44 290 51 Q288 44 286 40 Q297 42 303 52 C324 56 339 72 346 93 C353 111 346 129 334 140 Q336 127 332 119 Q321 132 308 136 L313 124 Q299 136 288 140 L290 128 Q279 141 265 145 L268 132 Q254 144 245 148 Q238 143 236 133" />
+            <path stroke-width="6.4" d="M245 148 Q238 176 257 192 C272 206 298 199 315 180 Q329 164 334 140" />
+            <path d="M334 141 Q348 134 348 146 Q343 158 330 160" />
+            <path stroke-width="4.9" d="M247 101 Q256 83 273 77" />
+            <path stroke-width="4.4" d="M304 69 Q314 83 311 99" />
+            <path stroke-width="8.6" d="M251 158 L250.5 161" />
+            <path stroke-width="8.6" d="M279 154 L278.5 158" />
+            <path stroke-width="4.2" d="M263 158 Q259 168 263 168" />
+            <path stroke-width="5" d="M259 179 Q269 189 285 177" />
+            <path stroke-width="7" d="M266 198 Q232 198 193 226 Q174 224 151 200" />
+            <path stroke-width="6.3" d="M151 200 C142 185 132 178 117 175 Q103 171 93 177 L65 193 Q57 198 61 205 Q65 210 74 205 L101 192 Q97 204 110 205 Q115 214 126 209 Q133 214 146 209" />
+            <path stroke-width="7" d="M146 209 Q166 246 186 249 Q208 251 225 233 L217 269" />
+            <path stroke-width="7" d="M314 183 C337 186 361 199 370 222 Q378 242 377 267" />
+            <path stroke-width="4.7" d="M150 203 L144 215" />
+            <path stroke-width="5.4" d="M266 199 Q278 210 292 216 L276 234 L255 203" />
+            <path stroke-width="5.4" d="M314 192 Q306 208 295 215 L314 232 L330 197" />
+            <path stroke-width="4.8" d="M292 216 L284 228 L293 239 L303 229 L296 215" />
+            <path stroke-width="5.1" d="M293 239 Q286 252 284 270 L301 268 Q301 254 294 240" />
+            <path stroke-width="4.1" d="M288 251 L299 257" />
+            <path stroke-width="5.2" d="M211 271 Q294 266 382 270" />
+            <g class="ink-flick">
+              <path d="M50 198 L44 201" />
+              <path stroke-width="4.4" d="M55 210 L51 217" />
+            </g>
+          </svg>
+          <div class="pig-slot folio-pig" data-pig-slot="cap"></div>
+        </div>
+      </header>
+      <div class="work-highlights" data-highlights role="region" aria-labelledby="work-title">
+        <ul class="highlight-track" role="list">
+          <li id="highlight-youcai">
+            <a class="cover-case highlight-card highlight-youcai" href="#work/youcai" data-chamber="youcai" data-chapter="work" data-door="youcai">
+              <span class="highlight-copy"><b data-zh="有菜市集" data-en="Youcai Market">Youcai Market</b><span data-zh="把菜市场里判断新鲜度的线索，带到手机上。" data-en="The cues of a fresh market, brought to a grocery app.">The cues of a fresh market, brought to a grocery app.</span></span>
+              <span class="highlight-art" aria-hidden="true">
+                <img class="art-back" src="img/projects/highlights/youcai-profile.webp" width="421" height="869" alt="" loading="lazy" draggable="false" />
+                <img class="art-front" src="img/projects/highlights/youcai-product.webp" width="564" height="1159" alt="" loading="lazy" draggable="false" />
+              </span>
+              <span class="highlight-open"><span data-zh="查看案例" data-en="View case">View case</span><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li id="highlight-dahuo">
+            <a class="cover-case highlight-card highlight-dahuo" href="#work/dahuo" data-chamber="dahuo" data-chapter="work" data-door="dahuo">
+              <span class="highlight-copy"><b data-zh="搭伙" data-en="Dahuo">Dahuo</b><span data-zh="从找到运动搭子，到一起出发。" data-en="From finding a campus teammate to meeting on the track.">From finding a campus teammate to meeting on the track.</span></span>
+              <span class="highlight-art" aria-hidden="true">
+                <img class="art-back" src="img/projects/highlights/dahuo-events.webp" width="240" height="502" alt="" loading="lazy" draggable="false" />
+                <img class="art-front" src="img/projects/highlights/dahuo-run.webp" width="240" height="501" alt="" loading="lazy" draggable="false" />
+                <img class="art-front run-sequence" src="img/projects/highlights/dahuo-countdown.webp" width="240" height="501" alt="" loading="lazy" draggable="false" />
+              </span>
+              <span class="highlight-open"><span data-zh="查看案例" data-en="View case">View case</span><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li id="highlight-combos">
+            <a class="cover-case highlight-card highlight-combos" href="#work/combos" data-chamber="combos" data-chapter="work" data-door="combos">
+              <span class="highlight-copy"><b>Combos.fun</b><span data-zh="让游戏创作者在同一套工具里生成和编排素材。" data-en="Tools for game creators to generate assets and build covers.">Tools for game creators to generate assets and build covers.</span></span>
+              <span class="highlight-art" aria-hidden="true">
+                <img class="art-back" src="img/projects/highlights/combos-covers.webp" width="477" height="283" alt="" loading="lazy" draggable="false" />
+                <img class="art-front" src="img/projects/highlights/combos-editor.webp" width="660" height="482" alt="" loading="lazy" draggable="false" />
+              </span>
+              <span class="highlight-open"><span data-zh="查看案例" data-en="View case">View case</span><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li id="highlight-love-points">
+            <a class="cover-case highlight-card highlight-love" href="#work/love-points" data-chamber="love-points" data-chapter="work" data-door="lovePoints">
+              <span class="highlight-copy"><b>Love Points</b><span data-zh="用双人任务、积分和奖励，记下日常的心意。" data-en="A private Mini Program for two people to notice small acts of care.">A private Mini Program for two people to notice small acts of care.</span></span>
+              <span class="highlight-art" aria-hidden="true">
+                <img class="art-back" src="img/projects/highlights/love-mark.webp" width="360" height="360" alt="" loading="lazy" draggable="false" />
+                <img class="art-front" src="img/projects/highlights/love-pairing.webp" width="387" height="843" alt="" loading="lazy" draggable="false" />
+              </span>
+              <span class="highlight-open"><span data-zh="查看案例" data-en="View case">View case</span><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+        </ul>
+        <div class="highlight-controls" hidden>
+          <div class="highlight-dots" role="tablist" aria-label="Choose a project"></div>
+          <button type="button" class="highlight-play" aria-label="Play gallery">
+            <span class="play-icon" aria-hidden="true"></span><span class="pause-icon" aria-hidden="true"></span>
+            <svg class="ui-icon replay-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#refresh-1"></use></svg>
+          </button>
+        </div>
       </div>
+    </section>
+
+    <section class="intro home-panel" id="about" data-i-aria="navAbout" aria-label="About">
       <div class="intro-copy">
         <p data-zh="Yone。李永超。做<span class='chip tone-clay'>交互</span>、<span class='chip tone-ash'>视觉</span>和<span class='chip tone-slate'>动效</span>。东北师范大学设计硕士，UI/UX Designer，面向 2027 届。" data-en="Yone. Li Yongchao. <span class='chip tone-clay'>Interaction</span>, <span class='chip tone-ash'>visual</span> and <span class='chip tone-slate'>motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.">Yone. Li Yongchao. <span class="chip tone-clay">Interaction</span>, <span class="chip tone-ash">visual</span> and <span class="chip tone-slate">motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.</p>
         <p data-zh="熟知 Apple Design、Material Design、Fluent UI。能按规范独立做界面，也能用 Cursor、Codex 把稿还原成代码。" data-en="I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.">I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.</p>
-        <p data-zh="作品以一行一行列出。指针靠近时，预览跟着走。经历写在简历里。" data-en="Work sits in a list. Each case opens into the problem, the interface and the next design question.">Work sits in a list. Each case opens into the problem, the interface and the next design question.</p>
         <ul class="help">
           <li>
             <b data-i="sk1">交互</b>
@@ -116,9 +242,10 @@
           </li>
         </ul>
       </div>
+      <div class="pig-slot about-pig" data-pig-slot="sleepy"></div>
     </section>
 
-    <section class="manifest" id="say">
+    <section class="manifest home-panel" id="say">
       <div class="manifest-pin">
         <p class="line" data-zh="我是 <span class='slab'>Yone</span>。" data-en="I am <span class='slab'>Yone</span>.">我是 <span class="slab">Yone</span>。</p>
         <p class="line" data-zh="做<span class='chip tone-clay'>交互</span>、<span class='chip tone-ash'>视觉</span>和<span class='chip tone-slate'>动效</span>。" data-en="<span class='chip tone-clay'>Interaction</span>, <span class='chip tone-ash'>visual</span> and <span class='chip tone-slate'>motion</span>.">做<span class="chip tone-clay">交互</span>、<span class="chip tone-ash">视觉</span>和<span class="chip tone-slate">动效</span>。</p>
@@ -128,221 +255,564 @@
       </div>
     </section>
 
-    <section class="folio" id="work">
-      <header class="section-head">
-        <h2 data-zh="产品案例" data-en="Product work">Product work</h2>
-        <p>Four products across commerce, campus social, AI tools and private relationship rituals.</p>
-      </header>
-      <div class="folio-list">
-        <a class="folio-row" href="#work/youcai" data-chamber="youcai" data-chapter="work" data-door="youcai">
-          <span class="folio-stage tone-clay">菜</span>
-          <span class="folio-copy">
-            <b>Youcai Market</b>
-            <i>Mobile grocery shopping shaped around freshness, trust and a shorter route to purchase.</i>
-          </span>
-          <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/youcai-market.png" alt="" /></i>
-          </span>
-          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
-        </a>
-        <a class="folio-row" href="#work/dahuo" data-chamber="dahuo" data-chapter="work" data-door="dahuo">
-          <span class="folio-stage tone-ash">搭</span>
-          <span class="folio-copy">
-            <b>Dahuo · Campus Sport</b>
-            <i>A social sports experience that turns intent into a nearby activity and a reliable teammate.</i>
-          </span>
-          <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/dahuo-campus.png" alt="" /></i>
-          </span>
-          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
-        </a>
-        <a class="folio-row" href="#work/combos" data-chamber="combos" data-chapter="work" data-door="combos">
-          <span class="folio-stage tone-ink">C</span>
-          <span class="folio-copy">
-            <b>Combos.fun</b>
-            <i>Production UI/UX for a gaming AI agent across web, mobile and live operations.</i>
-          </span>
-          <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/combos-fun.png" alt="" /></i>
-          </span>
-          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
-        </a>
-        <a class="folio-row" href="#work/love-points" data-chamber="love-points" data-chapter="work" data-door="lovePoints">
-          <span class="folio-stage love-stage">♥</span>
-          <span class="folio-copy">
-            <b>Love Points</b>
-            <i>A private WeChat Mini Program for shared tasks, points, rewards and small daily rituals.</i>
-          </span>
-          <span class="folio-scatter" aria-hidden="true">
-            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
-            <i class="scatter-tile"><img src="img/projects/love-points.png" alt="" /></i>
-          </span>
-          <span class="folio-action" data-zh="查看详情" data-en="View case">View case</span>
-        </a>
-      </div>
-    </section>
+    <section class="craft" id="skills" aria-labelledby="practice-title" data-pig-food-area="strawberry">
+      <div class="practice-opening home-panel" data-edit-wrapper>
+        <header class="section-head">
+          <h2 class="ink-heading" id="practice-title"><span data-zh="实践" data-en="Practice">Practice</span>
+            <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+              <path d="M3 8 Q52 5 106 5 Q134 5 139 8 Q123 11 93 11" stroke-width="2.9" />
+            </svg>
+          </h2>
+          <p data-zh="从项目里的设计取舍，到可以亲手试的交互。" data-en="Design decisions from my projects and small interactions you can try yourself.">Design decisions from my projects and small interactions you can try yourself.</p>
+        </header>
 
-    <section class="craft" id="skills">
-      <header class="section-head">
-        <h2 data-zh="实践" data-en="Practice">Practice</h2>
-        <p>Methods, static work and an intentionally empty seat for moving images.</p>
-      </header>
-      <div class="craft-viewport">
-        <div class="craft-track">
-          <a class="craft-card" href="thinking.html" data-door="thinking">
-            <div class="craft-stage thinking-stage">
-              <b>↔</b>
-              <span>Design Thinking · Interactive</span>
+        <section class="practice-module" aria-labelledby="album-title" data-album-rail>
+          <header class="practice-module-head">
+            <h3 id="album-title" data-zh="唱片架" data-en="Album Rail">Album Rail</h3>
+            <p id="album-help" data-zh="左右滑动翻看项目，点一下中间的封套抽出唱片。" data-en="Drag or swipe to browse. Select the centre sleeve to pull out its record.">Drag or swipe to browse. Select the centre sleeve to pull out its record.</p>
+          </header>
+          <div class="album-rail">
+            <div class="album-stage" data-album-stage aria-describedby="album-help">
+              <ul class="album-stack" role="list">
+                <li class="album-item album-youcai" data-position="0" data-case="youcai" data-route-name="youcai" data-note-zh="用大图和直观的状态提示，让人在浏览时就能判断食材的新鲜度。" data-note-en="Show freshness at a glance with large produce photos and clear status cues.">
+                  <span class="album-vinyl" aria-hidden="true"></span>
+                  <button class="album-sleeve" type="button" aria-current="true">
+                    <img src="img/projects/youcai/02-cover.jpg" alt="" loading="lazy" decoding="async" draggable="false" />
+                    <span class="album-cover-name" data-zh="有菜市集" data-en="Youcai Market">Youcai Market</span>
+                  </button>
+                </li>
+                <li class="album-item album-dahuo" data-position="1" data-case="dahuo" data-route-name="dahuo" data-note-zh="报名之前就明确时间、地点和参与方式，减少约人运动时来回确认的成本。" data-note-en="Put time, place, and expectations up front so joining a campus game takes less back-and-forth.">
+                  <span class="album-vinyl" aria-hidden="true"></span>
+                  <button class="album-sleeve" type="button" tabindex="-1">
+                    <img src="img/projects/dahuo/15-project-cover.jpg" alt="" loading="lazy" decoding="async" draggable="false" />
+                    <span class="album-cover-name" data-zh="搭伙" data-en="Dahuo">Dahuo</span>
+                  </button>
+                </li>
+                <li class="album-item album-combos" data-position="2" data-case="combos" data-route-name="combos" data-note-zh="让素材生成能在同一段对话中继续迭代，并沿用现有产品的界面语言。" data-note-en="Let people refine generated assets in the same conversation, using the product’s existing design language.">
+                  <span class="album-vinyl" aria-hidden="true"></span>
+                  <button class="album-sleeve" type="button" tabindex="-1">
+                    <img src="img/projects/combos-fun.png" alt="" loading="lazy" decoding="async" draggable="false" />
+                    <span class="album-cover-name">Combos.fun</span>
+                  </button>
+                </li>
+                <li class="album-item album-love" data-position="-1" data-case="love-points" data-route-name="lovePoints" data-note-zh="用任务、积分和奖励，让两个人可以记下具体的心意。" data-note-en="Use tasks, points, and rewards to help two people notice small acts of care.">
+                  <span class="album-vinyl" aria-hidden="true"></span>
+                  <button class="album-sleeve" type="button" tabindex="-1">
+                    <img src="img/projects/love-points-avatar.png" alt="" loading="lazy" decoding="async" draggable="false" />
+                    <span class="album-cover-name">Love Points</span>
+                  </button>
+                </li>
+              </ul>
             </div>
-            <p>Adjust radius, type, spacing and contrast. See the recommendation while you make the decision.</p>
-          </a>
-          <article class="craft-card" data-chamber="poster" data-chapter="skills" data-door="poster" tabindex="0" role="button">
-            <div class="craft-stage tone-dusk">
-              <b>报</b>
-              <span data-zh="海报" data-en="Posters · Static archive">Posters · Static archive</span>
+            <div class="album-toolbar">
+              <div class="album-description" aria-live="polite" aria-atomic="true">
+                <h4 data-album-name>Youcai Market</h4>
+                <p data-album-note>Show freshness at a glance with large produce photos and clear status cues.</p>
+              </div>
+              <div class="album-actions">
+                <div class="album-stepper">
+                  <button class="ui-button ui-button-icon" type="button" data-album-step="-1" data-i-aria="albumPrevious" aria-label="Previous project">
+                    <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg>
+                  </button>
+                  <span class="album-count" data-album-count aria-hidden="true">01 / 04</span>
+                  <button class="ui-button ui-button-icon" type="button" data-album-step="1" data-i-aria="albumNext" aria-label="Next project">
+                    <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
+                  </button>
+                </div>
+                <a class="ui-button ui-button-tinted" href="#work/youcai" data-album-case data-chamber="youcai" data-chapter="work" data-door="youcai">
+                  <span data-zh="看案例" data-en="View case">View case</span>
+                  <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
+                </a>
+              </div>
             </div>
-            <p>Weight on one sheet: type, edge and air. A static entry ready for future material.</p>
-          </article>
-          <article class="craft-card is-pending" aria-label="Video, coming soon">
-            <div class="craft-stage tone-ink">
-              <b>00</b>
-              <span>Video · Coming soon</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="practice-module home-panel" aria-labelledby="motion-title" data-motion-lab>
+        <header class="practice-module-head">
+          <h3 id="motion-title" data-zh="动效曲线" data-en="Motion curves">Motion curves</h3>
+          <p data-zh="选一条曲线再重放。三种缓动走同样的距离，都用 480 毫秒。" data-en="Pick a curve and replay the move. Each one covers the same distance in 480 milliseconds.">Pick a curve and replay the move. Each one covers the same distance in 480 milliseconds.</p>
+        </header>
+        <div class="motion-lab">
+          <div class="motion-visual">
+            <svg class="motion-plot" viewBox="0 0 352 180" aria-hidden="true" focusable="false">
+              <path class="motion-grid" d="M28 24H332 M28 56H332 M28 88H332 M28 120H332 M104 24V152 M180 24V152 M256 24V152 M332 24V152" />
+              <path class="motion-axes" d="M28 24V152H332" />
+              <path class="motion-reference" d="M28 152L332 24" />
+              <path class="motion-curve" data-motion-curve d="M28 152C94.88 24 137.44 24 332 24" />
+              <circle class="motion-dot" data-motion-dot cx="28" cy="152" r="5" />
+              <text x="28" y="14" data-zh="进度" data-en="Progress">Progress</text>
+              <text x="332" y="174" text-anchor="end" data-zh="时间" data-en="Time">Time</text>
+            </svg>
+            <div class="motion-runway" aria-hidden="true"><i class="motion-marker" data-motion-marker></i></div>
+          </div>
+          <div class="motion-controls">
+            <div class="ui-segments motion-presets" role="group" data-i-aria="motionCurve" aria-label="Easing curve">
+              <button type="button" data-curve="linear" aria-pressed="false" data-zh="匀速" data-en="Linear">Linear</button>
+              <button type="button" data-curve="ease-out" aria-pressed="true" data-zh="减速" data-en="Ease out">Ease out</button>
+              <button type="button" data-curve="ease-in-out" aria-pressed="false" data-zh="两端慢" data-en="Ease in-out">Ease in-out</button>
             </div>
-            <p>No placeholder film. This slot stays honest until there is a finished piece worth watching.</p>
-          </article>
+            <p class="motion-note" data-motion-note>Moves right away, then slows as it settles.</p>
+            <label class="motion-scrubber">
+              <span data-zh="拖动时间轴" data-en="Scrub timeline">Scrub timeline</span>
+              <span class="motion-time" data-motion-time aria-hidden="true">0 ms</span>
+              <input type="range" min="0" max="480" value="0" step="1" data-motion-scrub aria-valuetext="0 ms" />
+            </label>
+            <button class="ui-button ui-button-raised" type="button" data-motion-replay>
+              <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#refresh-1"></use></svg>
+              <span data-zh="重放动效" data-en="Replay motion">Replay motion</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section class="practice-module home-panel" aria-labelledby="more-practice-title">
+        <header class="practice-module-head">
+          <h3 id="more-practice-title" data-zh="更多实践" data-en="More practice">More practice</h3>
+        </header>
+        <ul class="practice-links" role="list">
+          <li>
+            <h4 data-zh="线条漫画库" data-en="Line Comics">Line Comics</h4>
+            <p data-zh="小猪、人物和食物的互动线稿，可播放，也可下载 SVG。" data-en="Play or download line drawings of a pig, a person, and their lunch.">Play or download line drawings of a pig, a person, and their lunch.</p>
+            <a class="ui-button" href="ink-library.html">
+              <span data-zh="打开漫画库" data-en="Open the comics">Open the comics</span>
+              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
+            </a>
+          </li>
+          <li>
+            <h4 data-zh="设计思考" data-en="Design Thinking">Design Thinking</h4>
+            <p data-zh="动手调圆角、字号、间距和对比度，观察界面如何变化。" data-en="Adjust radius, type, spacing, and contrast to see how each changes an interface.">Adjust radius, type, spacing, and contrast to see how each changes an interface.</p>
+            <a class="ui-button" href="thinking.html" data-door="thinking">
+              <span data-zh="打开实验" data-en="Open experiments">Open experiments</span>
+              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
+            </a>
+          </li>
+          <li>
+            <h4 data-zh="海报" data-en="Posters">Posters</h4>
+            <p data-zh="一张纸上的文字、裁切和留白练习。" data-en="Studies in type, crop, and whitespace on a single sheet.">Studies in type, crop, and whitespace on a single sheet.</p>
+            <a class="ui-button" href="#skills/poster" data-chamber="poster" data-chapter="skills" data-door="poster">
+              <span data-zh="打开档案" data-en="Open archive">Open archive</span>
+              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
+            </a>
+          </li>
+          <li>
+            <h4 data-zh="影像" data-en="Video">Video</h4>
+            <p data-zh="待作品完成后更新。" data-en="Films will be added here once finished.">Films will be added here once finished.</p>
+          </li>
+        </ul>
+      </section>
     </section>
 
-    <section class="reach" id="contact">
-      <h2 data-zh="联系我" data-en="Write to me">联系我</h2>
+    <section class="reach home-panel" id="contact">
+      <h2 class="ink-heading"><span data-zh="联系我" data-en="Write to me">Write to me</span>
+        <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+          <path d="M3 9 C47 6 93 7 141 4" stroke-width="3" />
+          <path d="M7 12 Q37 11 56 11" stroke-width="1.5" />
+        </svg>
+      </h2>
       <p class="reach-lead" data-zh="要看经历，先走简历。也可以直接写信。" data-en="The record is on the resume. You can also write.">要看经历，先走简历。也可以直接写信。</p>
       <div class="reach-row">
-        <a class="pulse" href="resume.html" data-door="resume" data-magnet>
-          <i class="pulse-fill"></i>
-          <i class="pulse-sheen"></i>
+        <a class="ui-button" href="resume.html" data-door="resume">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#document"></use></svg>
           <span data-i="toResume">看简历</span>
         </a>
-        <a class="pulse" href="mailto:liyc592@nenu.edu.cn" data-magnet>
-          <i class="pulse-fill"></i>
-          <i class="pulse-sheen"></i>
+        <a class="ui-button ui-button-tinted" href="mailto:liyc592@nenu.edu.cn">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#mail"></use></svg>
           <span data-i="mail">写信</span>
         </a>
-        <button type="button" class="pulse copy" data-copy="liyc592@nenu.edu.cn" data-magnet>
-          <i class="pulse-fill"></i>
-          <i class="pulse-sheen"></i>
+        <button type="button" class="ui-button copy" data-copy="liyc592@nenu.edu.cn">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#copy-2"></use></svg>
           <span data-i="copy">复制邮箱</span>
         </button>
       </div>
+      <div class="pig-slot reach-pig" data-pig-slot="beret"></div>
     </section>
   </main>
 
-  <footer class="site">
-    <span data-i="foot">李永超 · UI/UX Designer</span>
-    <span>2026</span>
+  <footer class="site portfolio-footer">
+    <nav class="footer-directory" aria-label="Portfolio directory" data-i-aria="directory">
+      <details open>
+        <summary data-i="navWork">Work</summary>
+        <ul>
+          <li><a href="#work/youcai" data-chamber="youcai" data-chapter="work" data-door="youcai" data-zh="有菜市集" data-en="Youcai Market">Youcai Market</a></li>
+          <li><a href="#work/dahuo" data-chamber="dahuo" data-chapter="work" data-door="dahuo" data-zh="搭伙" data-en="Dahuo">Dahuo</a></li>
+          <li><a href="#work/combos" data-chamber="combos" data-chapter="work" data-door="combos">Combos.fun</a></li>
+          <li><a href="#work/love-points" data-chamber="love-points" data-chapter="work" data-door="lovePoints">Love Points</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary data-i="navSkills">Practice</summary>
+        <ul>
+          <li><a href="#skills" data-door="skills" data-zh="唱片架与动效曲线" data-en="Album rail &amp; motion curves">Album rail &amp; motion curves</a></li>
+          <li><a href="ink-library.html" data-zh="线条漫画库" data-en="Line Comics">Line Comics</a></li>
+          <li><a href="thinking.html" data-door="thinking" data-zh="设计思考" data-en="Design Thinking">Design Thinking</a></li>
+          <li><a href="#skills/poster" data-chamber="poster" data-chapter="skills" data-door="poster" data-zh="海报" data-en="Posters">Posters</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary data-i="navAbout">About</summary>
+        <ul>
+          <li><a href="#about" data-door="about" data-zh="关于我" data-en="About Yone">About Yone</a></li>
+          <li><a href="resume.html" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a></li>
+          <li><a href="#contact" data-door="contact" data-i="navContact">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+    <div class="footer-credit"><span data-i="foot">李永超 · UI/UX Designer</span><span>2026</span></div>
   </footer>
 
   <div class="chamber" id="chamber" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="chamber-title">
-    <button type="button" class="chamber-close" data-i="roomClose">回目录</button>
+    <button type="button" class="chamber-close ui-button ui-button-raised">
+      <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg>
+      <span data-i="roomClose">回目录</span>
+    </button>
     <div class="chamber-scroll" data-chamber-scroll></div>
   </div>
 
+  <template id="ink-pig">
+    <button class="pig-button" type="button" aria-label="Poke the pig" data-i-aria="pigPlay">
+      <span class="pig-figure" aria-hidden="true">
+        <svg class="pig-ink ink-portrait" viewBox="0 0 160 128" data-ink="pig">
+          <g class="pig-head" filter="url(#ink-brush)">
+            <path class="pig-outline" stroke-width="5.1" d="M56 44 C49 52 39 52 33 46 C28 39 42 29 55 26 C68 23 80 28 80 38 C91 35 104 37 113 44 C122 37 134 45 142 56 C151 67 154 77 141 80 C136 80 131 83 126 85 C112 90 104 81 109 60" />
+            <path d="M56 44 Q43 53 36 64" />
+            <path stroke-width="4.8" d="M31 99 C36 109 45 114 57 115" />
+            <path d="M130 85 Q133 96 125 106" />
+            <path stroke-width="5.1" d="M35 64 C22 64 13 73 14 84 C15 95 27 101 42 99 C55 98 59 89 57 81 C54 71 46 63 35 64 Z" />
+            <path stroke-width="5.9" d="M30 79 L29 83" />
+            <path stroke-width="5.9" d="M42 81 L41.3 85" />
+            <path class="pig-eye" stroke-width="8.2" d="M58 62 L57.7 64" />
+            <g class="pig-wink-eye">
+              <path class="pig-eye" stroke-width="8.5" d="M82 71 L81.7 73" />
+            </g>
+            <path stroke-width="3.6" d="M88 86 L92 81" />
+            <path stroke-width="3.5" d="M96 88 L100 83" />
+            <ellipse class="pig-bite" cx="48" cy="103" rx="11" ry="7" />
+          </g>
+        </svg>
+        <svg class="pig-effects ink-mark" viewBox="0 0 160 128">
+          <g class="pig-hop-marks" stroke-width="3.7">
+            <path d="M13 55 Q7 51 5 47" />
+            <path d="M21 47 L16 39" />
+            <path d="M139 101 Q147 98 152 94" />
+          </g>
+          <path class="pig-heart" pathLength="1" stroke-width="3.9"
+            d="M27 32 C21 28 9 22 9 15 C9 7 19 7 23 14 C26 5 37 7 38 13 C39 19 32 27 27 32 Z" />
+          <g class="pig-hat" filter="url(#ink-brush)" stroke-width="4">
+            <path class="pig-hat-shape" pathLength="1" d="M50 37 C51 25 62 15 77 15 C93 14 104 23 105 36 Q91 42 69 42 Q52 48 36 45 Q31 43 37 40 Z" />
+            <path class="pig-hat-line" pathLength="1" d="M50 37 Q74 39 105 36 M78 16 Q70 22 69 33" />
+          </g>
+          <g class="pig-burp-puff" stroke-width="3.7">
+            <path d="M33 104 Q22 104 18 98 C14 92 19 87 25 91 Q29 94 24 97" />
+            <path d="M12 106 Q7 105 4 100 M12 90 L7 86" />
+          </g>
+        </svg>
+      </span>
+      <span class="pig-invite" data-i="pigPlay">Poke the pig</span>
+      <span class="pig-feed-count" hidden></span>
+    </button>
+    <span class="pig-status visually-hidden" role="status" aria-atomic="true"></span>
+  </template>
+
+  <template id="case-portrait">
+    <div class="case-scene">
+      <svg class="case-portrait ink-portrait" viewBox="0 0 370 310" data-ink="portrait" filter="url(#ink-brush)" aria-hidden="true">
+        <path stroke-width="7.5" d="M164 133 C150 124 151 105 159 88 C168 68 188 54 203 50 L194 42 Q211 39 225 45 Q224 39 220 34 Q235 36 244 47 C266 47 290 61 302 84 C315 105 310 127 295 142 Q301 128 295 118 Q282 133 272 136 L275 123 Q262 137 247 141 L251 128 Q239 140 224 145 L228 132 Q217 143 200 145 L205 132 Q193 140 177 145 Q170 141 164 133" />
+        <path stroke-width="6.6" d="M177 145 C178 170 190 184 208 195 C227 206 242 202 260 189 Q284 169 295 142" />
+        <path d="M295 143 Q311 136 309 150 Q303 164 286 164" />
+        <path stroke-width="4.5" d="M174 98 Q187 77 208 72" />
+        <path stroke-width="4.3" d="M247 64 Q259 83 255 104" />
+        <path stroke-width="5.1" d="M188 155 Q194 163 205 159" />
+        <path stroke-width="5.1" d="M222 156 Q232 166 243 158" />
+        <path stroke-width="4.1" d="M212 161 Q208 172 213 172" />
+        <path stroke-width="4.7" d="M213 184 Q220 186 230 183" />
+        <path stroke-width="6.8" d="M203 192 C168 203 153 211 141 232 Q105 222 92 245 Q85 260 83 270" />
+        <path stroke-width="6.9" d="M268 182 Q270 198 289 202 C325 212 347 230 349 250 Q348 262 339 271" />
+        <path stroke-width="5.6" d="M84 270 Q96 279 106 269 Q113 254 122 248 C130 234 140 230 149 237 Q159 241 151 248 L142 249 Q155 251 151 259 Q147 265 136 261 Q132 270 121 270" />
+        <path stroke-width="4.6" d="M130 235 L107 194 Q103 188 109 186 Q113 183 117 190 L140 232" />
+        <path stroke-width="4.6" d="M151 259 L160 276 L152 273 L145 264" />
+        <path stroke-width="5.4" d="M200 197 Q211 214 228 220 L208 238 L189 201" />
+        <path stroke-width="5.4" d="M272 196 Q253 212 239 219 L258 237 L284 202" />
+        <path stroke-width="4.8" d="M228 220 L222 230 L233 243 L245 230 L239 220" />
+        <path stroke-width="4.8" d="M233 243 L229 273" />
+        <path stroke-width="4.3" d="M235 244 L242 270" />
+        <path stroke-width="6.2" d="M56 282 Q132 258 198 285 Q260 261 337 272 L351 289 Q263 283 198 303 Q144 283 64 298 Z" />
+        <path stroke-width="4.1" d="M198 286 L198 301" />
+        <path stroke-width="3.7" d="M230 285 Q260 275 286 278" />
+      </svg>
+      <div class="pig-slot case-pig" data-pig-slot="sleepy"></div>
+    </div>
+  </template>
+
   <template data-chamber="youcai">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="pear">
       <header class="inner-hero case-head">
-        <h1 id="chamber-title">Youcai Market</h1>
-        <p class="lead">A grocery shopping concept that makes fresh food feel easy to scan, compare and trust.</p>
+        <h1 id="chamber-title" data-en="Youcai Market" data-zh="有菜市集">Youcai Market</h1>
+        <p class="lead" data-en="A grocery shopping concept that makes fresh food feel easy to scan, compare and trust." data-zh="一款面向生鲜购物的移动应用概念设计，帮助用户浏览、比较商品并判断新鲜度。">A grocery shopping concept that makes fresh food feel easy to scan, compare and trust.</p>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>UI/UX design</dd></div>
-          <div><dt>Focus</dt><dd>Browse · Trust · Checkout</dd></div>
-          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+          <div><dt data-en="Role" data-zh="个人职责">Role</dt><dd data-en="UI/UX design" data-zh="UI/UX 设计">UI/UX design</dd></div>
+          <div><dt data-en="Focus" data-zh="设计重点">Focus</dt><dd data-en="Browse · Trust · Checkout" data-zh="浏览 · 信任 · 结算">Browse · Trust · Checkout</dd></div>
+          <div><dt data-en="Platform" data-zh="平台">Platform</dt><dd data-en="Mobile app" data-zh="移动应用">Mobile app</dd></div>
         </dl>
       </header>
-      <figure class="case-visual case-visual-warm" data-beat><img src="img/projects/youcai-market.png" alt="Youcai Market case-study screens" /></figure>
+      <figure class="case-visual case-gallery" data-beat>
+        <figcaption>
+          <strong data-en="Project gallery" data-zh="项目图集">Project gallery</strong>
+          <span data-en="Open any image in a new tab to inspect the original." data-zh="点按图片，在新标签页查看原稿。">Open any image in a new tab to inspect the original.</span>
+        </figcaption>
+        <ul class="board-track" role="list" id="youcai-boards">
+          <li>
+            <a class="board-link" href="img/projects/youcai/02-cover.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/02-cover-560.webp" srcset="img/projects/board-previews/02-cover-560.webp 560w, img/projects/board-previews/02-cover-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Youcai Market project cover" data-alt-zh="有菜市集项目封面" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Project cover" data-zh="项目封面">Project cover</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/03-market-context.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/03-market-context-560.webp" srcset="img/projects/board-previews/03-market-context-560.webp 560w, img/projects/board-previews/03-market-context-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Project background and fresh grocery market research" data-alt-zh="生鲜电商背景与市场调研" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Market context" data-zh="市场背景">Market context</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/04-user-research.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/04-user-research-560.webp" srcset="img/projects/board-previews/04-user-research-560.webp 560w, img/projects/board-previews/04-user-research-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="User profiles and shopping needs across age groups" data-alt-zh="不同年龄用户的购物需求" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="User research" data-zh="用户研究">User research</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/05-competitive-analysis.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/05-competitive-analysis-560.webp" srcset="img/projects/board-previews/05-competitive-analysis-560.webp 560w, img/projects/board-previews/05-competitive-analysis-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Feature comparison of Youcai Market and four grocery apps" data-alt-zh="有菜市集与四款生鲜应用的功能对照" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Competitive analysis" data-zh="竞品分析">Competitive analysis</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/06-product-architecture.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/06-product-architecture-560.webp" srcset="img/projects/board-previews/06-product-architecture-560.webp 560w, img/projects/board-previews/06-product-architecture-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="App architecture for home, cart, market, messages and profile" data-alt-zh="首页、购物车、市集、消息和个人中心的产品架构" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Product architecture" data-zh="产品架构">Product architecture</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/07-survey.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/07-survey-560.webp" srcset="img/projects/board-previews/07-survey-560.webp 560w, img/projects/board-previews/07-survey-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Survey findings and how they informed app features" data-alt-zh="调研问卷结果与功能取舍" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Survey findings" data-zh="问卷发现">Survey findings</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/08-interface-overview.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/08-interface-overview-560.webp" srcset="img/projects/board-previews/08-interface-overview-560.webp 560w, img/projects/board-previews/08-interface-overview-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Overview of the grocery app and its five main sections" data-alt-zh="应用的五个主要功能区" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Interface overview" data-zh="界面总览">Interface overview</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/09-discounts.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/09-discounts-560.webp" srcset="img/projects/board-previews/09-discounts-560.webp 560w, img/projects/board-previews/09-discounts-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Discount screens with product cards and stall information" data-alt-zh="商品大卡、折扣与摊位信息" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Product &amp; discounts" data-zh="商品与优惠">Product &amp; discounts</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/10-market-search.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/10-market-search-560.webp" srcset="img/projects/board-previews/10-market-search-560.webp 560w, img/projects/board-previews/10-market-search-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Market browsing, category filters and search" data-alt-zh="市集分类筛选与搜索" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Market search" data-zh="市集检索">Market search</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/11-display-modes.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/11-display-modes-560.webp" srcset="img/projects/board-previews/11-display-modes-560.webp 560w, img/projects/board-previews/11-display-modes-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Profile screens in default, dark and large-text modes" data-alt-zh="个人中心的默认、深色和长辈显示模式" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Display modes" data-zh="显示模式">Display modes</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/youcai/12-food-preferences.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/12-food-preferences-560.webp" srcset="img/projects/board-previews/12-food-preferences-560.webp 560w, img/projects/board-previews/12-food-preferences-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Food preference bubbles and their effect on recommendations" data-alt-zh="饮食偏好气泡与推荐内容" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Food preferences" data-zh="饮食偏好">Food preferences</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link board-tall" href="img/projects/youcai/13-design-system.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/13-design-system-560.webp" srcset="img/projects/board-previews/13-design-system-560.webp 560w, img/projects/board-previews/13-design-system-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="2634" alt="Colors, typography, icons, cards and membership levels" data-alt-zh="配色、字体、图标、卡片和会员等级" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Design system" data-zh="设计规范">Design system</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+        </ul>
+      </figure>
       <div class="case-notes">
-        <article data-beat><span>01</span><h2>Make freshness legible</h2><p>Produce is difficult to judge through a screen. The visual system uses warm market color, large product imagery and direct status cues so quality is read before detail.</p></article>
-        <article data-beat><span>02</span><h2>Reduce the buying path</h2><p>Discovery, choice and confirmation stay close together. The interface avoids decorative detours when the user is ready to act.</p></article>
-        <article data-beat><span>03</span><h2>Next question</h2><p>I would test whether delivery expectations, origin information and substitution rules appear early enough to support trust.</p></article>
+        <article data-beat><span>01</span><h2 data-en="Make freshness legible" data-zh="让新鲜度看得见">Make freshness legible</h2><p data-en="Produce is difficult to judge through a screen. The visual system uses warm market color, large product imagery and direct status cues so quality is read before detail." data-zh="用户隔着屏幕很难判断菜品质量。我用暖色、大幅商品图和直接的状态提示，让人先看到关心的信息。">Produce is difficult to judge through a screen. The visual system uses warm market color, large product imagery and direct status cues so quality is read before detail.</p></article>
+        <article data-beat><span>02</span><h2 data-en="Reduce the buying path" data-zh="缩短购买路径">Reduce the buying path</h2><p data-en="Discovery, choice and confirmation stay close together. The interface avoids decorative detours when the user is ready to act." data-zh="浏览、挑选和确认集中在连贯的操作里，让已经选好商品的人可以直接结算。">Discovery, choice and confirmation stay close together. The interface avoids decorative detours when the user is ready to act.</p></article>
+        <article data-beat><span>03</span><h2 data-en="Next question" data-zh="下一步验证">Next question</h2><p data-en="I would test whether delivery expectations, origin information and substitution rules appear early enough to support trust." data-zh="我想测试配送时间、产地信息和缺货替换规则出现得是否足够早，能否帮助用户安心购买。">I would test whether delivery expectations, origin information and substitution rules appear early enough to support trust.</p></article>
       </div>
     </article>
   </template>
 
   <template data-chamber="dahuo">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="apple">
       <header class="inner-hero case-head">
-        <h1 id="chamber-title">Dahuo</h1>
-        <p class="lead">A campus sports product that helps students find an activity, form a team and show up with less uncertainty.</p>
+        <h1 id="chamber-title" data-en="Dahuo" data-zh="搭伙">Dahuo</h1>
+        <p class="lead" data-en="A campus sports product that helps students find an activity, form a team and show up with less uncertainty." data-zh="为大学生设计的运动社交产品，帮助大家找到活动、组成队伍，约好时间和地点。">A campus sports product that helps students find an activity, form a team and show up with less uncertainty.</p>
         <dl class="case-meta">
-          <div><dt>Recognition</dt><dd>Huacan Award · National 2nd</dd></div>
-          <div><dt>Focus</dt><dd>Matching · Safety · Momentum</dd></div>
-          <div><dt>Platform</dt><dd>Mobile app</dd></div>
+          <div><dt data-en="Recognition" data-zh="奖项">Recognition</dt><dd data-en="Huacan Award · National 2nd" data-zh="华灿奖 · 全国二等奖">Huacan Award · National 2nd</dd></div>
+          <div><dt data-en="Focus" data-zh="设计重点">Focus</dt><dd data-en="Matching · Safety · Momentum" data-zh="匹配 · 安全 · 参与">Matching · Safety · Momentum</dd></div>
+          <div><dt data-en="Platform" data-zh="平台">Platform</dt><dd data-en="Mobile app" data-zh="移动应用">Mobile app</dd></div>
         </dl>
       </header>
-      <figure class="case-visual case-visual-dahuo" data-beat><img src="img/projects/dahuo-campus.png" alt="Dahuo campus sports case-study screens" /></figure>
+      <figure class="case-visual case-gallery" data-beat>
+        <figcaption>
+          <strong data-en="Project gallery" data-zh="项目图集">Project gallery</strong>
+          <span data-en="Open any image in a new tab to inspect the original." data-zh="点按图片，在新标签页查看原稿。">Open any image in a new tab to inspect the original.</span>
+        </figcaption>
+        <ul class="board-track" role="list" id="dahuo-boards">
+          <li>
+            <a class="board-link" href="img/projects/dahuo/14-chapter-cover.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/14-chapter-cover-560.webp" srcset="img/projects/board-previews/14-chapter-cover-560.webp 560w, img/projects/board-previews/14-chapter-cover-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Dahuo campus sports chapter cover" data-alt-zh="搭伙校园运动章节封面" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Chapter cover" data-zh="章节封面">Chapter cover</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/dahuo/15-project-cover.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/15-project-cover-560.webp" srcset="img/projects/board-previews/15-project-cover-560.webp 560w, img/projects/board-previews/15-project-cover-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Dahuo project introduction with the running logo" data-alt-zh="带奔跑标识的搭伙项目封面" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Project identity" data-zh="项目形象">Project identity</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/dahuo/16-research-and-brand.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/16-research-and-brand-560.webp" srcset="img/projects/board-previews/16-research-and-brand-560.webp 560w, img/projects/board-previews/16-research-and-brand-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Campus sports research, the Dahuo logo and squirrel mascot" data-alt-zh="校园运动调研、品牌标志和吉祥物" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Research &amp; brand" data-zh="调研与品牌">Research &amp; brand</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/dahuo/17-product-architecture.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/17-product-architecture-560.webp" srcset="img/projects/board-previews/17-product-architecture-560.webp 560w, img/projects/board-previews/17-product-architecture-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Product map showing the app’s main features" data-alt-zh="校园运动应用的功能结构图" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Product architecture" data-zh="产品架构">Product architecture</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/dahuo/18-design-system.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/18-design-system-560.webp" srcset="img/projects/board-previews/18-design-system-560.webp 560w, img/projects/board-previews/18-design-system-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Design specifications, component states and mascot views" data-alt-zh="设计规范、组件状态和吉祥物形态" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Design system" data-zh="设计规范">Design system</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link board-tall" href="img/projects/dahuo/19-main-flows.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/19-main-flows-560.webp" srcset="img/projects/board-previews/19-main-flows-560.webp 560w, img/projects/board-previews/19-main-flows-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="2634" alt="Campus running, fitness, events, workout partners and the voice assistant" data-alt-zh="跑步、健身、赛事、运动搭子和语音助手流程" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Core journeys" data-zh="核心流程">Core journeys</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/dahuo/20-wireframes-and-mockups.jpg" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/board-previews/20-wireframes-and-mockups-560.webp" srcset="img/projects/board-previews/20-wireframes-and-mockups-560.webp 560w, img/projects/board-previews/20-wireframes-and-mockups-1392.webp 1392w" sizes="(max-width:734px) min(84vw, 440px), min(70vw, 696px)" width="2160" height="1536" alt="Illustrations, early wireframes, phone mockups and a weekly activity report" data-alt-zh="插画、线框、手机样机与运动周报" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Wireframes &amp; mockups" data-zh="线框与应用场景">Wireframes &amp; mockups</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+        </ul>
+      </figure>
       <div class="case-notes">
-        <article data-beat><span>01</span><h2>Lower the social cost</h2><p>The real barrier is not finding a sport. It is asking, coordinating and trusting a stranger. The flow makes time, place and expectations visible before commitment.</p></article>
-        <article data-beat><span>02</span><h2>Keep energy in the interface</h2><p>Bold yellow and purple create pace, while repeated cards and clear actions keep the experience usable rather than noisy.</p></article>
-        <article data-beat><span>03</span><h2>Design for the handoff</h2><p>A successful match is not the finish. Reminders, meeting cues and post-activity feedback help the digital plan become a real event.</p></article>
+        <article data-beat><span>01</span><h2 data-en="Lower the social cost" data-zh="降低约人的成本">Lower the social cost</h2><p data-en="The real barrier is not finding a sport. It is asking, coordinating and trusting a stranger. The flow makes time, place and expectations visible before commitment." data-zh="从找到运动到真正约上别人，中间还需要沟通和建立信任。报名前即可看到时间、地点和参加条件。">The real barrier is not finding a sport. It is asking, coordinating and trusting a stranger. The flow makes time, place and expectations visible before commitment.</p></article>
+        <article data-beat><span>02</span><h2 data-en="Keep energy in the interface" data-zh="让运动感贯穿界面">Keep energy in the interface</h2><p data-en="Bold yellow and purple create pace, while repeated cards and clear actions keep the experience usable rather than noisy." data-zh="明黄和紫色带出运动的节奏，重复使用的卡片和清晰的操作帮助用户快速找到下一步。">Bold yellow and purple create pace, while repeated cards and clear actions keep the experience usable rather than noisy.</p></article>
+        <article data-beat><span>03</span><h2 data-en="Design for the handoff" data-zh="从线上匹配到线下见面">Design for the handoff</h2><p data-en="A successful match is not the finish. Reminders, meeting cues and post-activity feedback help the digital plan become a real event." data-zh="活动提醒、碰面信息和结束后的反馈，帮助参与者把线上约定落到一次真实活动中。">A successful match is not the finish. Reminders, meeting cues and post-activity feedback help the digital plan become a real event.</p></article>
       </div>
     </article>
   </template>
 
   <template data-chamber="combos">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="carrot">
       <header class="inner-hero case-head">
         <h1 id="chamber-title">Combos.fun</h1>
-        <p class="lead">Production work for a gaming AI agent, from 0-to-1 product flows to cross-platform polish and daily operations.</p>
+        <p class="lead" data-en="Production work for a gaming AI agent, from 0-to-1 product flows to cross-platform polish and daily operations." data-zh="游戏 AI 助手的产品设计实习，涵盖从零到一的功能流程、跨端体验和日常运营设计。">Production work for a gaming AI agent, from 0-to-1 product flows to cross-platform polish and daily operations.</p>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>UI/UX design intern</dd></div>
-          <div><dt>Company</dt><dd>Converge.ai</dd></div>
-          <div><dt>Scope</dt><dd>Web · Mobile · Operations</dd></div>
+          <div><dt data-en="Role" data-zh="个人职责">Role</dt><dd data-en="UI/UX design intern" data-zh="UI/UX 设计实习生">UI/UX design intern</dd></div>
+          <div><dt data-en="Company" data-zh="公司">Company</dt><dd>Converge.ai</dd></div>
+          <div><dt data-en="Scope" data-zh="范围">Scope</dt><dd data-en="Web · Mobile · Operations" data-zh="网页 · 移动端 · 运营设计">Web · Mobile · Operations</dd></div>
         </dl>
       </header>
-      <figure class="case-visual case-visual-dark" data-beat><img src="img/projects/combos-fun.png" alt="Combos.fun internship case-study screen" /></figure>
+      <figure class="case-visual case-gallery" data-beat>
+        <figcaption>
+          <strong data-en="Project gallery" data-zh="项目图集">Project gallery</strong>
+          <span data-en="Open any image in a new tab to inspect the original." data-zh="点按图片，在新标签页查看原稿。">Open any image in a new tab to inspect the original.</span>
+        </figcaption>
+        <ul class="board-track" role="list" id="combos-boards">
+          <li>
+            <a class="board-link" href="img/projects/combos-fun.png" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/combos-fun.png" width="1440" height="1024" alt="Original internship board showing Cover Make" data-alt-zh="实习项目原稿中的封面制作工具" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Case board" data-zh="项目原稿">Case board</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/combos-fun.png" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/highlights/combos-editor.webp" width="660" height="482" alt="Cover Make layout editor from the original board" data-alt-zh="封面制作工具的排版编辑界面" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Cover editor" data-zh="封面编辑器">Cover editor</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/combos-fun.png" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/highlights/combos-covers.webp" width="477" height="283" alt="Examples of covers arranged using the tool" data-alt-zh="工具生成的多种封面排版" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Cover layouts" data-zh="封面排版">Cover layouts</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+        </ul>
+      </figure>
       <div class="case-notes">
-        <article data-beat><span>01</span><h2>Work inside a live system</h2><p>The task was not a visual reset. It was to improve existing features while respecting product logic, engineering limits and an active design language.</p></article>
-        <article data-beat><span>02</span><h2>Own full paths</h2><p>Work included infinite conversation for asset generation, Discover, intent-based routing and a mobile wish card, alongside banners and Gamescom campaign material.</p></article>
-        <article data-beat><span>03</span><h2>Close the gap to code</h2><p>I reviewed the live product, aligned with PM, engineering and operations, and used design-to-code workflows to make implementation more faithful.</p></article>
+        <article data-beat><span>01</span><h2 data-en="Work inside a live system" data-zh="在现有产品中改进体验">Work inside a live system</h2><p data-en="The task was not a visual reset. It was to improve existing features while respecting product logic, engineering limits and an active design language." data-zh="我结合产品逻辑、工程条件和已有的设计语言来改进功能。">The task was not a visual reset. It was to improve existing features while respecting product logic, engineering limits and an active design language.</p></article>
+        <article data-beat><span>02</span><h2 data-en="Own full paths" data-zh="负责完整功能路径">Own full paths</h2><p data-en="Work included infinite conversation for asset generation, Discover, intent-based routing and a mobile wish card, alongside banners and Gamescom campaign material." data-zh="工作包括素材生成的无限对话、发现页、意图路由和移动端心愿卡，也涉及横幅与 Gamescom 活动素材。">Work included infinite conversation for asset generation, Discover, intent-based routing and a mobile wish card, alongside banners and Gamescom campaign material.</p></article>
+        <article data-beat><span>03</span><h2 data-en="Close the gap to code" data-zh="跟进设计落地">Close the gap to code</h2><p data-en="I reviewed the live product, aligned with PM, engineering and operations, and used design-to-code workflows to make implementation more faithful." data-zh="我走查线上产品，与产品、工程和运营对齐细节，并用设计转代码的方式核对还原效果。">I reviewed the live product, aligned with PM, engineering and operations, and used design-to-code workflows to make implementation more faithful.</p></article>
       </div>
     </article>
   </template>
 
   <template data-chamber="love-points">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="strawberry">
       <header class="inner-hero case-head">
         <h1 id="chamber-title">Love Points</h1>
-        <p class="lead">A private WeChat Mini Program that turns shared chores, care and small promises into visible, reciprocal progress.</p>
+        <p class="lead" data-en="A private WeChat Mini Program that turns shared chores, care and small promises into visible, reciprocal progress." data-zh="一款双人微信小程序，用任务、积分和奖励记录彼此分担的家务、日常照顾和小约定。">A private WeChat Mini Program that turns shared chores, care and small promises into visible, reciprocal progress.</p>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>Product · UI/UX · Build</dd></div>
-          <div><dt>System</dt><dd>Tasks · Points · Rewards</dd></div>
-          <div><dt>Status</dt><dd>Development build</dd></div>
+          <div><dt data-en="Role" data-zh="个人职责">Role</dt><dd data-en="Product · UI/UX · Build" data-zh="产品 · UI/UX · 开发">Product · UI/UX · Build</dd></div>
+          <div><dt data-en="System" data-zh="机制">System</dt><dd data-en="Tasks · Points · Rewards" data-zh="任务 · 积分 · 奖励">Tasks · Points · Rewards</dd></div>
+          <div><dt data-en="Status" data-zh="状态">Status</dt><dd data-en="Development build" data-zh="开发版本">Development build</dd></div>
         </dl>
       </header>
-      <figure class="case-visual case-visual-love" data-beat><img src="img/projects/love-points.png" alt="Love Points interactive prototype with its full screen index" /></figure>
+      <figure class="case-visual case-gallery" data-beat>
+        <figcaption>
+          <strong data-en="Project gallery" data-zh="项目图集">Project gallery</strong>
+          <span data-en="Open any image in a new tab to inspect the original." data-zh="点按图片，在新标签页查看原稿。">Open any image in a new tab to inspect the original.</span>
+        </figcaption>
+        <ul class="board-track" role="list" id="love-points-boards">
+          <li>
+            <a class="board-link" href="img/projects/love-points.png" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/love-points.png" width="1440" height="1000" alt="Love Points prototype and its screen index" data-alt-zh="Love Points 本地原型及其页面目录" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Prototype index" data-zh="原型页面目录">Prototype index</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link board-tall" href="img/projects/love-points.png" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/highlights/love-pairing.webp" width="387" height="843" alt="The invitation and invite-code entry points" data-alt-zh="配对页的发出邀请和输入邀请码两个入口" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Pairing flow" data-zh="配对入口">Pairing flow</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link" href="img/projects/love-points-avatar.png" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/highlights/love-mark.webp" width="360" height="360" alt="The two linked shapes of the Love Points mark" data-alt-zh="Love Points 标识中相连的两个形状" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Product identity" data-zh="产品标识">Product identity</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+        </ul>
+      </figure>
       <div class="case-notes">
-        <article data-beat><span>01</span><h2>Make care concrete</h2><p>Tasks, points and rewards create a shared language without turning the relationship into a leaderboard. The tone stays warm, private and lightly playful.</p></article>
-        <article data-beat><span>02</span><h2>Design the relationship states</h2><p>The product covers pairing, invitations, approvals, redemption, records, privacy and unbinding. Edge states matter because they affect two people, not one account.</p></article>
-        <article data-beat><span>03</span><h2>Prototype the whole system</h2><p>A native TypeScript Mini Program and a 16-screen interactive web prototype keep product logic, UI states and implementation decisions connected.</p></article>
+        <article data-beat><span>01</span><h2 data-en="Make care concrete" data-zh="把心意记下来">Make care concrete</h2><p data-en="Tasks, points and rewards create a shared language without turning the relationship into a leaderboard. The tone stays warm, private and lightly playful." data-zh="双方用任务、积分和奖励表达对彼此付出的认可，互动保持私密、温暖和轻松。">Tasks, points and rewards create a shared language without turning the relationship into a leaderboard. The tone stays warm, private and lightly playful.</p></article>
+        <article data-beat><span>02</span><h2 data-en="Design the relationship states" data-zh="理清两个人的状态">Design the relationship states</h2><p data-en="The product covers pairing, invitations, approvals, redemption, records, privacy and unbinding. Edge states matter because they affect two people, not one account." data-zh="从配对邀请、审批和兑换，到记录、隐私与解绑，每一种状态都关系到两个人的体验。">The product covers pairing, invitations, approvals, redemption, records, privacy and unbinding. Edge states matter because they affect two people, not one account.</p></article>
+        <article data-beat><span>03</span><h2 data-en="Prototype the whole system" data-zh="从交互到实现">Prototype the whole system</h2><p data-en="A native TypeScript Mini Program and a 16-screen interactive web prototype keep product logic, UI states and implementation decisions connected." data-zh="原生 TypeScript 小程序和含 16 个界面的交互原型，共同用于梳理产品逻辑、界面状态与实现细节。">A native TypeScript Mini Program and a 16-screen interactive web prototype keep product logic, UI states and implementation decisions connected.</p></article>
       </div>
     </article>
   </template>
 
   <template data-chamber="poster">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="pear">
       <header class="inner-hero">
         <p class="kicker" data-zh="海报" data-en="Poster">海报</p>
-        <h1 id="chamber-title" data-zh="一张纸" data-en="One sheet">一张纸</h1>
+        <h1 class="ink-heading" id="chamber-title"><span data-zh="一张纸" data-en="One sheet">一张纸</span>
+          <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+            <path d="M3 10 C47 4 93 7 139 5" stroke-width="3.1" />
+            <path d="M70 12 Q103 9 134 10" stroke-width="1.6" />
+          </svg>
+        </h1>
         <p class="lead" data-zh="字、边、空。重量只在这一张上。" data-en="Type, edge, air. All the weight sits on one sheet.">字、边、空。重量只在这一张上。</p>
       </header>
       <div class="poster-field">
@@ -356,7 +826,7 @@
   </template>
 
   <template data-chamber="icons">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="apple">
       <header class="inner-hero">
         <p class="kicker" data-zh="图标" data-en="Icons">图标</p>
         <h1 id="chamber-title" data-zh="还能认得" data-en="Still themselves">还能认得</h1>
@@ -376,7 +846,7 @@
   </template>
 
   <template data-chamber="micro">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="carrot">
       <header class="inner-hero">
         <p class="kicker" data-zh="微动效" data-en="Micro">微动效</p>
         <h1 id="chamber-title" data-zh="按下去" data-en="Press">按下去</h1>
@@ -391,7 +861,7 @@
           <p data-zh="压下去再弹回来。幅度小一点更像手指。" data-en="Down, then back. Smaller is closer to a finger.">压下去再弹回来。幅度小一点更像手指。</p>
         </article>
         <article class="micro-row" data-beat>
-          <button type="button" class="pulse copy" data-copy="Yone — contact coming" data-magnet>
+          <button type="button" class="pulse copy ui-button" data-copy="Yone — contact coming">
             <i class="pulse-fill"></i>
             <i class="pulse-sheen"></i>
             <span data-zh="海浪" data-en="Wave">海浪</span>
@@ -403,7 +873,7 @@
   </template>
 
   <template data-chamber="scroll">
-    <article class="page-inner">
+    <article class="page-inner" data-pig-food-area="strawberry">
       <header class="inner-hero">
         <p class="kicker" data-zh="滚动" data-en="Scroll">滚动</p>
         <h1 id="chamber-title" data-zh="走到该停" data-en="Stop there">走到该停</h1>
@@ -421,6 +891,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=20261124-sections"></script>
+  <script type="module" src="js/galleries.js?v=20261123"></script>
+  <script type="module" src="js/practice.js?v=20261121-practice"></script>
+  <script type="module" src="js/style-editor.js?v=20261124-white"></script>
+  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
 </body>
 </html>

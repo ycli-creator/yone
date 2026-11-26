@@ -1,18 +1,18 @@
 const I18N = {
   zh: {
-    role: "交互 / 视觉 / 动效",
     skip: "跳到个人信息",
     navWork: "作品",
     navMotion: "影像",
     navStills: "静帧",
     navAbout: "关于",
-    navSkills: "技能",
+    navSkills: "实践",
     navThinking: "思考",
     navContact: "联系",
+    directory: "作品集目录",
     doorHome: "Yone",
     doorAbout: "关于",
     doorWork: "作品",
-    doorSkills: "技能",
+    doorSkills: "实践",
     doorContact: "联系",
     doorResume: "简历",
     doorVideo: "影像",
@@ -22,7 +22,6 @@ const I18N = {
     copied: "已复制",
     mail: "写信",
     markLabel: "标记色",
-    orbLabel: "进行中，2027",
     resume: "简历",
     resumeHint: "经历与联系",
     video: "影像",
@@ -33,6 +32,18 @@ const I18N = {
     progressLabel: "浏览进度",
     roomLabel: "房间进度",
     roomClose: "回目录",
+    albumPrevious: "上一个项目",
+    albumNext: "下一个项目",
+    motionCurve: "缓动曲线",
+    pigPlay: "戳戳小猪",
+    pigHop: "小猪蹦了一下。",
+    pigWink: "小猪歪头眨了眨眼。",
+    pigHeart: "小猪送了一颗爱心。",
+    pigFeed: "喂小猪吃帽子",
+    pigFeedLabel: "喂小猪",
+    pigFeedCount: (count) => `已喂 ${count} 次`,
+    pigFed: "小猪吃掉了帽子，打了个饱嗝。",
+    pigFoodFed: "小猪吃掉了食物，打了个饱嗝。",
     foot: "李永超 · UI/UX Designer",
     back: "回主页",
     doorMini: "小程序",
@@ -75,7 +86,6 @@ const I18N = {
     sk4d: "系统、状态、边界"
   },
   en: {
-    role: "Interaction, visual & motion",
     skip: "Skip to about",
     navWork: "Work",
     navMotion: "Motion",
@@ -84,10 +94,11 @@ const I18N = {
     navSkills: "Practice",
     navThinking: "Thinking",
     navContact: "Contact",
+    directory: "Portfolio directory",
     doorHome: "Yone",
     doorAbout: "About",
     doorWork: "Work",
-    doorSkills: "Skills",
+    doorSkills: "Practice",
     doorContact: "Contact",
     doorResume: "Resume",
     doorVideo: "Motion",
@@ -97,7 +108,6 @@ const I18N = {
     copied: "Copied",
     mail: "Write",
     markLabel: "Mark color",
-    orbLabel: "In progress, 2027",
     resume: "Resume",
     resumeHint: "Record and contact",
     video: "Motion",
@@ -108,6 +118,18 @@ const I18N = {
     progressLabel: "Reading progress",
     roomLabel: "Room progress",
     roomClose: "Index",
+    albumPrevious: "Previous project",
+    albumNext: "Next project",
+    motionCurve: "Easing curve",
+    pigPlay: "Poke the pig",
+    pigHop: "The pig hopped.",
+    pigWink: "The pig tilted its head and winked.",
+    pigHeart: "The pig sent a heart.",
+    pigFeed: "Feed the pig its hat",
+    pigFeedLabel: "Feed the pig",
+    pigFeedCount: (count) => `Fed ${count} ${count === 1 ? "time" : "times"}`,
+    pigFed: "The pig ate its hat and burped.",
+    pigFoodFed: "The pig ate the snack and burped.",
     foot: "Li Yongchao · UI/UX Designer",
     back: "Back",
     doorMini: "Mini",
@@ -167,7 +189,7 @@ function currentLang() {
   return localStorage.getItem("yone-lang") === "zh" ? "zh" : "en";
 }
 
-function applyLang(next) {
+function applyLang(next, afterTranslate) {
   const t = I18N[next];
   document.documentElement.lang = next === "en" ? "en" : "zh-CN";
   document.querySelectorAll("[data-i]").forEach((el) => {
@@ -176,6 +198,10 @@ function applyLang(next) {
   document.querySelectorAll("[data-i-aria]").forEach((el) => {
     const key = el.dataset.iAria;
     if (t[key]) el.setAttribute("aria-label", t[key]);
+  });
+  document.querySelectorAll("img[data-alt-zh]").forEach(img => {
+    img.dataset.altEn ??= img.alt;
+    img.alt = next === "zh" ? img.dataset.altZh : img.dataset.altEn;
   });
   document.querySelectorAll("[data-zh]").forEach((el) => {
     const copy = next === "en" ? (el.dataset.en || el.dataset.zh) : el.dataset.zh;
@@ -186,14 +212,152 @@ function applyLang(next) {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === next));
   });
   localStorage.setItem("yone-lang", next);
+  afterTranslate?.();
   document.dispatchEvent(new Event("yone:lang"));
 }
 
 function bindLang() {
-  document.querySelectorAll("[data-lang]").forEach((btn) => {
-    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-  });
   applyLang(currentLang());
+  const switchLanguage = bindCoverNavResize() || applyLang;
+  const coverBar = document.querySelector(".bar-cover");
+  const panels = [...document.querySelectorAll("main .home-panel")];
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.lang === currentLang()) return;
+      const edge = coverBar?.getBoundingClientRect().bottom;
+      const landed = !document.body.classList.contains("is-chamber") &&
+        panels.find(panel => Math.abs(panel.getBoundingClientRect().top - edge) < 2);
+      switchLanguage(btn.dataset.lang);
+      // Earlier sections can change height when translated on a short screen.
+      if (landed) landed.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  });
+}
+
+function bindCoverNavResize() {
+  const bar = document.querySelector(".bar-cover");
+  if (!bar?.animate) return;
+  const links = [...bar.querySelectorAll(".jump > a, .cover-resume")];
+  let animations = [];
+  const stopResizing = () => {
+    animations.forEach((animation) => animation.cancel());
+    animations = [];
+  };
+  reduceMotion.addEventListener("change", stopResizing);
+
+  return (next) => {
+    if (next === currentLang()) return;
+    if (reduceMotion.matches) {
+      applyLang(next);
+      return;
+    }
+
+    // Start from the current on-screen sizes, even if the last switch is still settling.
+    const before = links.map((link) => link.getBoundingClientRect().width);
+    stopResizing();
+    applyLang(next, () => {
+      const after = links.map((link) => link.getBoundingClientRect().width);
+      const run = [];
+      links.forEach((link, index) => {
+        const from = before[index];
+        const to = after[index];
+        if (!from || !to || Math.abs(from - to) < 0.25) return;
+        run.push(link.animate([{ width: `${from}px` }, { width: `${to}px` }], {
+          duration: 400,
+          easing: "cubic-bezier(0.22, 1, 0.4, 1.22)"
+        }));
+      });
+      if (!run.length) return;
+      animations = run;
+      Promise.allSettled(run.map((animation) => animation.finished)).then(() => {
+        if (animations === run) stopResizing();
+      });
+    });
+  };
+}
+
+function bindCoverNavInk(nav) {
+  const ink = nav?.querySelector(".jump-ink");
+  if (!ink) return;
+
+  const pill = ink.firstElementChild;
+  let selected = null;
+  let animations = [];
+  const stopFlow = () => {
+    animations.forEach((animation) => animation.cancel());
+    animations = [];
+    ink.querySelectorAll(".jump-ink-drop").forEach((drop) => drop.remove());
+    ink.classList.remove("is-flowing");
+  };
+  reduceMotion.addEventListener("change", stopFlow);
+
+  return (link) => {
+    const box = link?.getBoundingClientRect();
+    if (!box?.width) {
+      if (!ink.hidden) stopFlow();
+      ink.hidden = true;
+      selected = null;
+      return;
+    }
+
+    const changed = link !== selected;
+    const from = changed && !ink.hidden ? pill.getBoundingClientRect() : null;
+    if (changed) stopFlow();
+    selected = link;
+    const navBox = nav.getBoundingClientRect();
+    const centerX = box.left + box.width / 2;
+    const centerY = box.top + box.height / 2;
+    const height = Math.min(box.height - 6, 34);
+    ink.style.setProperty("--jump-ink-x", `${centerX - navBox.left}px`);
+    ink.style.setProperty("--jump-ink-y", `${centerY - navBox.top}px`);
+    pill.style.width = `${box.width}px`;
+    pill.style.height = `${height}px`;
+    ink.hidden = false;
+
+    if (!changed || reduceMotion.matches || !pill.animate) return;
+
+    const run = [];
+    if (from) {
+      ink.classList.add("is-flowing");
+      const x = from.left + from.width / 2 - centerX;
+      const y = from.top + from.height / 2 - centerY;
+      run.push(pill.animate([
+        { transform: `translate(${x}px, ${y}px) scale(${from.width / box.width}, ${from.height / height})` },
+        { transform: `translate(${x * 0.69}px, ${y * 0.69}px) scale(0.32, 0.56)`, offset: 0.34 },
+        { transform: `translate(${x * 0.1}px, ${y * 0.1}px) scale(0.82, 0.88)`, offset: 0.63 },
+        { transform: `translateX(${-2 * Math.sign(x)}px) scale(1.045, 1.03)`, offset: 0.84 },
+        { transform: "none" }
+      ], { duration: 480, easing: "cubic-bezier(0.34, 0, 0.26, 1)" }));
+
+      const drops = [
+        { size: 12, lift: -13, travel: 0.63, delay: 0 },
+        { size: 10, lift: 13, travel: 0.52, delay: 19 },
+        { size: 8, lift: -18, travel: 0.49, delay: 34 },
+        { size: 9, lift: 16, travel: 0.73, delay: 10 },
+        { size: 7, lift: -9, travel: 0.81, delay: 27 }
+      ];
+      for (const { size, lift, travel, delay } of drops) {
+        const drop = document.createElement("i");
+        drop.className = "jump-ink-drop";
+        drop.style.width = drop.style.height = `${size}px`;
+        ink.append(drop);
+        run.push(drop.animate([
+          { transform: `translate(${x}px, ${y}px) scale(0.55)`, opacity: 0 },
+          { transform: `translate(${x * 0.82}px, ${y * 0.82 + lift * 0.65}px)`, offset: 0.23, opacity: 1 },
+          { transform: `translate(${x * (1 - travel)}px, ${y * (1 - travel) + lift}px) scale(0.92)`, offset: 0.64, opacity: 1 },
+          { transform: "scale(0.22)", opacity: 0 }
+        ], { duration: 400, delay, easing: "ease-in-out", fill: "both" }));
+      }
+    } else {
+      run.push(pill.animate([{ transform: "scale(0.7, 0.82)" }, { transform: "none" }], {
+        duration: 220, easing: "cubic-bezier(0.22, 1, 0.4, 1.22)"
+      }));
+    }
+    animations = run;
+    Promise.allSettled(run.map((animation) => animation.finished)).then(() => {
+      if (animations === run) stopFlow();
+    });
+  };
 }
 
 function applyMark(id, persist) {
@@ -265,6 +429,8 @@ function bindRuler() {
   if (!ruler || !needle || !rail) return;
 
   const nav = document.querySelector(".jump");
+  const coverBar = nav?.closest(".bar-cover");
+  const coverInk = bindCoverNavInk(nav);
   const jumps = nav ? [...nav.querySelectorAll("a[href^='#']")] : [];
   let marksHost = rail.querySelector(".ruler-marks");
   if (!marksHost) {
@@ -285,10 +451,11 @@ function bindRuler() {
   }).filter(Boolean).sort((a, b) => a.el.offsetTop - b.el.offsetTop);
 
   let hot = null;
+  let tick = null;
   if (chapters.length) {
     ruler.classList.add("has-chapters");
-    if (nav && !nav.querySelector(".jump-hot")) {
-      const tick = document.createElement("i");
+    if (!coverInk) {
+      tick = document.createElement("i");
       tick.className = "jump-hot";
       tick.setAttribute("aria-hidden", "true");
       nav.prepend(tick);
@@ -338,10 +505,12 @@ function bindRuler() {
   };
 
   const placeJump = (link) => {
-    if (!nav) return;
-    const tick = nav.querySelector(".jump-hot");
+    if (coverInk) {
+      coverInk(link);
+      return;
+    }
     if (!tick) return;
-    if (!link) {
+    if (!link || !link.getClientRects().length) {
       tick.style.width = "0px";
       return;
     }
@@ -350,6 +519,18 @@ function bindRuler() {
     const w = Math.max(6, box.width * 0.2);
     tick.style.width = `${w}px`;
     tick.style.transform = `translateX(${box.left - navBox.left + (box.width - w) / 2}px)`;
+  };
+
+  const showChapter = (active) => {
+    coverBar?.classList.toggle("on-dark", active?.id === "work" && !document.body.classList.contains("is-chamber"));
+    chapters.forEach((item) => {
+      const on = item === active;
+      item.mark.classList.toggle("is-on", on);
+      item.link.classList.toggle("is-on", on);
+      if (on) item.link.setAttribute("aria-current", "true");
+      else item.link.removeAttribute("aria-current");
+    });
+    placeJump(active?.link);
   };
 
   const spy = (progress) => {
@@ -363,14 +544,7 @@ function bindRuler() {
       if (last && last.el.getBoundingClientRect().top < window.innerHeight * 0.62) {
         active = last;
       }
-      chapters.forEach((item) => {
-        const on = item === active;
-        item.mark.classList.toggle("is-on", on);
-        item.link.classList.toggle("is-on", on);
-        if (on) item.link.setAttribute("aria-current", "true");
-        else item.link.removeAttribute("aria-current");
-      });
-      placeJump(active && active.link);
+      showChapter(active);
       return;
     }
     if (hot) {
@@ -482,10 +656,15 @@ function bindRuler() {
   };
 
   placeMarks();
-  document.addEventListener("yone:lang", () => {
+  const syncJump = () => {
     const on = nav && nav.querySelector("a.is-on");
     placeJump(on);
-  });
+  };
+  document.addEventListener("yone:lang", syncJump);
+  if (coverInk) {
+    const navResize = new ResizeObserver(syncJump);
+    jumps.forEach((link) => navResize.observe(link));
+  }
   window.addEventListener("resize", sync);
 
   if (hasGsap() && typeof ScrollTrigger !== "undefined") {
@@ -519,28 +698,6 @@ function tickClock() {
 
 function hasGsap() {
   return typeof gsap !== "undefined";
-}
-
-function bindOrb() {
-  const orb = document.querySelector("[data-orb]");
-  const zone = document.querySelector(".hero");
-  if (!orb || !zone || !hasGsap() || !finePointer.matches || reduceMotion.matches) return;
-
-  const xTo = gsap.quickTo(orb, "x", { duration: 0.55, ease: "power3.out" });
-  const yTo = gsap.quickTo(orb, "y", { duration: 0.55, ease: "power3.out" });
-
-  zone.addEventListener("pointermove", (e) => {
-    const box = orb.getBoundingClientRect();
-    const cx = box.left + box.width / 2;
-    const cy = box.top + box.height / 2;
-    xTo((e.clientX - cx) * 0.18);
-    yTo((e.clientY - cy) * 0.18);
-  });
-
-  zone.addEventListener("pointerleave", () => {
-    xTo(0);
-    yTo(0);
-  });
 }
 
 function bindIndexPreview() {
@@ -617,22 +774,327 @@ function ensureCurtain() {
   return el;
 }
 
-function scrollToId(id) {
-  if (!id || id === "top") {
-    window.scrollTo(0, 0);
-    return;
-  }
+let chapterScroll;
+function scrollToId(id, behavior = "instant") {
+  chapterScroll?.abort();
   const target = document.getElementById(id);
-  if (!target) {
-    window.scrollTo(0, 0);
-    return;
+  const destination = () => {
+    if (!target || id === "top") return 0;
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 48;
+    return Math.max(0, target.getBoundingClientRect().top + scrollY - bar);
+  };
+  window.scrollTo({ top: destination(), behavior });
+  if (behavior !== "smooth") return;
+
+  // Font swaps and ScrollTrigger's first layout can move a chapter during a jump.
+  // Re-align once it settles, unless the reader has taken over scrolling.
+  const controller = new AbortController();
+  chapterScroll = controller;
+  const { signal } = controller;
+  let timer;
+  const settle = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      controller.abort();
+      if (!document.body.classList.contains("is-chamber") && Math.abs(scrollY - destination()) > 1) {
+        window.scrollTo({ top: destination(), behavior: "instant" });
+      }
+    }, 160);
+  };
+  for (const type of ["wheel", "pointerdown", "keydown", "popstate", "pagehide"]) {
+    window.addEventListener(type, () => controller.abort(), { once: true, passive: true, signal });
   }
-  const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 48;
-  const top = target.getBoundingClientRect().top + window.scrollY - bar;
-  window.scrollTo(0, Math.max(0, top));
+  signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
+  window.addEventListener("scroll", settle, { passive: true, signal });
+  settle();
 }
 
 let doorBusy = false;
+
+const PIG_FEED_KEY = "yone-pig-feeds";
+let pigFeeds = 0;
+
+function readPigFeeds() {
+  try {
+    const count = Number(localStorage.getItem(PIG_FEED_KEY));
+    return Number.isSafeInteger(count) && count >= 0 ? count : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function paintPigFeeds() {
+  const label = I18N[currentLang()].pigFeedCount(pigFeeds);
+  document.querySelectorAll(".pig-feed-count:not([hidden])").forEach((counter) => {
+    counter.textContent = label;
+  });
+  return label;
+}
+
+function paintPigInvites() {
+  const labels = I18N[currentLang()];
+  const holding = document.documentElement.hasAttribute("data-pig-food-held");
+  for (const button of document.querySelectorAll(".pig-button")) {
+    const invite = button.querySelector(".pig-invite");
+    button.setAttribute("aria-label", labels[holding ? "pigFeedLabel" : button.dataset.iAria]);
+    invite.textContent = labels[holding ? "pigFeedLabel" : invite.dataset.i];
+  }
+}
+
+function bindPigFeedCounter() {
+  if (!document.getElementById("ink-pig")) return;
+  pigFeeds = readPigFeeds();
+  document.addEventListener("yone:lang", () => {
+    paintPigFeeds();
+    paintPigInvites();
+  });
+  document.addEventListener("yone:food-carry", paintPigInvites);
+  window.addEventListener("storage", (event) => {
+    if (event.key !== PIG_FEED_KEY && event.key !== null) return;
+    pigFeeds = readPigFeeds();
+    paintPigFeeds();
+  });
+}
+
+async function recordPigFeed() {
+  const record = () => {
+    pigFeeds = Math.max(pigFeeds, readPigFeeds()) + 1;
+    try {
+      localStorage.setItem(PIG_FEED_KEY, String(pigFeeds));
+    } catch {}
+  };
+  if (navigator.locks) {
+    try {
+      await navigator.locks.request(PIG_FEED_KEY, record);
+    } catch {
+      record();
+    }
+  } else {
+    record();
+  }
+  return paintPigFeeds();
+}
+
+function feedHeldFood(button, status, clearReaction) {
+  if (button.dataset.foodState) return true;
+  const food = window.yonePigFood;
+  if (!food?.carrying) return false;
+  const hat = button.dataset.hatState;
+  if (doorBusy || hat === "eating" || hat === "burp") return true;
+
+  clearReaction();
+  food.offer(button.querySelector(".pig-bite"));
+  const count = recordPigFeed();
+  const biteTime = 420;
+  const burp = async () => {
+    if (!button.isConnected) return;
+    button.dataset.foodState = "burp";
+    status.textContent = `${I18N[currentLang()].pigFoodFed} ${await count}`;
+    window.setTimeout(() => {
+      delete button.dataset.foodState;
+      status.textContent = "";
+    }, 780);
+  };
+  if (reduceMotion.matches) {
+    burp();
+  } else {
+    button.style.setProperty("--food-bite-time", `${biteTime}ms`);
+    button.dataset.foodState = "eating";
+    window.setTimeout(burp, biteTime);
+  }
+  return true;
+}
+
+function bindHatPig(button, status, variant) {
+  const dropTime = 600;
+  const biteTime = 740;
+  const burpTime = 780;
+  button.dataset.pigHat = variant;
+  button.dataset.iAria = "pigFeed";
+  button.querySelector(".pig-invite").dataset.i = "pigFeedLabel";
+  const counter = button.querySelector(".pig-feed-count");
+  counter.id = `pig-feed-count-${variant}`;
+  counter.hidden = false;
+  button.setAttribute("aria-describedby", counter.id);
+  button.style.setProperty("--hat-drop-time", `${dropTime}ms`);
+  button.style.setProperty("--hat-bite-time", `${biteTime}ms`);
+  button.style.setProperty("--hat-burp-time", `${burpTime}ms`);
+  const outline = button.querySelector(".pig-outline");
+  if (variant === "beret") {
+    outline.setAttribute("d", "M56 44 C48 56 32 53 27 44 C25 38 33 30 48 27 C63 24 76 29 80 38 C92 35 105 37 113 44 C126 38 142 49 147 63 C153 82 144 87 128 85 C115 91 105 79 109 60");
+    button.querySelector(".pig-hat-shape").setAttribute("d", "M45 37 C35 28 48 19 63 16 C78 11 101 14 109 25 C117 34 106 40 91 42 Q65 47 45 37 Z");
+    button.querySelector(".pig-hat-line").setAttribute("d", "M44 34 Q69 41 107 33 M75 15 Q75 10 82 9");
+  } else {
+    outline.setAttribute("d", "M56 44 C49 54 39 53 32 46 C28 40 34 29 49 24 C63 21 76 28 80 38 C92 34 104 37 113 44 C122 34 135 40 144 52 C153 64 152 76 141 80 Q136 81 128 85 C115 91 104 81 109 60");
+  }
+
+  let biteQueued = false;
+  let hatTimer;
+  const after = (delay, next) => {
+    hatTimer = window.setTimeout(() => {
+      if (button.isConnected) next();
+    }, delay);
+  };
+  const resetHat = () => {
+    window.clearTimeout(hatTimer);
+    biteQueued = false;
+    delete button.dataset.hatState;
+  };
+  const burp = async () => {
+    button.dataset.hatState = "burp";
+    const count = await recordPigFeed();
+    status.textContent = `${I18N[currentLang()].pigFed} ${count}`;
+    after(burpTime, () => {
+      delete button.dataset.hatState;
+      status.textContent = "";
+    });
+  };
+  const bite = () => {
+    biteQueued = false;
+    if (reduceMotion.matches) {
+      burp();
+      return;
+    }
+    button.dataset.hatState = "eating";
+    after(biteTime, burp);
+  };
+  const drop = () => {
+    if (button.dataset.hatState || button.dataset.foodState || window.yonePigFood?.carrying) return;
+    if (doorBusy) {
+      document.addEventListener("yone:revealed", () => {
+        if (button.isConnected && (biteQueued || button.matches(":hover"))) drop();
+      }, { once: true });
+      return;
+    }
+    if (reduceMotion.matches) {
+      if (biteQueued) bite();
+      else button.dataset.hatState = "perched";
+      return;
+    }
+    button.dataset.hatState = "dropping";
+    after(dropTime, () => {
+      if (biteQueued) bite();
+      else button.dataset.hatState = "perched";
+    });
+  };
+
+  button.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && finePointer.matches) drop();
+  });
+  button.addEventListener("click", () => {
+    if (feedHeldFood(button, status, resetHat)) return;
+    const state = button.dataset.hatState;
+    if (state === "eating" || state === "burp") return;
+    if (state === "perched" || (reduceMotion.matches && !state)) {
+      bite();
+    } else {
+      biteQueued = true;
+      drop();
+    }
+  });
+}
+
+function mountPigs(scope) {
+  const template = document.getElementById("ink-pig");
+  if (!template) return;
+
+  const reactions = [
+    { action: "hop", message: "pigHop" },
+    { action: "wink", message: "pigWink" },
+    { action: "heart", message: "pigHeart" }
+  ];
+  for (const slot of scope.querySelectorAll("[data-pig-slot]")) {
+    const contents = template.content.cloneNode(true);
+    const button = contents.querySelector(".pig-button");
+    const status = contents.querySelector(".pig-status");
+    const variant = slot.dataset.pigSlot;
+    if (variant === "cap" || variant === "beret") {
+      bindHatPig(button, status, variant);
+      slot.appendChild(contents);
+      continue;
+    }
+    if (variant === "sleepy") {
+      button.dataset.pigVariant = variant;
+      const [left, right] = button.querySelectorAll(".pig-eye");
+      left.setAttribute("d", "M52 62 Q57 69 64 63");
+      right.setAttribute("d", "M75 71 Q82 77 89 70");
+      left.setAttribute("stroke-width", "3.7");
+      right.setAttribute("stroke-width", "3.7");
+    }
+    let next = 0;
+    let resetTimer;
+    const clearReaction = () => {
+      window.clearTimeout(resetTimer);
+      delete button.dataset.pigAction;
+      status.textContent = "";
+    };
+
+    button.addEventListener("click", () => {
+      if (doorBusy || feedHeldFood(button, status, clearReaction)) return;
+      const { action, message } = reactions[next];
+      next = (next + 1) % reactions.length;
+      button.dataset.pigAction = action;
+      status.textContent = I18N[currentLang()][message];
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(clearReaction, reduceMotion.matches ? 1450 : 950);
+    });
+    slot.appendChild(contents);
+  }
+}
+
+function watchInk(scope, scrollRoot = null) {
+  const drawings = [...scope.querySelectorAll("svg[data-ink]")];
+  if (!drawings.length || !("IntersectionObserver" in window)) return;
+
+  const drawingTimes = { cover: 1050, portrait: 790, pig: 600, mark: 410 };
+  const visible = new Set();
+  const startRatio = 0.22;
+  const exitRatio = 0.02;
+  const sync = () => {
+    if (doorBusy || document.documentElement.classList.contains("is-doored")) return;
+    const behindCase = !scrollRoot && document.body.classList.contains("is-chamber");
+    drawings.forEach((drawing) => {
+      drawing.classList.toggle("ink-drawing", visible.has(drawing) && !behindCase);
+    });
+  };
+  const barHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 0;
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (isIntersecting && intersectionRatio >= startRatio) visible.add(target);
+      else if (!isIntersecting || intersectionRatio <= exitRatio) visible.delete(target);
+    }
+    sync();
+  }, {
+    root: scrollRoot,
+    rootMargin: scrollRoot ? "0px" : `-${barHeight}px 0px 0px`,
+    threshold: [exitRatio, startRatio]
+  });
+
+  for (const drawing of drawings) {
+    const strokes = [...drawing.querySelectorAll("path")];
+    const lengths = strokes.map((stroke) => Math.max(stroke.getTotalLength(), 16));
+    const totalLength = lengths.reduce((sum, length) => sum + length, 0);
+    const drawTime = drawingTimes[drawing.dataset.ink] ?? drawingTimes.mark;
+    let elapsed = 0;
+    // Give each pen stroke its own time, with a brief lift before the next one.
+    strokes.forEach((stroke, index) => {
+      const duration = Math.round(drawTime * lengths[index] / totalLength);
+      stroke.setAttribute("pathLength", "1");
+      stroke.style.setProperty("--ink-stroke-time", `${duration}ms`);
+      stroke.style.setProperty("--ink-stroke-delay", `${elapsed}ms`);
+      elapsed += duration + 6;
+    });
+    drawing.style.setProperty("--ink-finish", `${elapsed}ms`);
+    drawing.classList.add("ink-ready");
+    observer.observe(drawing);
+  }
+
+  document.addEventListener("yone:revealed", sync);
+  return () => {
+    observer.disconnect();
+    document.removeEventListener("yone:revealed", sync);
+  };
+}
 
 function hideCurtain(curtain) {
   if (hasGsap()) gsap.set(curtain, { yPercent: 100 });
@@ -651,6 +1113,7 @@ function playDoor({ name, onCovered, skipIn }) {
     if (onCovered) onCovered();
     document.documentElement.classList.remove("is-doored");
     hideCurtain(curtain);
+    document.dispatchEvent(new Event("yone:revealed"));
     return Promise.resolve();
   }
 
@@ -663,6 +1126,7 @@ function playDoor({ name, onCovered, skipIn }) {
       doorBusy = false;
       curtain.style.pointerEvents = "none";
       document.documentElement.classList.remove("is-doored");
+      document.dispatchEvent(new Event("yone:revealed"));
     }
   });
 
@@ -689,7 +1153,7 @@ function playDoor({ name, onCovered, skipIn }) {
 function sameDocument(href) {
   try {
     const url = new URL(href, window.location.href);
-    return url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "");
+    return url.origin === location.origin && url.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
   } catch (e) {
     return href.startsWith("#");
   }
@@ -706,7 +1170,7 @@ function bindDoor() {
   }
 
   if (pending) {
-    gsap.set(curtain, { yPercent: 0 });
+    if (hasGsap() && !reduceMotion.matches) gsap.set(curtain, { yPercent: 0 });
     const label = curtain.querySelector("b");
     if (label) label.textContent = pending.name || doorName(pending.key);
     requestAnimationFrame(() => {
@@ -734,13 +1198,15 @@ function bindDoor() {
     const url = new URL(href, window.location.href);
     const hash = url.hash.replace("#", "");
 
-    if (sameDocument(href) && (href.startsWith("#") || url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, ""))) {
-      playDoor({
-        name,
-        onCovered: () => scrollToId(hash || "top")
-      });
-      if (hash) history.replaceState(null, "", `#${hash}`);
-      else history.replaceState(null, "", window.location.pathname);
+    if (sameDocument(href)) {
+      if (doorBusy) return;
+      if (url.hash !== location.hash) history.pushState(null, "", url);
+      scrollToId(hash || "top", reduceMotion.matches || e.detail === 0 ? "instant" : "smooth");
+      if (e.detail === 0) {
+        const section = document.getElementById(hash || "top");
+        section?.setAttribute("tabindex", "-1");
+        section?.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -773,219 +1239,17 @@ function playWave(el) {
   });
 }
 
-function bindMagnet() {
-  if (!hasGsap() || !finePointer.matches || reduceMotion.matches) return;
-  document.querySelectorAll("[data-magnet]").forEach((el) => {
-    const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3.out" });
-    el.addEventListener("pointermove", (e) => {
-      const box = el.getBoundingClientRect();
-      const dx = e.clientX - (box.left + box.width / 2);
-      const dy = e.clientY - (box.top + box.height / 2);
-      xTo(Math.max(-14, Math.min(14, dx * 0.22)));
-      yTo(Math.max(-10, Math.min(10, dy * 0.22)));
-    });
-    el.addEventListener("pointerleave", () => {
-      xTo(0);
-      yTo(0);
-      gsap.to(el, { scale: 1, duration: 0.16, ease: "power2.out", overwrite: "auto" });
-    });
-    el.addEventListener("pointerdown", () => {
-      gsap.to(el, { scale: 0.97, duration: 0.1, ease: "power2.out", overwrite: "auto" });
-    });
-    el.addEventListener("pointerup", () => {
-      gsap.to(el, { scale: 1, duration: 0.16, ease: "power2.out", overwrite: "auto" });
-    });
-  });
-
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest(".pulse");
-    if (el) playWave(el);
-  });
-}
-
-function bindScatter() {
-  const layouts = [
-    [
-      ["2%", "12%", "38%", "54%", "-4deg", "18% 28%"],
-      ["36%", "2%", "30%", "46%", "3deg", "52% 16%"],
-      ["61%", "34%", "35%", "60%", "-2deg", "82% 54%"],
-      ["27%", "58%", "31%", "38%", "5deg", "45% 84%"]
-    ],
-    [
-      ["4%", "36%", "34%", "56%", "3deg", "18% 66%"],
-      ["25%", "2%", "35%", "48%", "-5deg", "46% 18%"],
-      ["59%", "12%", "37%", "52%", "4deg", "82% 34%"],
-      ["43%", "58%", "28%", "38%", "-3deg", "58% 86%"]
-    ],
-    [
-      ["1%", "6%", "32%", "58%", "-3deg", "14% 22%"],
-      ["30%", "40%", "31%", "54%", "5deg", "48% 70%"],
-      ["60%", "4%", "36%", "48%", "-4deg", "84% 20%"],
-      ["65%", "57%", "26%", "37%", "3deg", "78% 88%"]
-    ],
-    [
-      ["3%", "30%", "35%", "60%", "4deg", "20% 62%"],
-      ["29%", "1%", "31%", "46%", "-3deg", "48% 18%"],
-      ["56%", "32%", "40%", "58%", "3deg", "80% 68%"],
-      ["36%", "55%", "27%", "40%", "-5deg", "52% 88%"]
-    ]
-  ];
-
-  document.querySelectorAll(".folio-row").forEach((row, rowIndex) => {
-    const tiles = row.querySelectorAll(".scatter-tile");
-    if (!tiles.length) return;
-    tiles.forEach((tile, tileIndex) => {
-      const [x, y, width, height, rotation, position] = layouts[rowIndex % layouts.length][tileIndex];
-      tile.style.setProperty("--sx", x);
-      tile.style.setProperty("--sy", y);
-      tile.style.setProperty("--sw", width);
-      tile.style.setProperty("--sh", height);
-      tile.style.setProperty("--sr", rotation);
-      tile.style.setProperty("--so", position);
-    });
-
-    if (!finePointer.matches) return;
-    const show = () => {
-      row.classList.add("is-hot");
-      if (!hasGsap() || reduceMotion.matches) return;
-      gsap.fromTo(tiles, { autoAlpha: 0, scale: 0.86, y: 12 }, {
-        autoAlpha: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.42,
-        stagger: 0.05,
-        ease: "power3.out",
-        overwrite: "auto"
-      });
-    };
-    const hide = () => {
-      row.classList.remove("is-hot");
-      if (!hasGsap() || reduceMotion.matches) return;
-      gsap.to(tiles, {
-        autoAlpha: 0,
-        scale: 0.9,
-        y: 8,
-        duration: 0.22,
-        stagger: 0.03,
-        ease: "power2.in",
-        overwrite: "auto"
-      });
-    };
-    row.addEventListener("pointerenter", show);
-    row.addEventListener("pointerleave", hide);
-    row.addEventListener("focus", show);
-    row.addEventListener("blur", hide);
-  });
-}
-
-function bindField() {
-  if (document.body.dataset.page !== "home") return;
-  if (!finePointer.matches || reduceMotion.matches) return;
-  const canvas = document.createElement("canvas");
-  canvas.className = "field";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext("2d");
-  const gap = 13;
-  const radius = 96;
-  const strength = 18;
-  let mx = -9999;
-  let my = -9999;
-  let tx = -9999;
-  let ty = -9999;
-  let ink = "16,16,16";
-
-  const readInk = () => {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#101010";
-    const probe = document.createElement("span");
-    probe.style.color = raw;
-    document.body.appendChild(probe);
-    const rgb = getComputedStyle(probe).color;
-    document.body.removeChild(probe);
-    const m = rgb.match(/(\d+),\s*(\d+),\s*(\d+)/);
-    if (m) ink = `${m[1]},${m[2]},${m[3]}`;
-  };
-
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
-    canvas.style.width = `${innerWidth}px`;
-    canvas.style.height = `${innerHeight}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-
-  readInk();
-  resize();
-  window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => {
-    mx = -9999;
-    my = -9999;
-  });
-
-  const draw = () => {
-    tx += (mx - tx) * 0.18;
-    ty += (my - ty) * 0.18;
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    if (tx < -500) return;
-    const x0 = Math.max(0, tx - radius - gap);
-    const y0 = Math.max(0, ty - radius - gap);
-    const x1 = Math.min(innerWidth, tx + radius + gap);
-    const y1 = Math.min(innerHeight, ty + radius + gap);
-    for (let x = Math.floor(x0 / gap) * gap; x <= x1; x += gap) {
-      for (let y = Math.floor(y0 / gap) * gap; y <= y1; y += gap) {
-        const dx = tx - x;
-        const dy = ty - y;
-        const d = Math.hypot(dx, dy);
-        if (d > radius || d < 0.2) continue;
-        const t = 1 - d / radius;
-        const pull = t * t * strength;
-        const px = x + (dx / d) * pull;
-        const py = y + (dy / d) * pull;
-        ctx.fillStyle = `rgba(${ink},${0.2 + t * 0.35})`;
-        const s = 1.2 + t * 0.9;
-        ctx.fillRect(px - s / 2, py - s / 2, s, s);
-      }
-    }
-  };
-
-  if (hasGsap()) gsap.ticker.add(draw);
-  else {
-    const loop = () => {
-      draw();
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
-}
-
-function bindPortrait() {
-  const plane = document.querySelector("[data-portrait]");
-  if (!plane || !hasGsap() || typeof ScrollTrigger === "undefined" || reduceMotion.matches) return;
-  gsap.to(plane, {
-    y: 22,
-    rotate: 1.2,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".intro",
-      start: "top 80%",
-      end: "bottom top",
-      scrub: 0.8
-    }
-  });
-}
-
 function bindChamber() {
   const ruler = window.yoneRuler;
   const root = document.getElementById("chamber");
   const pane = root && root.querySelector("[data-chamber-scroll]");
+  const main = document.querySelector("main");
   if (!root || !pane) return;
+  const bar = document.querySelector(".bar-cover");
+  const background = [main, document.querySelector("footer.site"), document.querySelector(".skip")].filter(Boolean);
+  const entrances = [...document.querySelectorAll("a[data-chamber]")];
 
+  const portrait = document.getElementById("case-portrait");
   const templates = {};
   document.querySelectorAll("template[data-chamber]").forEach((tpl) => {
     templates[tpl.dataset.chamber] = tpl;
@@ -995,6 +1259,8 @@ function bindChamber() {
   let chapter = "";
   let lastFocus = null;
   let lastY = 0;
+  let stopInk;
+  let closing = false;
 
   const progressOf = () => {
     const max = pane.scrollHeight - pane.clientHeight;
@@ -1009,32 +1275,58 @@ function bindChamber() {
   const mount = (id, nextChapter) => {
     const tpl = templates[id];
     if (!tpl) return false;
-    lastFocus = document.activeElement;
-    lastY = window.scrollY;
+    pane.dataset.editScope = `case-${id}`;
+    stopInk?.();
     pane.innerHTML = "";
     pane.appendChild(tpl.content.cloneNode(true));
+    const caseHeading = pane.querySelector(".case-head");
+    if (caseHeading && portrait) {
+      caseHeading.appendChild(portrait.content.cloneNode(true));
+      mountPigs(caseHeading);
+    }
     applyLang(currentLang());
     root.hidden = false;
     root.setAttribute("aria-hidden", "false");
+    if (bar) root.prepend(bar);
+    background.forEach(element => { element.inert = true; });
     document.body.classList.add("is-chamber");
     document.body.dataset.room = nextChapter;
     active = id;
     chapter = nextChapter;
+    closing = false;
     pane.scrollTop = 0;
+    stopInk = watchInk(pane, pane);
     if (ruler) {
       ruler.lockTo(nextChapter);
       ruler.setRoom(0, true);
       requestAnimationFrame(() => ruler.setRoomBeats(pane));
     }
     const closeBtn = root.querySelector(".chamber-close");
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    document.dispatchEvent(new Event("yone:chamber"));
     return true;
   };
 
-  const unmount = () => {
+  const unmount = ({ direct = false, fromHistory = false } = {}) => {
+    const previousId = active;
+    const parent = chapter;
+    if (bar) main.before(bar);
+    background.forEach(element => { element.inert = false; });
+    if (lastFocus?.matches(".highlight-card")) {
+      document.dispatchEvent(new CustomEvent("yone:show-project", { detail: previousId }));
+    }
+    // Return focus before removing the dialog from the accessibility tree.
+    if (lastFocus?.isConnected) {
+      const group = lastFocus.closest("details");
+      if (group) group.open = true;
+      lastFocus.focus({ preventScroll: true });
+    } else document.activeElement?.blur();
     root.hidden = true;
     root.setAttribute("aria-hidden", "true");
+    stopInk?.();
+    stopInk = undefined;
     pane.innerHTML = "";
+    delete pane.dataset.editScope;
     document.body.classList.remove("is-chamber");
     document.body.removeAttribute("data-room");
     if (ruler) {
@@ -1043,42 +1335,62 @@ function bindChamber() {
     }
     active = "";
     chapter = "";
-    const path = window.location.pathname + window.location.search;
-    history.replaceState(null, "", path);
-    window.scrollTo(0, lastY);
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    if (direct) {
+      scrollToId(parent);
+      document.dispatchEvent(new CustomEvent("yone:show-project", { detail: previousId }));
+      const heading = document.querySelector(parent === "work" ? "#work-title" : "#practice-title");
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+    } else {
+      window.scrollTo({ top: lastY, behavior: "instant" });
+    }
+    closing = false;
     if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+    document.dispatchEvent(new Event("yone:chamber"));
+    if (fromHistory) {
+      // Fragment traversal can reset focus and scroll after popstate has fired.
+      const returnUrl = location.href;
+      const returnY = lastY;
+      const trigger = lastFocus;
+      requestAnimationFrame(() => {
+        if (active || location.href !== returnUrl) return;
+        window.scrollTo({ top: returnY, behavior: "instant" });
+        trigger?.focus({ preventScroll: true });
+      });
+    }
   };
 
-  const open = (id, nextChapter, { skipDoor, name } = {}) => {
+  const open = (id, nextChapter, { trigger, instant = false } = {}) => {
     if (!templates[id] || active === id) return;
-    const title = name || doorName(id);
-    const go = () => mount(id, nextChapter || "work");
-    if (skipDoor) {
-      go();
-      history.replaceState(null, "", `#${nextChapter || "work"}/${id}`);
-      return;
+    const route = `#${nextChapter}/${id}`;
+    if (!active) {
+      const origin = !trigger && history.state?.yoneCase === id ? history.state.origin : null;
+      lastFocus = trigger || entrances[origin?.entrance] || null;
+      lastY = origin?.scrollY ?? window.scrollY;
     }
-    playDoor({
-      name: title,
-      onCovered: () => {
-        go();
-        history.replaceState(null, "", `#${nextChapter || "work"}/${id}`);
-      }
-    });
+    if (trigger) {
+      const origin = { entrance: entrances.indexOf(trigger), scrollY: lastY };
+      history.pushState({ yoneCase: id, origin }, "", route);
+    }
+    const go = () => { if (location.hash === route) mount(id, nextChapter); };
+    if (instant || doorBusy) go();
+    else playDoor({ name: doorName(trigger?.dataset.door || id), onCovered: go });
   };
 
-  const close = ({ skipDoor } = {}) => {
-    if (!active) return;
-    const title = doorName(chapter || "work");
-    if (skipDoor) {
-      unmount();
-      return;
-    }
-    playDoor({
-      name: title,
-      onCovered: unmount
-    });
+  const close = (instant = false) => {
+    if (!active || closing) return;
+    closing = true;
+    const route = location.hash;
+    const go = () => {
+      if (location.hash !== route || !active) return;
+      if (history.state?.yoneCase === active) history.back();
+      else {
+        history.replaceState(null, "", "#" + chapter);
+        unmount({ direct: true });
+      }
+    };
+    if (instant || doorBusy) go();
+    else playDoor({ name: doorName(chapter), onCovered: go });
   };
 
   document.addEventListener("click", (e) => {
@@ -1087,14 +1399,12 @@ function bindChamber() {
     if (closer) {
       e.preventDefault();
       e.stopPropagation();
-      close();
+      close(e.detail === 0);
       return;
     }
     if (active) {
       const nav = e.target.closest("a[data-door]");
-      if (nav && !nav.closest(".chamber")) {
-        close({ skipDoor: true });
-      }
+      if (nav && nav.closest(".bar-cover")) unmount();
       return;
     }
     const trigger = e.target.closest("[data-chamber]");
@@ -1103,23 +1413,30 @@ function bindChamber() {
     if (!templates[id]) return;
     e.preventDefault();
     e.stopPropagation();
-    open(id, trigger.dataset.chapter || "work", { name: doorName(trigger.dataset.door || id) });
+    open(id, trigger.dataset.chapter || "work", { trigger, instant: e.detail === 0 });
   }, true);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && active) {
       e.preventDefault();
-      close();
+      close(true);
       return;
+    }
+    if (active && e.key === "Tab" && !document.documentElement.hasAttribute("data-style-editing")) {
+      const stops = [...root.querySelectorAll('a[href], button:enabled, input, [tabindex="0"]')]
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length);
+      const first = stops[0], last = stops.at(-1);
+      if ((e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
     }
     if (active) return;
     if (e.key !== "Enter" && e.key !== " ") return;
     const trigger = e.target.closest("[data-chamber]");
     if (!trigger || trigger.tagName === "A") return;
     e.preventDefault();
-    open(trigger.dataset.chamber, trigger.dataset.chapter || "work", {
-      name: doorName(trigger.dataset.door || trigger.dataset.chamber)
-    });
+    open(trigger.dataset.chamber, trigger.dataset.chapter || "work", { trigger, instant: true });
   });
 
   pane.addEventListener("scroll", paint, { passive: true });
@@ -1128,10 +1445,14 @@ function bindChamber() {
     paint();
   });
 
-  const boot = location.hash.match(/^#(work|skills)\/([a-z0-9-]+)$/);
-  if (boot && templates[boot[2]]) {
-    open(boot[2], boot[1], { skipDoor: true, name: doorName(boot[2]) });
+  function syncRoute() {
+    const route = location.hash.match(/^#(work|skills)\/([a-z0-9-]+)$/);
+    if (route && templates[route[2]]) open(route[2], route[1], { instant: true });
+    else if (active) unmount({ fromHistory: true });
   }
+  window.addEventListener("popstate", syncRoute);
+  window.addEventListener("hashchange", syncRoute);
+  syncRoute();
 }
 
 function bindInnerRoom() {
@@ -1166,6 +1487,8 @@ function bindInnerRoom() {
 
 function bindPress() {
   document.addEventListener("click", (e) => {
+    const wave = e.target.closest(".pulse");
+    if (wave) playWave(wave);
     const el = e.target.closest("[data-press]");
     if (!el) return;
     el.classList.remove("is-hit");
@@ -1175,35 +1498,36 @@ function bindPress() {
 }
 
 function bindCopy() {
+  const feedbackTimers = new WeakMap();
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-copy]");
     if (!btn) return;
     const value = btn.dataset.copy || "";
     try {
       await navigator.clipboard.writeText(value);
-    } catch (err) {}
+    } catch {
+      const field = document.createElement("input");
+      field.className = "copy-value";
+      field.readOnly = true;
+      field.value = value;
+      field.setAttribute("aria-label", currentLang() === "zh" ? "选中文字后复制" : "Selected text to copy");
+      btn.after(field);
+      field.focus();
+      field.select();
+      field.addEventListener("blur", () => field.remove(), { once: true });
+      field.addEventListener("keydown", event => {
+        if (event.key === "Escape") { event.stopPropagation(); btn.focus(); }
+      });
+      return;
+    }
     const label = btn.querySelector("[data-i]") || btn.querySelector("span") || btn;
-    const prev = label.textContent;
+    clearTimeout(feedbackTimers.get(btn));
     label.textContent = I18N[currentLang()].copied;
-    window.setTimeout(() => {
-      label.textContent = I18N[currentLang()].copy || prev;
-    }, 1400);
+    feedbackTimers.set(btn, window.setTimeout(() => {
+      const lang = currentLang();
+      label.textContent = I18N[lang][label.dataset.i] || label.dataset[lang] || I18N[lang].copy;
+    }, 1400));
   });
-}
-
-function introHome() {
-  if (!hasGsap() || reduceMotion.matches) return;
-  if (document.documentElement.classList.contains("is-doored")) return;
-  const bits = document.querySelectorAll(".hero .role, .hero .name, .orb");
-  if (bits.length) {
-    gsap.from(bits, {
-      y: 24,
-      autoAlpha: 0,
-      duration: 0.9,
-      stagger: 0.08,
-      ease: "power3.out"
-    });
-  }
 }
 
 function introInner() {
@@ -1222,15 +1546,17 @@ function scrollHome() {
   if (!hasGsap() || typeof ScrollTrigger === "undefined" || reduceMotion.matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  const lines = gsap.utils.toArray(".manifest .line");
-  if (lines.length) {
+  const manifest = document.querySelector(".manifest");
+  if (manifest) {
+    const lines = manifest.querySelectorAll(".line");
+    // A sticky child keeps the entire reading sequence inside one scroll-snap area.
+    manifest.classList.add("is-sequenced");
     gsap.set(lines, { opacity: 0.12 });
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: ".manifest",
-        start: "top top",
-        end: "+=140%",
-        pin: true,
+        trigger: manifest,
+        start: () => "top " + getComputedStyle(document.documentElement).getPropertyValue("--bar").trim(),
+        end: "bottom bottom",
         scrub: 0.65
       }
     });
@@ -1240,7 +1566,7 @@ function scrollHome() {
     });
   }
 
-  ScrollTrigger.batch(".intro-copy p, .help li, .folio-row, .pulse", {
+  ScrollTrigger.batch(".intro-copy p, .help li", {
     start: "top 90%",
     interval: 0.1,
     batchMax: 4,
@@ -1255,28 +1581,26 @@ function scrollHome() {
       });
     }
   });
+  document.addEventListener("yone:lang", () => ScrollTrigger.refresh());
 }
 
+mountPigs(document.body);
+bindPigFeedCounter();
 bindLang();
 bindMark();
 tickClock();
 window.setInterval(tickClock, 1000);
 bindRuler();
 bindDoor();
+watchInk(document.body);
 bindPress();
 bindCopy();
-bindMagnet();
 
 const page = document.body.dataset.page;
 if (page === "home") {
-  bindOrb();
   bindIndexPreview();
-  bindField();
-  bindPortrait();
-  bindScatter();
   bindChamber();
   scrollHome();
-  introHome();
 } else {
   introInner();
   bindInnerRoom();

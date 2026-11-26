@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
   <script src="js/mark.js"></script>
 </head>
 <body data-page="studio">
@@ -16,8 +16,8 @@
     <a class="brand back" href="index.html">回主页</a>
     <div class="bar-end">
       <div class="mark-pick">
-        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="标记色">
-          <i class="mark-dot"></i>
+        <button type="button" class="mark-btn ui-button ui-button-icon" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="标记色">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#palette"></use></svg>
         </button>
         <div class="mark-menu" id="mark-menu" role="listbox" hidden>
           <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
@@ -29,14 +29,14 @@
         </div>
       </div>
       <time class="clock"></time>
-      <div class="lang">
+      <div class="lang ui-segments" role="group" aria-label="Language">
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="studio">
+  <main class="studio" data-pig-food-area="pear">
     <header class="studio-head">
       <p class="kicker">AE 文字</p>
       <h1>四条路径，挑一条上首页。</h1>
@@ -71,7 +71,9 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=20261123-pig-food"></script>
   <script src="js/ae.js"></script>
+  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
 </body>
 </html>

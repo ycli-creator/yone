@@ -9,28 +9,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
-  <link rel="stylesheet" href="css/thinking.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
+  <link rel="stylesheet" href="css/thinking.css?v=20261121-practice" />
   <script src="js/mark.js"></script>
 </head>
 <body data-page="thinking">
   <a class="skip" href="#experiments">Skip to experiments</a>
   <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress">
     <div class="ruler-rail"><i class="ruler-minor"></i><i class="ruler-major"></i></div>
-    <div class="ruler-needle"><i class="ruler-arrow"></i><i class="ruler-line"></i></div>
+    <div class="ruler-needle"><svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg><i class="ruler-line"></i></div>
   </aside>
 
   <header class="bar">
-    <a class="brand" href="index.html" data-door="home">Yone</a>
-    <nav class="jump" aria-label="Design thinking sections">
+    <div class="thinking-brand">
+      <a class="brand" href="index.html#skills" data-door="skills">Yone</a>
+      <span aria-hidden="true">/</span>
+      <span>Design Thinking</span>
+    </div>
+    <nav class="jump thinking-jump" aria-label="Within Design Thinking">
       <a href="#principles">Principles</a>
       <a href="#experiments">Experiments</a>
       <a href="#responsive">Responsive</a>
-      <a href="index.html#work" data-door="work">Work</a>
     </nav>
     <div class="bar-end">
+      <a class="context-back ui-button" href="index.html#skills" data-door="skills"><svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg> Back to portfolio</a>
       <div class="mark-pick">
-        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="Mark color"><i class="mark-dot"></i></button>
+        <button type="button" class="mark-btn ui-button ui-button-icon" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="Mark color"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#palette"></use></svg></button>
         <div class="mark-menu" id="mark-menu" role="listbox" hidden>
           <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
           <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
@@ -45,10 +49,12 @@
   </header>
 
   <main class="thinking">
-    <section class="dt-hero" id="top">
+    <section class="dt-hero" id="top" data-pig-food-area="carrot">
       <h1>Good defaults.<br /><span class="slab">Visible reasons.</span></h1>
       <p class="dt-lead">UI decisions become useful when people can feel the tradeoff. These experiments expose the variable, the recommendation and the reason behind it.</p>
-      <a class="dt-down" href="#experiments">Try the controls <span>↓</span></a>
+      <a class="dt-down ui-button ui-button-tinted" href="#experiments">Try the controls
+        <svg class="ui-icon" data-nudge="down" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#down"></use></svg>
+      </a>
     </section>
 
     <section class="dt-principles" id="principles">
@@ -62,7 +68,12 @@
 
     <section class="dt-experiments" id="experiments">
       <header class="dt-section-head">
-        <h2>Move the rule.<br />Watch the system answer.</h2>
+        <h2 class="ink-heading">Move the rule.<br />Watch the system answer.
+          <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+            <path d="M3 8 Q50 4 79 7 T140 4" stroke-width="3" />
+            <path d="M92 11 Q117 10 135 9" stroke-width="1.6" />
+          </svg>
+        </h2>
       </header>
 
       <article class="lab" id="radius-lab">
@@ -76,10 +87,16 @@
             <label for="radius-range">Radius <output data-radius-output>14 px</output></label>
             <input id="radius-range" data-radius type="range" min="0" max="32" value="14" />
             <div class="range-scale"><span>0</span><span class="recommended-band">Recommended 10–16</span><span>32</span></div>
-            <p class="lab-verdict is-good" data-radius-verdict>Balanced for a medium primary action.</p>
+            <p class="lab-verdict is-good" data-radius-verdict aria-live="polite">Balanced for a medium primary action.</p>
+            <label for="radius-height">Button height <output data-radius-height-output>52 px</output></label>
+            <input id="radius-height" data-radius-height type="range" min="42" max="68" value="52" />
+            <div class="range-scale"><span>42</span><span class="recommended-band">Recommended 48–56</span><span>68</span></div>
+            <label for="radius-width">Button width <output data-radius-width-output>220 px</output></label>
+            <input id="radius-width" data-radius-width type="range" min="160" max="300" step="4" value="220" />
+            <div class="range-scale"><span>160</span><span class="recommended-band">Recommended 192–240</span><span>300</span></div>
           </div>
           <div class="lab-stage radius-stage">
-            <button type="button" class="radius-sample" data-radius-sample>Continue <span>→</span></button>
+            <button type="button" class="radius-sample" data-radius-sample>Continue <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button>
           </div>
         </div>
       </article>
@@ -89,20 +106,24 @@
           <div><span class="lab-index">02</span><h3>Type hierarchy</h3></div>
           <p>Adjust the hierarchy, then switch the typeface without changing the content.</p>
         </header>
-        <div class="font-switch" role="group" aria-label="Typeface">
-          <button type="button" class="is-on" data-font="satoshi">Satoshi</button>
-          <button type="button" data-font="cabinet">Cabinet</button>
-          <button type="button" data-font="system">System Sans</button>
-          <button type="button" data-font="arial">Arial</button>
-        </div>
         <div class="lab-body">
           <div class="lab-control control-stack">
+            <p class="control-label">Page typeface</p>
+            <div class="font-switch ui-segments" role="group" aria-label="Page typeface">
+              <button type="button" class="is-on" data-font="satoshi" aria-pressed="true">Satoshi</button>
+              <button type="button" data-font="cabinet" aria-pressed="false">Cabinet</button>
+              <button type="button" data-font="system" aria-pressed="false">System Sans</button>
+              <button type="button" data-font="arial" aria-pressed="false">Arial</button>
+            </div>
             <label for="title-size">Title <output data-title-output>48 px</output></label>
             <input id="title-size" data-title-size type="range" min="28" max="72" value="48" />
             <p class="control-hint">Desktop recommendation: 40–56 px</p>
             <label for="body-size">Body <output data-body-output>17 px</output></label>
             <input id="body-size" data-body-size type="range" min="14" max="22" value="17" />
             <p class="control-hint">Reading recommendation: 16–18 px</p>
+            <label for="body-leading">Body leading <output data-leading-output>1.55×</output></label>
+            <input id="body-leading" data-body-leading type="range" min="1.2" max="1.9" step="0.05" value="1.55" />
+            <div class="range-scale"><span>1.20</span><span class="recommended-band">Recommended 1.45–1.65</span><span>1.90</span></div>
           </div>
           <div class="lab-stage type-stage" data-type-stage>
             <p class="sample-kicker">A useful hierarchy</p>
@@ -123,7 +144,13 @@
             <label for="spacing-range">Group gap <output data-spacing-output>24 px</output></label>
             <input id="spacing-range" data-spacing type="range" min="8" max="64" value="24" />
             <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 20–32</span><span>64</span></div>
-            <p class="lab-verdict is-good" data-spacing-verdict>Related items still read as one group.</p>
+            <p class="lab-verdict is-good" data-spacing-verdict aria-live="polite">Related items still read as one group.</p>
+            <label for="row-padding">Row padding <output data-row-padding-output>16 px</output></label>
+            <input id="row-padding" data-row-padding type="range" min="8" max="28" value="16" />
+            <div class="range-scale range-scale-compact"><span>8</span><span>28</span></div>
+            <label for="item-size">Marker size <output data-item-size-output>48 px</output></label>
+            <input id="item-size" data-item-size type="range" min="32" max="56" value="48" />
+            <div class="range-scale range-scale-compact"><span>32</span><span>56</span></div>
           </div>
           <div class="lab-stage spacing-stage" data-spacing-stage>
             <div><i>A</i><span><b>Morning run</b><small>Today · 07:30</small></span><em>Join</em></div>
@@ -144,6 +171,9 @@
             <input id="contrast-range" data-contrast type="range" min="20" max="100" value="86" />
             <p class="contrast-score"><b data-contrast-ratio>12.1:1</b><span data-contrast-grade>AAA for normal text</span></p>
             <p class="control-hint">Recommended: at least 4.5:1 for normal text.</p>
+            <label for="contrast-size">Reading size <output data-contrast-size-output>17 px</output></label>
+            <input id="contrast-size" data-contrast-size type="range" min="14" max="22" value="17" />
+            <div class="range-scale"><span>14</span><span class="recommended-band">Recommended 16–18</span><span>22</span></div>
           </div>
           <div class="lab-stage contrast-stage" data-contrast-stage>
             <p class="sample-kicker">Readable by design</p>
@@ -159,17 +189,82 @@
           <p>A component is complete only when its waiting, pressed and unavailable moments are designed.</p>
           <span class="touch-note">Try press on mobile</span>
         </header>
-        <div class="state-switch" role="group" aria-label="Button state">
-          <button type="button" class="is-on" data-button-state="default">Default</button>
-          <button type="button" data-button-state="hover">Hover</button>
-          <button type="button" data-button-state="pressed">Pressed</button>
-          <button type="button" data-button-state="loading">Loading</button>
-          <button type="button" data-button-state="disabled">Disabled</button>
+        <div class="button-preview-bar">
+          <div class="preview-mode ui-segments" role="group" aria-label="Preview mode">
+            <button type="button" class="is-on" data-preview-mode="single" aria-pressed="true">Single</button>
+            <button type="button" data-preview-mode="map" aria-pressed="false">State map</button>
+          </div>
+          <div class="state-switch ui-segments" role="group" aria-label="Button state" data-state-switch>
+            <button type="button" class="is-on" data-button-state="default" aria-pressed="true">Default</button>
+            <button type="button" data-button-state="hover" aria-pressed="false">Hover</button>
+            <button type="button" data-button-state="pressed" aria-pressed="false">Pressed</button>
+            <button type="button" data-button-state="loading" aria-pressed="false">Loading</button>
+            <button type="button" data-button-state="disabled" aria-pressed="false">Disabled</button>
+          </div>
         </div>
-        <div class="state-stage">
-          <button type="button" class="state-sample" data-state-sample><span data-state-label>Save changes</span><i></i></button>
-          <p data-state-note>Ready, legible and clearly actionable.</p>
+        <div class="lab-body button-lab-body" data-button-lab>
+          <div class="lab-control control-stack button-controls">
+            <label for="button-margin-y">Outer margin Y <output data-button-margin-y-output>8 px</output></label>
+            <input id="button-margin-y" data-button-margin-y type="range" min="0" max="24" value="8" />
+            <div class="range-scale range-scale-compact"><span>0</span><span>24</span></div>
+            <label for="button-margin-x">Outer margin X <output data-button-margin-x-output>8 px</output></label>
+            <input id="button-margin-x" data-button-margin-x type="range" min="0" max="24" value="8" />
+            <div class="range-scale range-scale-compact"><span>0</span><span>24</span></div>
+            <label for="button-radius">Corner radius <output data-button-radius-output>12 px</output></label>
+            <input id="button-radius" data-button-radius type="range" min="0" max="28" value="12" />
+            <div class="range-scale"><span>0</span><span class="recommended-band">Recommended 8–16</span><span>28</span></div>
+            <label for="button-padding-y">Inner padding Y <output data-button-padding-y-output>8 px</output></label>
+            <input id="button-padding-y" data-button-padding-y type="range" min="8" max="22" value="8" />
+            <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 8–12</span><span>22</span></div>
+            <label for="button-padding-x">Inner padding X <output data-button-padding-x-output>16 px</output></label>
+            <input id="button-padding-x" data-button-padding-x type="range" min="12" max="36" value="16" />
+            <div class="range-scale"><span>12</span><span class="recommended-band">Recommended 16–24</span><span>36</span></div>
+            <label for="button-gap">Label / icon gap <output data-button-gap-output>12 px</output></label>
+            <input id="button-gap" data-button-gap type="range" min="8" max="32" value="12" />
+            <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 8–16</span><span>32</span></div>
+          </div>
+          <div class="state-stage" data-button-stage>
+            <div class="single-state-preview" data-single-preview>
+              <button type="button" class="state-sample" data-state-sample><span data-state-label>Save changes</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg><i></i></button>
+            </div>
+            <div class="state-map" data-state-map hidden>
+              <div><small>Default</small><button type="button" class="state-sample state-map-sample"><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+              <div><small>Hover</small><button type="button" class="state-sample state-map-sample is-hover"><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+              <div><small>Pressed</small><button type="button" class="state-sample state-map-sample is-pressed"><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+              <div><small>Loading</small><button type="button" class="state-sample state-map-sample is-loading" aria-label="Working"><span>Working</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg><i></i></button></div>
+              <div><small>Disabled</small><button type="button" class="state-sample state-map-sample is-disabled" disabled><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+            </div>
+            <p data-state-note aria-live="polite">Ready, legible and clearly actionable.</p>
+          </div>
         </div>
+        <section class="interaction-shelf" aria-labelledby="interaction-shelf-title">
+          <header>
+            <h4 id="interaction-shelf-title">Four ways to answer a pointer.</h4>
+            <p>The response changes; the action and layout stay legible.</p>
+          </header>
+          <div class="interaction-grid">
+            <article class="interaction-card magnetic-card" data-magnetic-card tabindex="0">
+              <span class="interaction-index">A</span>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-magnetic" data-magnetic-button>Magnetic <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+              <div><h5>Magnetic pull</h5><p>Moves toward intent, then returns without shifting its neighbours.</p></div>
+            </article>
+            <article class="interaction-card spotlight-card" data-spotlight-card tabindex="0">
+              <span class="interaction-index">B</span>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-spotlight">Follow light <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+              <div><h5>Local spotlight</h5><p>A restrained highlight tracks the pointer inside the component boundary.</p></div>
+            </article>
+            <article class="interaction-card shift-card" tabindex="0">
+              <span class="interaction-index">C</span>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-shift"><span>View case</span><span>Open case <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></span></button></div>
+              <div><h5>Label shift</h5><p>The promise becomes more specific on hover without resizing the button.</p></div>
+            </article>
+            <article class="interaction-card ripple-card" tabindex="0">
+              <span class="interaction-index">D</span>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-ripple" data-ripple-button><span>Press test</span><svg class="ui-icon button-plus" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#add"></use></svg></button></div>
+              <div><h5>Ink ripple</h5><p>Pointer-down creates a short-lived confirmation at the exact input point.</p></div>
+            </article>
+          </div>
+        </section>
       </article>
 
       <article class="lab" id="responsive">
@@ -177,15 +272,20 @@
           <div><span class="lab-index">06</span><h3>Responsive priority</h3></div>
           <p>Responsive design is not shrinking. It is deciding what remains primary when space disappears.</p>
         </header>
-        <div class="lab-control viewport-control">
-          <label for="viewport-range">Preview width <output data-viewport-output>390 px</output></label>
-          <input id="viewport-range" data-viewport type="range" min="320" max="720" value="390" />
-          <p class="lab-verdict is-good" data-viewport-verdict>Mobile: one action, one column, shorter labels.</p>
-        </div>
-        <div class="viewport-shell">
-          <div class="viewport-frame" data-viewport-frame>
-            <nav><b>Yone</b><span>Work&nbsp;&nbsp; Thinking&nbsp;&nbsp; Contact</span><i>Menu</i></nav>
-            <div class="viewport-copy"><small>Selected work · 04</small><h4>Interfaces built to be understood.</h4><p>Product cases, interaction studies and the reasoning that connects them.</p><button type="button">View work</button></div>
+        <div class="lab-body responsive-lab-body">
+          <div class="lab-control viewport-control">
+            <label for="viewport-range">Preview width <output data-viewport-output>390 px</output></label>
+            <input id="viewport-range" data-viewport type="range" min="320" max="720" value="390" />
+            <p class="lab-verdict is-good" data-viewport-verdict aria-live="polite">Mobile: one action, one column, shorter labels.</p>
+            <label for="viewport-gutter">Content gutter <output data-viewport-gutter-output>24 px</output></label>
+            <input id="viewport-gutter" data-viewport-gutter type="range" min="16" max="48" value="24" />
+            <div class="range-scale"><span>16</span><span class="recommended-band">Responsive 20–40</span><span>48</span></div>
+          </div>
+          <div class="viewport-shell">
+            <div class="viewport-frame" data-viewport-frame>
+              <nav><b>Yone</b><span>Work&nbsp;&nbsp; Thinking&nbsp;&nbsp; Contact</span><i>Menu</i></nav>
+              <div class="viewport-copy"><small>Selected work · 04</small><h4>Interfaces built to be understood.</h4><p>Product cases, interaction studies and the reasoning that connects them.</p><button type="button" class="ui-button ui-button-primary">View work</button></div>
+            </div>
           </div>
         </div>
       </article>
@@ -194,7 +294,7 @@
     <section class="dt-outro">
       <h2>The interface should explain itself before the case study does.</h2>
       <p>These controls are not universal laws. They show how I test a decision, state a recommendation and leave room for context.</p>
-      <a href="index.html#work" data-door="work">Return to product work <span>→</span></a>
+      <a class="ui-button" href="index.html#work" data-door="work">Return to product work <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></a>
     </section>
   </main>
 
@@ -202,7 +302,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js"></script>
-  <script src="js/thinking.js"></script>
+  <script src="js/site.js?v=20261123-pig-food"></script>
+  <script src="js/thinking.js?v=20261120-controls"></script>
+  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
 </body>
 </html>

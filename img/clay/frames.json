@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "image": "atlas.webp",
+  "columns": 6,
+  "rows": 6,
+  "cellSize": 630,
+  "neutral": 0,
+  "framesPerDirection": 8,
+  "directions": {
+    "joy": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "anger": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "sadness": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "laughter": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#22211d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g id="nap-ground" data-part="ground" stroke-width="1.7" opacity=".48">
+    <path d="M73 194c26-2 59-2 95-1m13 1c30 0 64-3 97-1"/>
+  </g>
+  <g id="nap-pig" data-part="pig">
+    <g id="nap-tail" data-part="tail">
+      <path d="M258 157c10 3 22 0 23-7 1-5-5-7-8-3-3 3 1 8 7 7 5-1 9-6 9-10"/>
+    </g>
+    <g id="nap-belly" data-part="belly">
+      <path fill="#fffdf5" d="M163 144c16-19 40-32 61-30 25 1 41 15 43 36 2 18-7 34-25 39-16 6-47 3-66-3-16-5-24-13-23-24 0-6 5-13 10-18Z"/>
+      <path d="M246 150c7 8 7 21-2 28-9 6-22 6-29 0-3-3-2-8 4-9 5-1 9 2 12 2m-2-52c10 2 17 6 22 12" stroke-width="2.15"/>
+    </g>
+    <g id="nap-head" data-part="head">
+      <path fill="#fffdf5" d="M89 151c6-14 28-27 50-30 18-2 34 0 46 10 11 9 16 23 10 36-6 15-27 24-55 24-24 0-45-7-52-20-4-7-3-14 1-20Z"/>
+      <path fill="#fffdf5" d="M117 132c-8 5-16 7-21 3-4-5 3-14 13-18 11-4 23-4 27 3 1 2 1 4 1 5"/>
+      <path d="M104 128c2-3 6-5 8-5" stroke-width="1.85"/>
+      <g id="nap-ear" data-part="ear">
+        <path fill="#fffdf5" d="M165 125c6-8 23-5 34 4 6 5 12 12 11 17-1 5-7 6-14 5-7 0-14 3-19-1-6-6-7-11-5-17"/>
+        <path d="M195 135c3 3 5 5 6 8" stroke-width="1.75"/>
+      </g>
+      <path fill="#fffdf5" d="M99 151c11-1 24 3 28 11 4 8-2 15-13 18-11 4-26 2-32-5-8-10 2-21 17-24Z"/>
+      <path d="m94 164 .5 3.5m11-5 .5 3.5" stroke-width="3.6"/>
+      <path d="M126 149c4 4 9 4 14 0m11 5c4 4 9 4 13-1" stroke-width="2.75"/>
+      <path d="M127 179c5 2 12 0 15-3m18-7 3-3m3 5 3-3" stroke-width="2.1"/>
+    </g>
+    <path fill="#fffdf5" d="M160 185c6-5 19-8 27-4 4 2 6 6 2 8-6 3-17 4-23 3-6-1-8-4-6-7Z"/>
+    <path d="m166 190 3-4" stroke-width="1.75"/>
+  </g>
+  <g id="nap-sleep" data-part="sleep" stroke-width="2.3">
+    <g id="nap-sleep-small" data-part="sleep-small"><path d="m114 104 10-2-5 9 10-2"/></g>
+    <g id="nap-sleep-medium" data-part="sleep-medium"><path d="m130 79 13-1-7 12 12-1"/></g>
+    <g id="nap-sleep-large" data-part="sleep-large"><path d="m152 50 18 1-10 14 17-2"/></g>
+  </g>
+</svg>

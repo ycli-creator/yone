@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#22211d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g id="sniff-ground" data-part="ground" stroke-width="1.7" opacity=".48">
+    <path d="M104 198c25-3 60-3 87-1m13 0c20-1 45-1 70 1"/>
+  </g>
+  <g id="sniff-pig" data-part="pig">
+    <g id="sniff-tail" data-part="tail">
+      <path d="M258 145c12 1 22-6 22-14 0-5-5-8-9-5-5 4-1 11 6 12 7 1 13-5 15-11"/>
+    </g>
+    <g id="sniff-body" data-part="body">
+      <path fill="#fffdf5" d="M170 134c18-6 49-19 71-11 17 5 23 17 23 30 0 10-3 19-9 24l1 14c0 4-3 5-9 5-5 0-8-2-8-5l-1-9c-13 3-30 3-46 0l-4 11c-1 3-4 3-9 3-5-1-6-3-5-6l2-15c-8-6-11-13-11-21 0-7 2-13 5-20Z"/>
+      <path d="M154 174l-2 11c-1 4-5 5-10 4-4 0-6-2-5-5l3-13m85 12 1 5c1 4 5 5 10 4m7 2 1-4m-66 4 2-4" stroke-width="2.3"/>
+      <path d="M215 133c8-3 17-4 24-1" stroke-width="1.8"/>
+    </g>
+    <g id="sniff-head" data-part="head">
+      <path fill="#fffdf5" d="M94 117c4-15 20-28 43-33 16-4 32 0 43 7 12 8 18 20 17 36 0 14-8 28-19 35-15 11-43 14-64 6-14-5-24-15-25-28-1-9 1-17 5-23Z"/>
+      <g id="sniff-ear" data-part="ear">
+        <path fill="#fffdf5" d="M125 91c-6 7-18 12-24 7-8-6 1-20 13-25 12-6 26-6 31 3 2 3 3 7 1 11"/>
+        <path d="M115 83c-4 2-6 6-6 8" stroke-width="1.9"/>
+      </g>
+      <path fill="#fffdf5" d="M176 89c5-6 14-5 23 0 8 5 15 13 18 21 3 9-2 12-9 13-6 1-13 5-19 2-8-3-11-14-7-25"/>
+      <path d="M199 100c4 3 8 8 9 12" stroke-width="1.8"/>
+      <g id="sniff-snout" data-part="snout">
+        <path fill="#fffdf5" d="M101 118c13 0 24 9 24 20 0 12-13 17-25 16-12-2-23-8-23-18 0-11 10-18 24-18Z"/>
+        <path d="m93 133-.2 3.5m12-3.7-.2 3.6" stroke-width="3.7"/>
+      </g>
+      <g id="sniff-eyes" data-part="eyes">
+        <path d="M125 110c3-3 7-3 10 1m15 5c4-3 8-1 10 2" stroke-width="2.8"/>
+      </g>
+      <path d="M141 155c-6 4-12 4-17 1m40-18 3-4m3 6 3-4" stroke-width="2.1"/>
+    </g>
+  </g>
+  <g id="sniff-scent" data-part="scent" stroke-width="2.35">
+    <path d="M49 116c6-6 11-2 14 1 4 4 8 4 12 1M44 130c6-4 11 0 14 3 3 3 8 3 13 0m-17 13c6-4 10 2 15 0"/>
+  </g>
+</svg>

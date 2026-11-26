@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
   <script src="js/mark.js"></script>
 </head>
 <body data-page="video">
@@ -19,7 +19,7 @@
       <i class="ruler-major"></i>
     </div>
     <div class="ruler-needle">
-      <i class="ruler-arrow"></i>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
@@ -29,7 +29,7 @@
       <i class="ruler-major"></i>
     </div>
     <div class="ruler-needle">
-      <i class="ruler-arrow"></i>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
@@ -43,8 +43,8 @@
     </nav>
     <div class="bar-end">
       <div class="mark-pick">
-        <button type="button" class="mark-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
-          <i class="mark-dot"></i>
+        <button type="button" class="mark-btn ui-button ui-button-icon" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#palette"></use></svg>
         </button>
         <div class="mark-menu" id="mark-menu" role="listbox" hidden>
           <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
@@ -56,17 +56,22 @@
         </div>
       </div>
       <time class="clock"></time>
-      <div class="lang">
+      <div class="lang ui-segments" role="group" aria-label="Language">
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
 
-  <article class="page-inner">
+  <article class="page-inner" data-pig-food-area="pear">
     <header class="inner-hero">
       <p class="kicker" data-i="videoKicker">影像</p>
-      <h1 data-i="videoTitle">会动的东西</h1>
+      <h1 class="ink-heading"><span data-i="videoTitle">会动的东西</span>
+        <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+          <path d="M3 9 C30 5 70 5 105 6 Q134 5 140 2" stroke-width="3.1" />
+          <path d="M88 11 Q117 10 134 8" stroke-width="1.6" />
+        </svg>
+      </h1>
       <p class="lead" data-zh="成片稍后放入。先记下做过的方向：生成、剪、再判断。" data-en="The films come later. The directions are already here: generate, cut, judge.">成片稍后放入。先记下做过的方向：生成、剪、再判断。</p>
     </header>
 
@@ -106,11 +111,13 @@
 
   <footer class="site">
     <span data-i="foot">李永超 · UI/UX Designer</span>
-    <a class="text-link" href="index.html" data-door="home" data-i="back">回主页</a>
+    <a class="text-link ui-button" href="index.html" data-door="home"><svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg> <span data-i="back">回主页</span></a>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=20261123-pig-food"></script>
+  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
 </body>
 </html>

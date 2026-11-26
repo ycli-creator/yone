@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Yone’s playable collection of line comics about a pig, a person, and lunch." />
+  <title>Line Comics — Yone</title>
+  <link rel="stylesheet" href="css/ink-library.css" />
+  <script type="module" src="js/ink-library.js"></script>
+</head>
+<body>
+  <a class="ink-skip" href="#collection" data-zh="跳到漫画" data-en="Skip to the comics">Skip to the comics</a>
+  <header class="ink-bar ink-wrap">
+    <a class="ink-brand" href="index.html" aria-label="Yone">Yone<span aria-hidden="true">.</span></a>
+    <a class="ink-back" href="index.html#skills" data-zh="← 返回实践" data-en="← Back to Practice">← Back to Practice</a>
+    <div class="ink-language" role="group" aria-label="Language">
+      <button type="button" data-language="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">中</button>
+      <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    </div>
+  </header>
+
+  <main class="ink-wrap">
+    <section class="ink-hero" aria-labelledby="ink-title">
+      <div class="ink-intro">
+        <h1 id="ink-title"><span data-zh="线条" data-en="Line">Line</span><br /><span data-zh="漫画库" data-en="Comics">Comics</span></h1>
+        <p data-zh="一只小猪、一个画画的人，还有他们惦记的午饭。点一下，看看下一格发生了什么。" data-en="A pig, a person who draws, and the lunch they’re thinking about. Press play to see what happens in the next panel.">A pig, a person who draws, and the lunch they’re thinking about. Press play to see what happens in the next panel.</p>
+        <a class="ink-jump" href="#collection">
+          <span data-zh="浏览漫画" data-en="Browse the comics">Browse the comics</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
+        </a>
+      </div>
+      <figure class="ink-feature" data-scene="pig-bite">
+        <div class="ink-feature-art" data-art>
+          <img src="img/ink-library/pig-bite.svg" width="360" height="240" alt="" />
+        </div>
+        <figcaption class="ink-feature-caption">
+          <div>
+            <p class="ink-category" data-zh="小猪" data-en="Pig">Pig</p>
+            <p class="ink-feature-name" data-zh="一口接住" data-en="Catch that bite">Catch that bite</p>
+          </div>
+          <button class="ink-feature-play" type="button" data-play>
+            <span data-play-label>Play</span><span class="ink-play-icon" aria-hidden="true"></span>
+          </button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="collection" class="ink-collection" aria-labelledby="collection-title">
+      <div class="ink-collection-bar">
+        <h2 id="collection-title" data-zh="漫画格" data-en="The panels">The panels</h2>
+        <div class="ink-filters" role="group" aria-label="Filter by subject" data-aria-zh="按题材筛选" data-aria-en="Filter by subject">
+          <button type="button" data-filter="all" aria-pressed="true" data-zh="全部" data-en="All">All</button>
+          <button type="button" data-filter="pig" aria-pressed="false" data-zh="小猪" data-en="Pig">Pig</button>
+          <button type="button" data-filter="person" aria-pressed="false" data-zh="人物" data-en="People">People</button>
+          <button type="button" data-filter="food" aria-pressed="false" data-zh="食物" data-en="Food">Food</button>
+        </div>
+      </div>
+      <p class="ink-sr" data-results role="status"></p>
+      <p class="ink-sr" data-feedback role="status"></p>
+      <div class="ink-grid" data-gallery></div>
+      <noscript><p>Enable JavaScript to play the comics. <a href="img/ink-library/pig-bite.svg">Open the featured drawing</a>.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="ink-wrap ink-footer">
+    <a href="index.html#skills" data-zh="← 返回 Yone 的实践" data-en="← Back to Yone’s Practice">← Back to Yone’s Practice</a>
+  </footer>
+
+  <template id="ink-card">
+    <article class="ink-card">
+      <button type="button" class="ink-card-play" data-play>
+        <span class="ink-card-art" data-art></span>
+        <span class="ink-play-icon" aria-hidden="true"></span>
+      </button>
+      <div class="ink-card-caption">
+        <div>
+          <p class="ink-category" data-category></p>
+          <h3 data-name></h3>
+        </div>
+        <a class="ink-download" download>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+          <span>SVG</span>
+        </a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
