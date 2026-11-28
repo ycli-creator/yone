@@ -55,6 +55,7 @@ const I18N = {
     doorThinking: "设计思考",
     doorYoucai: "有菜市场",
     doorDahuo: "搭伙",
+    doorZhongda: "广电仲达数科",
     doorCombos: "Combos.fun",
     doorLovePoints: "Love Points",
     resumeKicker: "简历",
@@ -141,6 +142,7 @@ const I18N = {
     doorThinking: "Design thinking",
     doorYoucai: "Youcai Market",
     doorDahuo: "Dahuo",
+    doorZhongda: "Zhongda Digital",
     doorCombos: "Combos.fun",
     doorLovePoints: "Love Points",
     resumeKicker: "Resume",
@@ -747,6 +749,7 @@ function doorName(key) {
     youcai: t.doorYoucai,
     dahuo: t.doorDahuo,
     combos: t.doorCombos,
+    zhongda: t.doorZhongda,
     lovePoints: t.doorLovePoints
   };
   return map[key] || t.doorHome;

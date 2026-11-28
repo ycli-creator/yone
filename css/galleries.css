@@ -97,6 +97,7 @@
 .highlight-card:focus-visible { outline: 3px solid #78acff; outline-offset: -4px; }
 .highlight-dahuo { --surface: #ded7fc; --text: #2b195e; }
 .highlight-combos { --surface: #24232f; --text: #f4f2ff; }
+.highlight-zhongda { --surface: #e1e5f1; --text: #27314b; }
 .highlight-love { --surface: #f6e1dc; --text: #5a1e2f; }
 .highlight-copy, .highlight-open { position: relative; z-index: 1; }
 .highlight-copy { display: grid; gap: 12px; width: 44%; }
@@ -154,6 +155,14 @@
 .highlight-combos .highlight-art img { height: auto; border-radius: 8px; }
 .highlight-combos .art-front { width: 84%; left: 11%; bottom: 12%; transform: rotate(-3deg); }
 .highlight-combos .art-back { width: 61%; left: 6%; top: 10%; bottom: auto; transform: rotate(5deg); }
+.highlight-zhongda .highlight-art .art-front {
+  width: 88%;
+  height: auto;
+  left: 6%;
+  bottom: 12%;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+}
 .highlight-love .art-front { left: 41%; }
 .highlight-love .art-back { width: 40%; height: auto; left: 4%; bottom: 30%; border-radius: 24%; transform: rotate(-8deg); }
 @media (hover: hover) and (pointer: fine) {

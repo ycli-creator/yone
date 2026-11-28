@@ -178,6 +178,16 @@ function bindHighlights(root) {
 }
 
 function bindBoards(gallery, signal) {
+  if (gallery.classList.contains("portfolio-pages")) {
+    for (const jump of gallery.querySelectorAll(".portfolio-jumps button")) {
+      jump.addEventListener("click", () => {
+        const heading = document.getElementById(jump.getAttribute("aria-controls"));
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start", behavior: "instant" });
+      }, { signal });
+    }
+    return;
+  }
   const track = gallery.querySelector(".board-track");
   const links = [...track.querySelectorAll(".board-link")];
   const bar = document.createElement("div");

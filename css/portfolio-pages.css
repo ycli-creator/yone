@@ -1,0 +1,114 @@
+.portfolio-pages {
+  margin-block-start: clamp(40px, 6vw, 80px);
+}
+
+.portfolio-pages-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 22px;
+}
+
+.portfolio-pages-head h2,
+.portfolio-extra h2 {
+  margin: 0;
+  font: 750 clamp(1.6rem, 3.2vw, 2.75rem)/1.1 "Cabinet Grotesk", var(--action-font);
+  letter-spacing: -.045em;
+}
+
+.portfolio-pages-head p {
+  margin: 0;
+  color: var(--mute);
+  font-size: .9375rem;
+}
+
+.portfolio-jumps,
+.portfolio-extra-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.portfolio-jumps button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 .9375rem var(--action-font);
+  cursor: pointer;
+}
+
+.portfolio-jumps button:is(:hover, :focus-visible) {
+  border-color: currentColor;
+}
+
+.portfolio-section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: clamp(24px, 4vw, 48px) 0 14px;
+  padding-block-start: 14px;
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: 16px;
+  font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--action-font);
+}
+
+.portfolio-sheet-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portfolio-sheet-list a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.portfolio-sheet-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  background: #efede8;
+}
+
+.portfolio-sheet-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 2px 0;
+  font: 550 .9375rem/1.45 var(--action-font);
+}
+
+.portfolio-sheet-number {
+  flex: none;
+  font: 500 .75rem/1.4 "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+}
+
+.portfolio-sheet-caption .ui-icon {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--mute);
+}
+
+.portfolio-extra {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.portfolio-extra-links {
+  margin: 12px 0 0;
+}
