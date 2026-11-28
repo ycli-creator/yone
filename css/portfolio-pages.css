@@ -2,6 +2,11 @@
   margin-block-start: clamp(40px, 6vw, 80px);
 }
 
+/* The floating return button shares the scroll viewport with the fixed header. */
+.chamber > .chamber-close + .chamber-scroll:has(.portfolio-pages) {
+  scroll-padding-block-start: calc(var(--bar) + var(--action-size) + 12px);
+}
+
 .portfolio-pages-head {
   display: flex;
   align-items: baseline;
