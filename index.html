@@ -2,45 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="img/ink-library/pig-sniff.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="yone-style-config" content="css/yone-styles.json" />
-  <title>Yone</title>
+  <meta name="yone-style-config" content="css/yone-styles.json?v=20261127-refactor" />
+  <title>Yone · UI/UX Designer</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=20261124-white" />
-  <link rel="stylesheet" href="css/practice.css?v=20261124-sections" />
-  <link rel="stylesheet" href="css/galleries.css?v=20261128-portfolio" />
-  <link rel="stylesheet" href="css/work-rack.css?v=20261129" />
+  <link rel="stylesheet" href="css/site.css?v=20261129-highlight" />
+  <link rel="stylesheet" href="css/galleries.css?v=20261127-refactor" />
+  <link rel="stylesheet" href="css/home.css?v=20261129-hover-video" />
   <link rel="stylesheet" href="css/hover-video.css?v=20261129" />
-  <link rel="stylesheet" href="css/portfolio-pages.css?v=20261128-2" />
-  <script src="js/mark.js"></script>
+  <link rel="stylesheet" href="css/portfolio-pages.css?v=20261129-case-alignment" />
+  <script src="js/mark.js?v=20261127-refactor"></script>
   <script>
     document.documentElement.classList.add("ink-opening");
     window.setTimeout(() => document.documentElement.classList.remove("ink-opening"), 2200);
+
+    (() => {
+      const root = document.documentElement;
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (motion.matches || root.classList.contains("is-doored") ||
+          (location.hash && location.hash !== "#top") ||
+          new URLSearchParams(location.search).has("edit") ||
+          performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+
+      root.classList.add("home-loading");
+      const started = performance.now();
+      let settleTimer;
+      const deadline = window.setTimeout(reveal, 1400);
+      document.addEventListener("DOMContentLoaded", settle, { once: true });
+      window.addEventListener("pagehide", reveal, { once: true });
+      motion.addEventListener("change", reveal, { once: true });
+
+      function settle() {
+        settleTimer = window.setTimeout(reveal, Math.max(0, 420 - (performance.now() - started)));
+      }
+
+      function reveal() {
+        window.clearTimeout(deadline);
+        window.clearTimeout(settleTimer);
+        document.removeEventListener("DOMContentLoaded", settle);
+        window.removeEventListener("pagehide", reveal);
+        motion.removeEventListener("change", reveal);
+        root.classList.remove("home-loading");
+        document.dispatchEvent(new Event("yone:revealed"));
+      }
+    })();
   </script>
 </head>
 <body data-page="home">
+  <div class="home-entry" aria-hidden="true" data-edit-ignore>
+    <div class="home-entry-wordmark" lang="en">
+      <span>Yone.</span>
+      <span class="home-entry-ink">Yone.</span>
+    </div>
+  </div>
   <a class="skip" href="#about" data-i="skip">Skip to about</a>
   <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="progressLabel" aria-label="浏览进度">
     <div class="ruler-rail"></div>
     <div class="ruler-needle">
-      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
   <aside class="ruler ruler-sub" data-ruler="room" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="roomLabel" aria-label="房间进度">
     <div class="ruler-rail"></div>
     <div class="ruler-needle">
-      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
   <header class="bar bar-cover">
     <a class="brand" href="#top" data-door="home" lang="en">Yone</a>
-    <nav class="jump" aria-label="On this page">
+    <nav class="jump" data-i-aria="navLabel" aria-label="Site navigation">
       <svg class="jump-ink-filter" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore>
         <filter id="jump-ink-merge" x="-35%" y="-80%" width="170%" height="260%" color-interpolation-filters="sRGB">
           <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" />
@@ -50,8 +87,9 @@
       <span class="jump-ink" aria-hidden="true" data-edit-ignore hidden><i></i></span>
       <a href="#work" data-door="work" data-i="navWork">Work</a>
       <a href="#about" data-door="about" data-i="navAbout">About</a>
-      <a href="#skills" data-door="skills" data-i="navSkills">Practice</a>
-      <a href="#contact" data-door="contact" data-i="navContact">Contact</a>
+      <a href="#skills" data-door="skills" data-zh="实验" data-en="Lab">Lab</a>
+      <a class="jump-canvas" href="#canvas-test" data-door="canvas" data-edit-key="nav-canvas" data-zh="画布" data-en="Canvas">Canvas</a>
+      <a href="#contact" data-door="contact" data-i="navContact" data-edit-path="header:1/nav:1/a:4">Contact</a>
     </nav>
     <div class="bar-end">
       <a class="cover-resume ui-button" href="resume.html" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a>
@@ -62,114 +100,136 @@
     </div>
   </header>
 
-  <main>
+  <main class="home-main">
     <section class="hero home-panel" id="top" aria-labelledby="cover-title" data-pig-food-area="apple">
-      <div class="hero-stage">
-        <div class="hero-copy">
-          <h1 class="hero-title" id="cover-title" data-edit-key="hero-title">
-            <span class="hero-name" data-edit-key="hero-name">Yone.
-              <svg class="ink-mark hero-underline" viewBox="0 0 170 15" data-ink="mark" aria-hidden="true">
-                <path d="M3 10 C43 5 102 3 165 5" stroke-width="3.3" />
-                <path d="M71 12 C97 10 125 9 151 10" stroke-width="1.6" />
+      <div class="home-container hero-inner">
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">
+              <span class="hero-status-dot" aria-hidden="true"></span>
+              <span data-zh="UI/UX 设计师 · 东北师大 2027 届" data-en="UI/UX Designer · NENU ’27">UI/UX Designer · NENU ’27</span>
+            </p>
+            <h1 class="hero-title" id="cover-title" data-edit-key="hero-title">
+              <span class="hero-name" data-edit-key="hero-name">Yone.
+                <svg class="ink-mark hero-underline" viewBox="0 0 170 15" data-ink="mark" aria-hidden="true">
+                  <path d="M3 10 C43 5 102 3 165 5" stroke-width="3.3" />
+                  <path d="M71 12 C97 10 125 9 151 10" stroke-width="1.6" />
+                </svg>
+              </span>
+              <span class="hero-position"><span class="hero-discipline" data-edit-key="hero-discipline">UI/UX</span>
+              <span class="hero-role" data-edit-key="hero-role" data-zh="设计师" data-en="Designer">Designer</span></span>
+            </h1>
+            <p class="hero-lead" data-edit-key="hero-lead" data-zh="我做界面与交互设计。这里收录了我在生鲜电商、校园社交、游戏 AI 与双人小程序中的真实实践。" data-en="I design interfaces and interactions — focused on clarity, rhythm, and tactile detail across commerce, campus social, and AI products.">I design interfaces and interactions — focused on clarity, rhythm, and tactile detail across commerce, campus social, and AI products.</p>
+            <div class="hero-actions">
+              <a class="hero-action ui-button ui-button-primary" href="#work" data-door="work" data-edit-key="hero-action">
+                <span data-zh="查看作品" data-en="View work">View work</span>
+                <svg class="ui-icon" data-nudge="down" aria-hidden="true" focusable="false"><use href="#yone-ui-down"></use></svg>
+              </a>
+              <a class="hero-secondary ui-button ui-button-outline" href="resume.html" data-door="resume">
+                <span data-zh="阅读简历" data-en="Read résumé">Read résumé</span>
+                <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg>
+              </a>
+            </div>
+          </div>
+          <div class="hero-portrait">
+            <div class="hero-scene">
+              <svg class="hero-character ink-portrait" data-ink="cover" data-edit-key="hero-character"
+                viewBox="0 0 390 360" role="img" aria-labelledby="hero-portrait-title">
+                <title id="hero-portrait-title" data-zh="Yone 挥手打招呼的上半身线稿" data-en="Hand-drawn portrait of Yone waving">Hand-drawn portrait of Yone waving</title>
+                <defs>
+                  <filter id="ink-brush" x="-5%" y="-5%" width="110%" height="110%">
+                    <feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="2" seed="17" />
+                    <feDisplacementMap in="SourceGraphic" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+                </defs>
+                <g filter="url(#ink-brush)">
+                  <path stroke-width="7.4" d="M119 145 C100 140 94 117 103 96 C113 72 136 52 161 47 Q151 42 145 41 Q166 37 181 45 Q178 36 174 31 Q187 32 196 43 C222 38 248 53 261 75 C278 100 274 131 258 151 Q260 132 253 120 C248 132 240 140 229 143 Q233 133 230 127 C224 139 211 148 201 149 Q203 136 199 128 C192 139 181 146 169 148 L170 130 C162 140 150 147 136 150 L139 137 Q128 144 122 155 Q117 151 119 145" />
+                  <path stroke-width="6.6" d="M122 155 C122 181 130 201 150 216 C173 232 193 238 216 225 C242 211 255 180 258 151" />
+                  <path d="M122 158 Q107 146 105 160 Q105 175 125 181" />
+                  <path d="M258 154 Q274 145 273 159 Q271 175 253 180" />
+                  <path stroke-width="4.6" d="M119 103 Q134 77 156 70" />
+                  <path stroke-width="4.5" d="M215 61 Q222 79 212 103" />
+                  <path stroke-width="9.4" d="M154 167 L153.5 171" />
+                  <path stroke-width="9.4" d="M218 167 L217.6 171" />
+                  <path stroke-width="4.3" d="M184 176 Q180 184 185 186" />
+                  <path stroke-width="5.1" d="M165 197 Q183 214 205 196" />
+                  <path stroke-width="7.1" d="M154 220 Q150 237 129 242 C77 248 53 273 46 326" />
+                  <path stroke-width="7.1" d="M223 221 Q224 238 255 243 C284 246 303 257 310 240 L315 224" />
+                  <g class="ink-wave-hand">
+                    <path stroke-width="6.4" d="M315 224 C312 210 295 202 295 194 Q293 187 299 187 Q305 186 313 194 L309 167 Q307 159 313 158 Q319 156 322 178 L323 154 Q323 146 329 146 Q336 146 335 154 L335 179 L343 162 Q348 154 353 160 Q357 165 351 174 L345 191 C344 206 340 216 339 224" />
+                  </g>
+                  <path stroke-width="6.8" d="M339 224 C344 254 339 278 320 291 Q305 301 279 287 L283 326" />
+                  <path stroke-width="4.9" d="M315 224 Q327 230 339 224" />
+                  <path stroke-width="5.5" d="M151 236 Q161 246 183 256 L157 277 L134 243" />
+                  <path stroke-width="5.5" d="M228 235 Q210 250 194 256 L220 275 L242 241" />
+                  <path stroke-width="4.8" d="M183 256 L178 266 L189 279 L200 267 L194 256" />
+                  <path stroke-width="5" d="M189 279 Q183 300 179 326 Q189 329 201 326 Q199 304 191 279" />
+                  <path stroke-width="3.8" d="M185 299 L196 307" />
+                  <path stroke-width="5.4" d="M41 328 Q146 323 288 328" />
+                  <g class="ink-flick">
+                    <path stroke-width="5.5" d="M301 148 Q296 140 289 136" />
+                    <path stroke-width="5.5" d="M348 140 Q354 132 360 131" />
+                  </g>
+                </g>
               </svg>
-            </span>
-            <span class="hero-position"><span class="hero-discipline" data-edit-key="hero-discipline">UI/UX</span>
-            <span class="hero-role" data-edit-key="hero-role" data-zh="设计师" data-en="Designer">Designer</span></span>
-          </h1>
-          <p class="hero-lead" data-edit-key="hero-lead" data-zh="我做界面与交互设计。这里收录了我在消费、校园社交与 AI 产品中的实践。" data-en="I design interfaces and interactions. Here’s my work across commerce, campus social, and AI products.">I design interfaces and interactions. Here’s my work across commerce, campus social, and AI products.</p>
-          <a class="hero-action ui-button ui-button-primary" href="#work" data-door="work" data-edit-key="hero-action">
-            <span data-zh="查看作品" data-en="View work">View work</span>
-            <svg class="ui-icon" data-nudge="down" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#down"></use></svg>
-          </a>
-        </div>
-        <div class="hero-portrait">
-          <div class="hero-scene">
-            <svg class="hero-character ink-portrait" data-ink="cover" data-edit-key="hero-character"
-              viewBox="0 0 390 360" role="img" aria-labelledby="hero-portrait-title">
-              <title id="hero-portrait-title" data-zh="Yone 挥手打招呼的上半身线稿" data-en="Hand-drawn portrait of Yone waving">Hand-drawn portrait of Yone waving</title>
-              <defs>
-                <filter id="ink-brush" x="-5%" y="-5%" width="110%" height="110%">
-                  <feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="2" seed="17" />
-                  <feDisplacementMap in="SourceGraphic" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
-              </defs>
-              <g filter="url(#ink-brush)">
-                <path stroke-width="7.4" d="M119 145 C100 140 94 117 103 96 C113 72 136 52 161 47 Q151 42 145 41 Q166 37 181 45 Q178 36 174 31 Q187 32 196 43 C222 38 248 53 261 75 C278 100 274 131 258 151 Q260 132 253 120 C248 132 240 140 229 143 Q233 133 230 127 C224 139 211 148 201 149 Q203 136 199 128 C192 139 181 146 169 148 L170 130 C162 140 150 147 136 150 L139 137 Q128 144 122 155 Q117 151 119 145" />
-                <path stroke-width="6.6" d="M122 155 C122 181 130 201 150 216 C173 232 193 238 216 225 C242 211 255 180 258 151" />
-                <path d="M122 158 Q107 146 105 160 Q105 175 125 181" />
-                <path d="M258 154 Q274 145 273 159 Q271 175 253 180" />
-                <path stroke-width="4.6" d="M119 103 Q134 77 156 70" />
-                <path stroke-width="4.5" d="M215 61 Q222 79 212 103" />
-                <path stroke-width="9.4" d="M154 167 L153.5 171" />
-                <path stroke-width="9.4" d="M218 167 L217.6 171" />
-                <path stroke-width="4.3" d="M184 176 Q180 184 185 186" />
-                <path stroke-width="5.1" d="M165 197 Q183 214 205 196" />
-                <path stroke-width="7.1" d="M154 220 Q150 237 129 242 C77 248 53 273 46 326" />
-                <path stroke-width="7.1" d="M223 221 Q224 238 255 243 C284 246 303 257 310 240 L315 224" />
-                <g class="ink-wave-hand">
-                  <path stroke-width="6.4" d="M315 224 C312 210 295 202 295 194 Q293 187 299 187 Q305 186 313 194 L309 167 Q307 159 313 158 Q319 156 322 178 L323 154 Q323 146 329 146 Q336 146 335 154 L335 179 L343 162 Q348 154 353 160 Q357 165 351 174 L345 191 C344 206 340 216 339 224" />
-                </g>
-                <path stroke-width="6.8" d="M339 224 C344 254 339 278 320 291 Q305 301 279 287 L283 326" />
-                <path stroke-width="4.9" d="M315 224 Q327 230 339 224" />
-                <path stroke-width="5.5" d="M151 236 Q161 246 183 256 L157 277 L134 243" />
-                <path stroke-width="5.5" d="M228 235 Q210 250 194 256 L220 275 L242 241" />
-                <path stroke-width="4.8" d="M183 256 L178 266 L189 279 L200 267 L194 256" />
-                <path stroke-width="5" d="M189 279 Q183 300 179 326 Q189 329 201 326 Q199 304 191 279" />
-                <path stroke-width="3.8" d="M185 299 L196 307" />
-                <path stroke-width="5.4" d="M41 328 Q146 323 288 328" />
-                <g class="ink-flick">
-                  <path stroke-width="5.5" d="M301 148 Q296 140 289 136" />
-                  <path stroke-width="5.5" d="M348 140 Q354 132 360 131" />
-                </g>
-              </g>
-            </svg>
-            <div class="pig-slot hero-pig" data-pig-slot></div>
+              <div class="pig-slot hero-pig" data-pig-slot></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="folio home-panel" id="work" aria-labelledby="work-title" data-pig-food-area="carrot">
-      <header class="section-head folio-head">
-        <h2 class="ink-heading" id="work-title"><span data-zh="产品案例" data-en="Product work">Product work</span>
-          <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
-            <path d="M3 9 C32 9 74 2 140 5" stroke-width="3.1" />
-            <path d="M93 10 Q114 8 134 10" stroke-width="1.6" />
-          </svg>
-        </h2>
-        <p data-en="Explore game creation, grocery shopping, campus sport, digital arbitration and a Mini Program for couples." data-zh="浏览游戏创作、生鲜购物、校园运动、数字仲裁和双人小程序的设计案例。">Explore game creation, grocery shopping, campus sport, digital arbitration and a Mini Program for couples.</p>
-        <div class="folio-scene">
-          <svg class="folio-portrait ink-portrait" viewBox="0 0 400 280" data-ink="portrait" filter="url(#ink-brush)" aria-hidden="true">
-            <path stroke-width="7.6" d="M236 133 C224 124 222 108 229 94 C239 74 253 59 272 54 L263 46 Q279 44 290 51 Q288 44 286 40 Q297 42 303 52 C324 56 339 72 346 93 C353 111 346 129 334 140 Q336 127 332 119 Q321 132 308 136 L313 124 Q299 136 288 140 L290 128 Q279 141 265 145 L268 132 Q254 144 245 148 Q238 143 236 133" />
-            <path stroke-width="6.4" d="M245 148 Q238 176 257 192 C272 206 298 199 315 180 Q329 164 334 140" />
-            <path d="M334 141 Q348 134 348 146 Q343 158 330 160" />
-            <path stroke-width="4.9" d="M247 101 Q256 83 273 77" />
-            <path stroke-width="4.4" d="M304 69 Q314 83 311 99" />
-            <path stroke-width="8.6" d="M251 158 L250.5 161" />
-            <path stroke-width="8.6" d="M279 154 L278.5 158" />
-            <path stroke-width="4.2" d="M263 158 Q259 168 263 168" />
-            <path stroke-width="5" d="M259 179 Q269 189 285 177" />
-            <path stroke-width="7" d="M266 198 Q232 198 193 226 Q174 224 151 200" />
-            <path stroke-width="6.3" d="M151 200 C142 185 132 178 117 175 Q103 171 93 177 L65 193 Q57 198 61 205 Q65 210 74 205 L101 192 Q97 204 110 205 Q115 214 126 209 Q133 214 146 209" />
-            <path stroke-width="7" d="M146 209 Q166 246 186 249 Q208 251 225 233 L217 269" />
-            <path stroke-width="7" d="M314 183 C337 186 361 199 370 222 Q378 242 377 267" />
-            <path stroke-width="4.7" d="M150 203 L144 215" />
-            <path stroke-width="5.4" d="M266 199 Q278 210 292 216 L276 234 L255 203" />
-            <path stroke-width="5.4" d="M314 192 Q306 208 295 215 L314 232 L330 197" />
-            <path stroke-width="4.8" d="M292 216 L284 228 L293 239 L303 229 L296 215" />
-            <path stroke-width="5.1" d="M293 239 Q286 252 284 270 L301 268 Q301 254 294 240" />
-            <path stroke-width="4.1" d="M288 251 L299 257" />
-            <path stroke-width="5.2" d="M211 271 Q294 266 382 270" />
-            <g class="ink-flick">
-              <path d="M50 198 L44 201" />
-              <path stroke-width="4.4" d="M55 210 L51 217" />
-            </g>
-          </svg>
-          <div class="pig-slot folio-pig" data-pig-slot="cap"></div>
-        </div>
-      </header>
-      <div class="work-rack">
-        <div class="work-track" id="work-track">
+    <section class="manifest" id="say" aria-labelledby="say-title">
+      <div class="home-container manifest-inner">
+        <p class="section-kicker" id="say-title" data-zh="设计起点" data-en="Design principle">Design principle</p>
+        <p class="line" data-zh="先问<span class='slab'>手感</span>对不对。" data-en="I start with how it <span class='slab'>feels</span>.">I start with how it <span class="slab">feels</span>.</p>
+      </div>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-title" data-pig-food-area="carrot">
+      <div class="home-container">
+        <header class="section-head work-head">
+          <div class="work-head-copy">
+            <h2 class="ink-heading" id="work-title"><span data-zh="产品案例" data-en="Product work">Product work</span>
+              <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+                <path d="M3 9 C32 9 74 2 140 5" stroke-width="3.1" />
+                <path d="M93 10 Q114 8 134 10" stroke-width="1.6" />
+              </svg>
+            </h2>
+            <p class="section-lead" data-en="Explore game creation, grocery shopping, campus sport, digital arbitration and a Mini Program for couples." data-zh="浏览游戏创作、生鲜购物、校园运动、数字仲裁和双人小程序的设计案例。">Explore game creation, grocery shopping, campus sport, digital arbitration and a Mini Program for couples.</p>
+          </div>
+          <div class="folio-scene work-scene">
+            <svg class="folio-portrait ink-portrait" viewBox="0 0 400 280" data-ink="portrait" filter="url(#ink-brush)" aria-hidden="true">
+              <path stroke-width="7.6" d="M236 133 C224 124 222 108 229 94 C239 74 253 59 272 54 L263 46 Q279 44 290 51 Q288 44 286 40 Q297 42 303 52 C324 56 339 72 346 93 C353 111 346 129 334 140 Q336 127 332 119 Q321 132 308 136 L313 124 Q299 136 288 140 L290 128 Q279 141 265 145 L268 132 Q254 144 245 148 Q238 143 236 133" />
+              <path stroke-width="6.4" d="M245 148 Q238 176 257 192 C272 206 298 199 315 180 Q329 164 334 140" />
+              <path d="M334 141 Q348 134 348 146 Q343 158 330 160" />
+              <path stroke-width="4.9" d="M247 101 Q256 83 273 77" />
+              <path stroke-width="4.4" d="M304 69 Q314 83 311 99" />
+              <path stroke-width="8.6" d="M251 158 L250.5 161" />
+              <path stroke-width="8.6" d="M279 154 L278.5 158" />
+              <path stroke-width="4.2" d="M263 158 Q259 168 263 168" />
+              <path stroke-width="5" d="M259 179 Q269 189 285 177" />
+              <path stroke-width="7" d="M266 198 Q232 198 193 226 Q174 224 151 200" />
+              <path stroke-width="6.3" d="M151 200 C142 185 132 178 117 175 Q103 171 93 177 L65 193 Q57 198 61 205 Q65 210 74 205 L101 192 Q97 204 110 205 Q115 214 126 209 Q133 214 146 209" />
+              <path stroke-width="7" d="M146 209 Q166 246 186 249 Q208 251 225 233 L217 269" />
+              <path stroke-width="7" d="M314 183 C337 186 361 199 370 222 Q378 242 377 267" />
+              <path stroke-width="4.7" d="M150 203 L144 215" />
+              <path stroke-width="5.4" d="M266 199 Q278 210 292 216 L276 234 L255 203" />
+              <path stroke-width="5.4" d="M314 192 Q306 208 295 215 L314 232 L330 197" />
+              <path stroke-width="4.8" d="M292 216 L284 228 L293 239 L303 229 L296 215" />
+              <path stroke-width="5.1" d="M293 239 Q286 252 284 270 L301 268 Q301 254 294 240" />
+              <path stroke-width="4.1" d="M288 251 L299 257" />
+              <path stroke-width="5.2" d="M211 271 Q294 266 382 270" />
+              <g class="ink-flick">
+                <path d="M50 198 L44 201" />
+                <path stroke-width="4.4" d="M55 210 L51 217" />
+              </g>
+            </svg>
+            <div class="pig-slot folio-pig" data-pig-slot="cap"></div>
+          </div>
+        </header>
+
+        <div class="work-track full-bleed" id="work-track">
           <div class="work-line">
             <svg class="work-cord" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path d="M5 17 Q500 89 995 7" fill="none" stroke="#896e4c" stroke-width="2.6" vector-effect="non-scaling-stroke" />
@@ -260,9 +320,9 @@
             </article>
           </div>
         </div>
-        <div class="work-controls" role="group" aria-label="Project browsing" data-aria-en="Project browsing" data-aria-zh="浏览作品" hidden>
+        <div class="work-controls full-bleed" role="group" aria-label="Project browsing" data-aria-en="Project browsing" data-aria-zh="浏览作品" hidden>
           <button type="button" class="ui-button ui-button-outline ui-button-icon" data-work-prev aria-controls="work-track" aria-label="Previous project" data-aria-en="Previous project" data-aria-zh="上一个作品">
-            <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg>
+            <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="#yone-ui-left"></use></svg>
           </button>
           <button type="button" class="ui-button ui-button-outline ui-button-icon" data-work-play aria-controls="work-track" aria-label="Pause automatic scrolling">
             <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -271,220 +331,143 @@
             </svg>
           </button>
           <button type="button" class="ui-button ui-button-outline ui-button-icon" data-work-next aria-controls="work-track" aria-label="Next project" data-aria-en="Next project" data-aria-zh="下一个作品">
-            <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
+            <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="#yone-ui-right"></use></svg>
           </button>
         </div>
       </div>
     </section>
 
-    <section class="intro home-panel" id="about" data-i-aria="navAbout" aria-label="About">
-      <div class="intro-copy">
-        <p data-zh="Yone。李永超。做<span class='chip tone-clay'>交互</span>、<span class='chip tone-ash'>视觉</span>和<span class='chip tone-slate'>动效</span>。东北师范大学设计硕士，UI/UX Designer，面向 2027 届。" data-en="Yone. Li Yongchao. <span class='chip tone-clay'>Interaction</span>, <span class='chip tone-ash'>visual</span> and <span class='chip tone-slate'>motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.">Yone. Li Yongchao. <span class="chip tone-clay">Interaction</span>, <span class="chip tone-ash">visual</span> and <span class="chip tone-slate">motion</span>. M.A. Design at Northeast Normal University. UI/UX designer, class of 2027.</p>
-        <p data-zh="熟知 Apple Design、Material Design、Fluent UI。能按规范独立做界面，也能用 Cursor、Codex 把稿还原成代码。" data-en="I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.">I work with Apple Design, Material Design and Fluent UI. I can ship an interface from a system, and I use Cursor and Codex to take a file to code.</p>
-        <ul class="help">
-          <li>
-            <b data-i="sk1">交互</b>
-            <span data-i="sk1d">路径、反馈、打断</span>
-          </li>
-          <li>
-            <b data-i="sk2">视觉</b>
-            <span data-i="sk2d">字重、留白、材料</span>
-          </li>
-          <li>
-            <b data-i="sk3">动效</b>
-            <span data-i="sk3d">时间轴、手感、滚动</span>
-          </li>
-          <li>
-            <b data-i="sk4">界面</b>
-            <span data-i="sk4d">系统、状态、边界</span>
-          </li>
-        </ul>
+    <section class="intro" id="about" aria-labelledby="about-title">
+      <div class="home-container about-spread">
+        <div class="intro-copy">
+          <p class="section-kicker" data-zh="关于 · 李永超" data-en="About · Li Yongchao">About · Li Yongchao</p>
+          <h2 id="about-title" data-zh="关于我" data-en="About me">About me</h2>
+          <p class="about-bio" data-zh="我是李永超，东北师范大学设计硕士，2027 届 UI/UX 设计师。我关注界面在真实操作下的节奏与反馈，习惯用原型和代码验证交互判断。" data-en="I’m Li Yongchao, a UI/UX designer and design master’s student at Northeast Normal University, graduating in 2027. I work across interaction, visual systems, and motion—using prototypes and code to test how an interface responds.">I’m Li Yongchao, a UI/UX designer and design master’s student at Northeast Normal University, graduating in 2027. I work across interaction, visual systems, and motion—using prototypes and code to test how an interface responds.</p>
+          <dl class="about-facts">
+            <div>
+              <dt data-zh="教育背景" data-en="Education">Education</dt>
+              <dd data-zh="东北师范大学 · 设计硕士 ’27" data-en="Northeast Normal Univ. · M.Des ’27">Northeast Normal Univ. · M.Des ’27</dd>
+            </div>
+            <div>
+              <dt data-zh="实习经历" data-en="Experience">Experience</dt>
+              <dd data-zh="Converge.ai · UI/UX 设计实习" data-en="Converge.ai · UI/UX Design Intern">Converge.ai · UI/UX Design Intern</dd>
+            </div>
+            <div>
+              <dt data-zh="竞赛荣誉" data-en="Recognition">Recognition</dt>
+              <dd data-zh="华灿奖 · 全国二等奖" data-en="Huacan Award · National 2nd">Huacan Award · National 2nd</dd>
+            </div>
+            <div>
+              <dt data-zh="核心能力" data-en="Craft">Craft</dt>
+              <dd data-zh="交互 · 视觉系统 · 动效 · 原型" data-en="Interaction · Visual · Motion · Build">Interaction · Visual · Motion · Build</dd>
+            </div>
+          </dl>
+          <a class="ui-button ui-button-primary" href="resume.html" data-door="resume">
+            <span data-i="toResume">View résumé</span>
+            <svg class="ui-icon" data-nudge="forward" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573.407-.235.867-.139 1.207.159l5.657 5.657c.34.379.397 1.017 0 1.414l-5.657 5.657c-.34.298-.8.394-1.207.159-.588-.34-.63-1.121-.207-1.573Z" />
+            </svg>
+          </a>
+        </div>
+        <aside class="about-studio-card" aria-label="Studio note">
+          <div class="studio-card-top">
+            <span class="hero-status-dot" aria-hidden="true"></span>
+            <span data-zh="寻找实习与 2027 校招机会" data-en="Open for internships &amp; ’27 roles">Open for internships &amp; ’27 roles</span>
+          </div>
+          <div class="pig-slot about-pig" data-pig-slot="sleepy"></div>
+          <div class="studio-card-foot">
+            <span data-zh="手绘与代码同步打磨" data-en="Ink sketches · Hand-coded web">Ink sketches · Hand-coded web</span>
+            <span>NENU · CN</span>
+          </div>
+        </aside>
       </div>
-      <div class="pig-slot about-pig" data-pig-slot="sleepy"></div>
     </section>
 
-    <section class="manifest home-panel" id="say">
-      <div class="manifest-pin">
-        <p class="line" data-zh="我是 <span class='slab'>Yone</span>。" data-en="I am <span class='slab'>Yone</span>.">我是 <span class="slab">Yone</span>。</p>
-        <p class="line" data-zh="做<span class='chip tone-clay'>交互</span>、<span class='chip tone-ash'>视觉</span>和<span class='chip tone-slate'>动效</span>。" data-en="<span class='chip tone-clay'>Interaction</span>, <span class='chip tone-ash'>visual</span> and <span class='chip tone-slate'>motion</span>.">做<span class="chip tone-clay">交互</span>、<span class="chip tone-ash">视觉</span>和<span class="chip tone-slate">动效</span>。</p>
-        <p class="line" data-zh="先问<span class='slab'>手感</span>对不对。" data-en="I start with how a thing <span class='slab'>feels</span>.">先问<span class="slab">手感</span>对不对。</p>
-        <p class="line" data-zh="装饰可以后加。" data-en="Decoration can wait.">装饰可以后加。</p>
-        <p class="line" data-zh="<span class='chip tone-dusk'>判断</span>必须先在。" data-en="<span class='chip tone-dusk'>Judgment</span> has to be there first."><span class="chip tone-dusk">判断</span>必须先在。</p>
-      </div>
-    </section>
-
-    <section class="craft" id="skills" aria-labelledby="practice-title" data-pig-food-area="strawberry">
-      <div class="practice-opening home-panel" data-edit-wrapper>
-        <header class="section-head">
-          <h2 class="ink-heading" id="practice-title"><span data-zh="实践" data-en="Practice">Practice</span>
-            <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
-              <path d="M3 8 Q52 5 106 5 Q134 5 139 8 Q123 11 93 11" stroke-width="2.9" />
-            </svg>
-          </h2>
-          <p data-zh="从项目里的设计取舍，到可以亲手试的交互。" data-en="Design decisions from my projects and small interactions you can try yourself.">Design decisions from my projects and small interactions you can try yourself.</p>
-        </header>
-
-        <section class="practice-module" aria-labelledby="album-title" data-album-rail>
-          <header class="practice-module-head">
-            <h3 id="album-title" data-zh="唱片架" data-en="Album Rail">Album Rail</h3>
-            <p id="album-help" data-zh="左右滑动翻看项目，点一下中间的封套抽出唱片。" data-en="Drag or swipe to browse. Select the centre sleeve to pull out its record.">Drag or swipe to browse. Select the centre sleeve to pull out its record.</p>
-          </header>
-          <div class="album-rail">
-            <div class="album-stage" data-album-stage aria-describedby="album-help">
-              <ul class="album-stack" role="list">
-                <li class="album-item album-youcai" data-position="0" data-case="youcai" data-route-name="youcai" data-note-zh="用大图和直观的状态提示，让人在浏览时就能判断食材的新鲜度。" data-note-en="Show freshness at a glance with large produce photos and clear status cues.">
-                  <span class="album-vinyl" aria-hidden="true"></span>
-                  <button class="album-sleeve" type="button" aria-current="true">
-                    <img src="img/projects/youcai/02-cover.jpg" alt="" loading="lazy" decoding="async" draggable="false" />
-                    <span class="album-cover-name" data-zh="有菜市集" data-en="Youcai Market">Youcai Market</span>
-                  </button>
-                </li>
-                <li class="album-item album-dahuo" data-position="1" data-case="dahuo" data-route-name="dahuo" data-note-zh="报名之前就明确时间、地点和参与方式，减少约人运动时来回确认的成本。" data-note-en="Put time, place, and expectations up front so joining a campus game takes less back-and-forth.">
-                  <span class="album-vinyl" aria-hidden="true"></span>
-                  <button class="album-sleeve" type="button" tabindex="-1">
-                    <img src="img/projects/dahuo/15-project-cover.jpg" alt="" loading="lazy" decoding="async" draggable="false" />
-                    <span class="album-cover-name" data-zh="搭伙" data-en="Dahuo">Dahuo</span>
-                  </button>
-                </li>
-                <li class="album-item album-combos" data-position="2" data-case="combos" data-route-name="combos" data-note-zh="让素材生成能在同一段对话中继续迭代，并沿用现有产品的界面语言。" data-note-en="Let people refine generated assets in the same conversation, using the product’s existing design language.">
-                  <span class="album-vinyl" aria-hidden="true"></span>
-                  <button class="album-sleeve" type="button" tabindex="-1">
-                    <img src="img/projects/combos-fun.png" alt="" loading="lazy" decoding="async" draggable="false" />
-                    <span class="album-cover-name">Combos.fun</span>
-                  </button>
-                </li>
-                <li class="album-item album-love" data-position="-1" data-case="love-points" data-route-name="lovePoints" data-note-zh="用任务、积分和奖励，让两个人可以记下具体的心意。" data-note-en="Use tasks, points, and rewards to help two people notice small acts of care.">
-                  <span class="album-vinyl" aria-hidden="true"></span>
-                  <button class="album-sleeve" type="button" tabindex="-1">
-                    <img src="img/projects/love-points-avatar.png" alt="" loading="lazy" decoding="async" draggable="false" />
-                    <span class="album-cover-name">Love Points</span>
-                  </button>
-                </li>
-              </ul>
+    <section class="lab-section" id="skills" aria-labelledby="practice-title" data-pig-food-area="strawberry">
+      <div class="home-container lab-spread" data-edit-path="@skills/div:1/ul:1/li:2/a:1">
+        <div class="lab-body" data-edit-path="@skills/div:1/ul:1/li:2/a:1/div:2">
+          <h2 id="practice-title" data-edit-path="@skills/div:1/ul:1/li:2/a:1/div:2/h3:1" data-zh="我的页面你来制作" data-en="Make this page yours">Make this page yours</h2>
+          <p data-zh="拖动滑块、切换字体，看看按钮尺寸、圆角、间距和文字对比度如何改变界面示例。" data-en="Move the sliders and switch typefaces to see how button size, radius, spacing, and contrast change the interface samples.">Move the sliders and switch typefaces to see how button size, radius, spacing, and contrast change the interface samples.</p>
+          <a class="lab-try-action ui-button ui-button-tinted" href="thinking.html#radius-lab" data-door="thinking" data-style-preview data-edit-path="@skills/div:1/ul:1/li:2/a:1/div:2/span:2">
+            <span data-zh="试试滑块" data-en="Try the sliders">Try the sliders</span>
+            <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="lab-preview" aria-hidden="true" data-edit-path="@skills/div:1/ul:1/li:2/a:1/div:1">
+          <div class="lab-spec-mock">
+            <div class="spec-chip-row">
+              <span>R 12</span>
+              <span>16px</span>
+              <span class="is-accent">AA+</span>
             </div>
-            <div class="album-toolbar">
-              <div class="album-description" aria-live="polite" aria-atomic="true">
-                <h4 data-album-name>Youcai Market</h4>
-                <p data-album-note>Show freshness at a glance with large produce photos and clear status cues.</p>
-              </div>
-              <div class="album-actions">
-                <div class="album-stepper">
-                  <button class="ui-button ui-button-icon" type="button" data-album-step="-1" data-i-aria="albumPrevious" aria-label="Previous project">
-                    <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg>
-                  </button>
-                  <span class="album-count" data-album-count aria-hidden="true">01 / 04</span>
-                  <button class="ui-button ui-button-icon" type="button" data-album-step="1" data-i-aria="albumNext" aria-label="Next project">
-                    <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
-                  </button>
-                </div>
-                <a class="ui-button ui-button-tinted" href="#work/youcai" data-album-case data-chamber="youcai" data-chapter="work" data-door="youcai">
-                  <span data-zh="看案例" data-en="View case">View case</span>
-                  <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
-                </a>
-              </div>
+            <div class="spec-card-sample">
+              <b>Aa</b>
+              <i></i>
             </div>
-          </div>
-        </section>
-      </div>
-
-      <section class="practice-module home-panel" aria-labelledby="motion-title" data-motion-lab>
-        <header class="practice-module-head">
-          <h3 id="motion-title" data-zh="动效曲线" data-en="Motion curves">Motion curves</h3>
-          <p data-zh="选一条曲线再重放。三种缓动走同样的距离，都用 480 毫秒。" data-en="Pick a curve and replay the move. Each one covers the same distance in 480 milliseconds.">Pick a curve and replay the move. Each one covers the same distance in 480 milliseconds.</p>
-        </header>
-        <div class="motion-lab">
-          <div class="motion-visual">
-            <svg class="motion-plot" viewBox="0 0 352 180" aria-hidden="true" focusable="false">
-              <path class="motion-grid" d="M28 24H332 M28 56H332 M28 88H332 M28 120H332 M104 24V152 M180 24V152 M256 24V152 M332 24V152" />
-              <path class="motion-axes" d="M28 24V152H332" />
-              <path class="motion-reference" d="M28 152L332 24" />
-              <path class="motion-curve" data-motion-curve d="M28 152C94.88 24 137.44 24 332 24" />
-              <circle class="motion-dot" data-motion-dot cx="28" cy="152" r="5" />
-              <text x="28" y="14" data-zh="进度" data-en="Progress">Progress</text>
-              <text x="332" y="174" text-anchor="end" data-zh="时间" data-en="Time">Time</text>
-            </svg>
-            <div class="motion-runway" aria-hidden="true"><i class="motion-marker" data-motion-marker></i></div>
-          </div>
-          <div class="motion-controls">
-            <div class="ui-segments motion-presets" role="group" data-i-aria="motionCurve" aria-label="Easing curve">
-              <button type="button" data-curve="linear" aria-pressed="false" data-zh="匀速" data-en="Linear">Linear</button>
-              <button type="button" data-curve="ease-out" aria-pressed="true" data-zh="减速" data-en="Ease out">Ease out</button>
-              <button type="button" data-curve="ease-in-out" aria-pressed="false" data-zh="两端慢" data-en="Ease in-out">Ease in-out</button>
+            <div class="spec-slider-track">
+              <span class="spec-slider-fill"></span>
+              <span class="spec-slider-thumb"></span>
             </div>
-            <p class="motion-note" data-motion-note>Moves right away, then slows as it settles.</p>
-            <label class="motion-scrubber">
-              <span data-zh="拖动时间轴" data-en="Scrub timeline">Scrub timeline</span>
-              <span class="motion-time" data-motion-time aria-hidden="true">0 ms</span>
-              <input type="range" min="0" max="480" value="0" step="1" data-motion-scrub aria-valuetext="0 ms" />
-            </label>
-            <button class="ui-button ui-button-raised" type="button" data-motion-replay>
-              <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#refresh-1"></use></svg>
-              <span data-zh="重放动效" data-en="Replay motion">Replay motion</span>
-            </button>
           </div>
         </div>
-      </section>
-
-      <section class="practice-module home-panel" aria-labelledby="more-practice-title">
-        <header class="practice-module-head">
-          <h3 id="more-practice-title" data-zh="更多实践" data-en="More practice">More practice</h3>
-        </header>
-        <ul class="practice-links" role="list">
-          <li>
-            <h4 data-zh="线条漫画库" data-en="Line Comics">Line Comics</h4>
-            <p data-zh="小猪、人物和食物的互动线稿，可播放，也可下载 SVG。" data-en="Play or download line drawings of a pig, a person, and their lunch.">Play or download line drawings of a pig, a person, and their lunch.</p>
-            <a class="ui-button" href="ink-library.html">
-              <span data-zh="打开漫画库" data-en="Open the comics">Open the comics</span>
-              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
-            </a>
-          </li>
-          <li>
-            <h4 data-zh="设计思考" data-en="Design Thinking">Design Thinking</h4>
-            <p data-zh="动手调圆角、字号、间距和对比度，观察界面如何变化。" data-en="Adjust radius, type, spacing, and contrast to see how each changes an interface.">Adjust radius, type, spacing, and contrast to see how each changes an interface.</p>
-            <a class="ui-button" href="thinking.html" data-door="thinking">
-              <span data-zh="打开实验" data-en="Open experiments">Open experiments</span>
-              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
-            </a>
-          </li>
-          <li>
-            <h4 data-zh="海报" data-en="Posters">Posters</h4>
-            <p data-zh="一张纸上的文字、裁切和留白练习。" data-en="Studies in type, crop, and whitespace on a single sheet.">Studies in type, crop, and whitespace on a single sheet.</p>
-            <a class="ui-button" href="#skills/poster" data-chamber="poster" data-chapter="skills" data-door="poster">
-              <span data-zh="打开档案" data-en="Open archive">Open archive</span>
-              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg>
-            </a>
-          </li>
-          <li>
-            <h4 data-zh="影像" data-en="Video">Video</h4>
-            <p data-zh="待作品完成后更新。" data-en="Films will be added here once finished.">Films will be added here once finished.</p>
-          </li>
-        </ul>
-      </section>
+      </div>
     </section>
 
-    <section class="reach home-panel" id="contact">
-      <h2 class="ink-heading"><span data-zh="联系我" data-en="Write to me">Write to me</span>
-        <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
-          <path d="M3 9 C47 6 93 7 141 4" stroke-width="3" />
-          <path d="M7 12 Q37 11 56 11" stroke-width="1.5" />
-        </svg>
-      </h2>
-      <p class="reach-lead" data-zh="要看经历，先走简历。也可以直接写信。" data-en="The record is on the resume. You can also write.">要看经历，先走简历。也可以直接写信。</p>
-      <div class="reach-row">
-        <a class="ui-button" href="resume.html" data-door="resume">
-          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#document"></use></svg>
-          <span data-i="toResume">看简历</span>
-        </a>
-        <a class="ui-button ui-button-tinted" href="mailto:liyc592@nenu.edu.cn">
-          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#mail"></use></svg>
-          <span data-i="mail">写信</span>
-        </a>
-        <button type="button" class="ui-button copy" data-copy="liyc592@nenu.edu.cn">
-          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#copy-2"></use></svg>
-          <span data-i="copy">复制邮箱</span>
-        </button>
+    <section class="lab-section" id="canvas-test" aria-labelledby="canvas-test-title">
+      <div class="home-container lab-spread" data-edit-path="@skills/div:1/ul:1/li:4/a:1">
+        <div class="lab-body" data-edit-path="@skills/div:1/ul:1/li:4/a:1/div:2">
+          <h2 id="canvas-test-title" data-edit-path="@skills/div:1/ul:1/li:4/a:1/div:2/h3:1" data-zh="无限画布测试" data-en="Infinite Canvas Test">Infinite Canvas Test</h2>
+          <p data-zh="把文字、图片和分镜连成工作流，拖动节点，试跑一次。" data-en="Connect a brief, an image and a storyboard. Move the nodes and rehearse the flow.">Connect a brief, an image and a storyboard. Move the nodes and rehearse the flow.</p>
+          <a class="ui-button ui-button-primary" href="workflow-canvas.html" data-edit-path="@skills/div:1/ul:1/li:4/a:1/div:2/span:2">
+            <span data-zh="打开画布测试" data-en="Open canvas test">Open canvas test</span>
+            <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg>
+          </a>
+        </div>
+        <div class="lab-preview" aria-hidden="true" data-edit-path="@skills/div:1/ul:1/li:4/a:1/div:1">
+          <div class="canvas-cover">
+            <svg viewBox="0 0 230 100" preserveAspectRatio="none"><path d="M70 36C125 36 108 66 161 66" /></svg>
+            <div class="cover-node"><b>Text</b><i></i><i></i><i></i></div>
+            <div class="cover-node"><b>Image</b><span class="cover-sample"></span></div>
+          </div>
+        </div>
       </div>
-      <div class="pig-slot reach-pig" data-pig-slot="beret"></div>
+    </section>
+
+    <section class="reach" id="contact">
+      <div class="home-container reach-spread">
+        <div class="reach-copy">
+          <p class="section-kicker" data-zh="联系 · 欢迎来信" data-en="Contact · Say hello">Contact · Say hello</p>
+          <h2 class="ink-heading"><span data-zh="联系我" data-en="Write to me">Write to me</span>
+            <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
+              <path d="M3 9 C47 6 93 7 141 4" stroke-width="3" />
+              <path d="M7 12 Q37 11 56 11" stroke-width="1.5" />
+            </svg>
+          </h2>
+          <p class="reach-lead" data-zh="欢迎交流 UI/UX 设计实习或 2027 届校招机会，也很乐意约时间详细展开任一案例的思考过程。" data-en="Available for UI/UX internships and 2027 full-time roles—happy to walk through any case study in detail.">Available for UI/UX internships and 2027 full-time roles—happy to walk through any case study in detail.</p>
+          <div class="reach-row">
+            <button type="button" class="ui-button ui-button-primary contact-copy" data-copy aria-describedby="contact-copy-help" data-edit-path="@contact/div:1/div:1/div:1/a:1">
+              <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-mail"></use></svg>
+              <span data-copy-value>liyc592@nenu.edu.cn</span>
+              <span class="contact-copy-overlay" aria-hidden="true" data-edit-ignore>
+                <svg class="ui-icon" focusable="false"><use href="#yone-ui-copy-2"></use></svg>
+              </span>
+              <span class="contact-copy-tip" aria-hidden="true" data-edit-ignore data-en="Copied" data-zh="已复制">Copied</span>
+            </button>
+            <button type="button" class="ui-button ui-button-outline contact-copy" data-copy aria-describedby="contact-copy-help" data-edit-key="contact-phone">
+              <svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.6 3h-3A1.6 1.6 0 0 0 3 4.8 18 18 0 0 0 19.2 21a1.6 1.6 0 0 0 1.8-1.6v-3l-5-2-1.8 1.8a13 13 0 0 1-6.4-6.4L9.6 8l-2-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span data-copy-value>17639375175</span>
+              <span class="contact-copy-overlay" aria-hidden="true" data-edit-ignore>
+                <svg class="ui-icon" focusable="false"><use href="#yone-ui-copy-2"></use></svg>
+              </span>
+              <span class="contact-copy-tip" aria-hidden="true" data-edit-ignore data-en="Copied" data-zh="已复制">Copied</span>
+            </button>
+            <span id="contact-copy-help" class="visually-hidden" data-edit-ignore data-en="Copy to clipboard" data-zh="点击复制到剪贴板">Copy to clipboard</span>
+            <span class="visually-hidden" role="status" data-copy-status data-edit-ignore></span>
+          </div>
+        </div>
+        <div class="reach-studio-slot">
+          <div class="pig-slot reach-pig" data-pig-slot="beret"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -503,10 +486,8 @@
       <details open>
         <summary data-i="navSkills">Practice</summary>
         <ul>
-          <li><a href="#skills" data-door="skills" data-zh="唱片架与动效曲线" data-en="Album rail &amp; motion curves">Album rail &amp; motion curves</a></li>
-          <li><a href="ink-library.html" data-zh="线条漫画库" data-en="Line Comics">Line Comics</a></li>
-          <li><a href="thinking.html" data-door="thinking" data-zh="设计思考" data-en="Design Thinking">Design Thinking</a></li>
-          <li><a href="#skills/poster" data-chamber="poster" data-chapter="skills" data-door="poster" data-zh="海报" data-en="Posters">Posters</a></li>
+          <li data-edit-path="footer:1/nav:1/details:2/ul:1/li:5"><a href="#skills" data-door="skills" data-zh="我的页面你来制作" data-en="Make this page yours">Make this page yours</a></li>
+          <li data-edit-path="footer:1/nav:1/details:2/ul:1/li:4"><a href="#canvas-test" data-door="canvas" data-zh="无限画布测试" data-en="Infinite Canvas Test">Infinite Canvas Test</a></li>
         </ul>
       </details>
       <details open>
@@ -522,10 +503,39 @@
   </footer>
 
   <div class="chamber" id="chamber" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="chamber-title">
-    <button type="button" class="chamber-close ui-button ui-button-raised">
-      <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg>
-      <span data-i="roomClose">回目录</span>
-    </button>
+    <div class="chamber-tools">
+      <button type="button" class="case-nav-toggle ui-button ui-button-outline" aria-expanded="false" aria-controls="case-navigation">
+        <span data-en="Browse work" data-zh="作品导航">Browse work</span>
+        <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-down"></use></svg>
+      </button>
+      <nav id="case-navigation" class="case-nav" aria-label="Work navigation" data-aria-en="Work navigation" data-aria-zh="作品导航">
+        <a class="case-nav-index" href="#work" data-case-index>
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-left"></use></svg>
+          <span data-i="navWork">Work</span>
+        </a>
+        <div class="case-nav-projects">
+          <svg class="case-nav-tree" viewBox="0 0 30 220" width="30" height="220" aria-hidden="true" focusable="false">
+            <path class="case-nav-rail" d="M9 0V188 Q9 198 19 198H26 M9 12Q9 22 19 22H26 M9 56Q9 66 19 66H26 M9 100Q9 110 19 110H26 M9 144Q9 154 19 154H26" />
+            <path data-case-branch="combos" pathLength="1" d="M9 0V12 Q9 22 19 22H26" />
+            <path data-case-branch="youcai" pathLength="1" d="M9 0V56 Q9 66 19 66H26" />
+            <path data-case-branch="dahuo" pathLength="1" d="M9 0V100 Q9 110 19 110H26" />
+            <path data-case-branch="zhongda" pathLength="1" d="M9 0V144 Q9 154 19 154H26" />
+            <path data-case-branch="love-points" pathLength="1" d="M9 0V188 Q9 198 19 198H26" />
+          </svg>
+          <ul>
+            <li><a href="#work/combos" data-chamber="combos">Combos.fun</a></li>
+            <li><a href="#work/youcai" data-chamber="youcai" data-en="Youcai Market" data-zh="有菜市集">Youcai Market</a></li>
+            <li><a href="#work/dahuo" data-chamber="dahuo" data-en="Dahuo" data-zh="搭伙">Dahuo</a></li>
+            <li><a href="#work/zhongda" data-chamber="zhongda" data-en="Zhongda Digital" data-zh="广电仲达数科">Zhongda Digital</a></li>
+            <li><a href="#work/love-points" data-chamber="love-points">Love Points</a></li>
+          </ul>
+        </div>
+      </nav>
+      <button type="button" class="chamber-close ui-button ui-button-raised">
+        <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="#yone-ui-left"></use></svg>
+        <span data-i="roomClose">回目录</span>
+      </button>
+    </div>
     <div class="chamber-scroll" data-chamber-scroll></div>
   </div>
 
@@ -619,78 +629,81 @@
         <header class="portfolio-pages-head">
           <h2 id="youcai-boards-title" data-en="Portfolio pages" data-zh="作品集原稿">Portfolio pages</h2>
           <p data-en="Open any page at full size in a new tab." data-zh="点按任意一页，可在新标签页放大查看。">Open any page at full size in a new tab.</p>
+          <div class="portfolio-jumps">
+            <button type="button" aria-controls="youcai-download" data-en="Try the Android app" data-zh="体验安卓版">Try the Android app</button>
+          </div>
         </header>
         <ol class="portfolio-sheet-list" role="list">
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p25.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p25-900.webp" srcset="img/projects/portfolio-20261127/youcai/p25-900.webp 900w, img/projects/portfolio-20261127/youcai/p25.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 25. YouChoice project cover." data-alt-zh="有菜市集作品集第 25 页，YouChoice 有菜市集封面。" loading="eager" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 25</span><span data-en="YouChoice project cover" data-zh="YouChoice 有菜市集封面">YouChoice project cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p25-900.webp" srcset="img/projects/portfolio-20261127/youcai/p25-900.webp 900w, img/projects/portfolio-20261127/youcai/p25.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 25. YouChoice project cover." data-alt-zh="有菜市集作品集第 25 页，YouChoice 有菜市集封面。" loading="eager" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 25</span><span data-en="YouChoice project cover" data-zh="YouChoice 有菜市集封面">YouChoice project cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p26.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p26-900.webp" srcset="img/projects/portfolio-20261127/youcai/p26-900.webp 900w, img/projects/portfolio-20261127/youcai/p26.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 26. Grocery markets and online shopping." data-alt-zh="有菜市集作品集第 26 页，项目背景与市场研究。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 26</span><span data-en="Grocery markets and online shopping" data-zh="项目背景与市场研究">Grocery markets and online shopping</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p26-900.webp" srcset="img/projects/portfolio-20261127/youcai/p26-900.webp 900w, img/projects/portfolio-20261127/youcai/p26.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 26. Grocery markets and online shopping." data-alt-zh="有菜市集作品集第 26 页，项目背景与市场研究。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 26</span><span data-en="Grocery markets and online shopping" data-zh="项目背景与市场研究">Grocery markets and online shopping</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p27.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p27-900.webp" srcset="img/projects/portfolio-20261127/youcai/p27-900.webp 900w, img/projects/portfolio-20261127/youcai/p27.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 27. Shopping needs across generations." data-alt-zh="有菜市集作品集第 27 页，代际差异与用户画像。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 27</span><span data-en="Shopping needs across generations" data-zh="代际差异与用户画像">Shopping needs across generations</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p27-900.webp" srcset="img/projects/portfolio-20261127/youcai/p27-900.webp 900w, img/projects/portfolio-20261127/youcai/p27.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 27. Shopping needs across generations." data-alt-zh="有菜市集作品集第 27 页，代际差异与用户画像。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 27</span><span data-en="Shopping needs across generations" data-zh="代际差异与用户画像">Shopping needs across generations</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p28.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p28-900.webp" srcset="img/projects/portfolio-20261127/youcai/p28-900.webp 900w, img/projects/portfolio-20261127/youcai/p28.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 28. Grocery app comparison." data-alt-zh="有菜市集作品集第 28 页，生鲜购物竞品分析。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 28</span><span data-en="Grocery app comparison" data-zh="生鲜购物竞品分析">Grocery app comparison</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p28-900.webp" srcset="img/projects/portfolio-20261127/youcai/p28-900.webp 900w, img/projects/portfolio-20261127/youcai/p28.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 28. Grocery app comparison." data-alt-zh="有菜市集作品集第 28 页，生鲜购物竞品分析。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 28</span><span data-en="Grocery app comparison" data-zh="生鲜购物竞品分析">Grocery app comparison</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p29.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p29-900.webp" srcset="img/projects/portfolio-20261127/youcai/p29-900.webp 900w, img/projects/portfolio-20261127/youcai/p29.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 29. Shopper, merchant and courier flows." data-alt-zh="有菜市集作品集第 29 页，用户、商家与骑手端架构。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 29</span><span data-en="Shopper, merchant and courier flows" data-zh="用户、商家与骑手端架构">Shopper, merchant and courier flows</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p29-900.webp" srcset="img/projects/portfolio-20261127/youcai/p29-900.webp 900w, img/projects/portfolio-20261127/youcai/p29.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 29. Shopper, merchant and courier flows." data-alt-zh="有菜市集作品集第 29 页，用户、商家与骑手端架构。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 29</span><span data-en="Shopper, merchant and courier flows" data-zh="用户、商家与骑手端架构">Shopper, merchant and courier flows</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p30.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p30-900.webp" srcset="img/projects/portfolio-20261127/youcai/p30-900.webp 900w, img/projects/portfolio-20261127/youcai/p30.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 30. Survey findings and product features." data-alt-zh="有菜市集作品集第 30 页，问卷数据与功能转化。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 30</span><span data-en="Survey findings and product features" data-zh="问卷数据与功能转化">Survey findings and product features</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p30-900.webp" srcset="img/projects/portfolio-20261127/youcai/p30-900.webp 900w, img/projects/portfolio-20261127/youcai/p30.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 30. Survey findings and product features." data-alt-zh="有菜市集作品集第 30 页，问卷数据与功能转化。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 30</span><span data-en="Survey findings and product features" data-zh="问卷数据与功能转化">Survey findings and product features</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p31.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p31-900.webp" srcset="img/projects/portfolio-20261127/youcai/p31-900.webp 900w, img/projects/portfolio-20261127/youcai/p31.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 31. App interface overview." data-alt-zh="有菜市集作品集第 31 页，应用界面总览。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 31</span><span data-en="App interface overview" data-zh="应用界面总览">App interface overview</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p31-900.webp" srcset="img/projects/portfolio-20261127/youcai/p31-900.webp 900w, img/projects/portfolio-20261127/youcai/p31.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 31. App interface overview." data-alt-zh="有菜市集作品集第 31 页，应用界面总览。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 31</span><span data-en="App interface overview" data-zh="应用界面总览">App interface overview</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p32.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p32-900.webp" srcset="img/projects/portfolio-20261127/youcai/p32-900.webp 900w, img/projects/portfolio-20261127/youcai/p32.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 32. Product details and discounts." data-alt-zh="有菜市集作品集第 32 页，商品详情与优惠信息。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 32</span><span data-en="Product details and discounts" data-zh="商品详情与优惠信息">Product details and discounts</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p32-900.webp" srcset="img/projects/portfolio-20261127/youcai/p32-900.webp 900w, img/projects/portfolio-20261127/youcai/p32.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 32. Product details and discounts." data-alt-zh="有菜市集作品集第 32 页，商品详情与优惠信息。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 32</span><span data-en="Product details and discounts" data-zh="商品详情与优惠信息">Product details and discounts</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p33.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p33-900.webp" srcset="img/projects/portfolio-20261127/youcai/p33-900.webp 900w, img/projects/portfolio-20261127/youcai/p33.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 33. Stall numbers and market search." data-alt-zh="有菜市集作品集第 33 页，档口编号与市集检索。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 33</span><span data-en="Stall numbers and market search" data-zh="档口编号与市集检索">Stall numbers and market search</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p33-900.webp" srcset="img/projects/portfolio-20261127/youcai/p33-900.webp 900w, img/projects/portfolio-20261127/youcai/p33.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 33. Stall numbers and market search." data-alt-zh="有菜市集作品集第 33 页，档口编号与市集检索。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 33</span><span data-en="Stall numbers and market search" data-zh="档口编号与市集检索">Stall numbers and market search</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p34.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p34-900.webp" srcset="img/projects/portfolio-20261127/youcai/p34-900.webp 900w, img/projects/portfolio-20261127/youcai/p34.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 34. Dark mode and large-text mode." data-alt-zh="有菜市集作品集第 34 页，暗色模式与长辈模式。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 34</span><span data-en="Dark mode and large-text mode" data-zh="暗色模式与长辈模式">Dark mode and large-text mode</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p34-900.webp" srcset="img/projects/portfolio-20261127/youcai/p34-900.webp 900w, img/projects/portfolio-20261127/youcai/p34.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 34. Dark mode and large-text mode." data-alt-zh="有菜市集作品集第 34 页，暗色模式与长辈模式。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 34</span><span data-en="Dark mode and large-text mode" data-zh="暗色模式与长辈模式">Dark mode and large-text mode</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p35.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p35-900.webp" srcset="img/projects/portfolio-20261127/youcai/p35-900.webp 900w, img/projects/portfolio-20261127/youcai/p35.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Youcai Market, portfolio page 35. Food preferences and recommendations." data-alt-zh="有菜市集作品集第 35 页，饮食气泡与个性化推荐。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 35</span><span data-en="Food preferences and recommendations" data-zh="饮食气泡与个性化推荐">Food preferences and recommendations</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p35-900.webp" srcset="img/projects/portfolio-20261127/youcai/p35-900.webp 900w, img/projects/portfolio-20261127/youcai/p35.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Youcai Market, portfolio page 35. Food preferences and recommendations." data-alt-zh="有菜市集作品集第 35 页，饮食气泡与个性化推荐。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 35</span><span data-en="Food preferences and recommendations" data-zh="饮食气泡与个性化推荐">Food preferences and recommendations</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/youcai/p36.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/youcai/p36-900.webp" srcset="img/projects/portfolio-20261127/youcai/p36-900.webp 900w, img/projects/portfolio-20261127/youcai/p36.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="8150" alt="Youcai Market, portfolio page 36. Color, type, icons and components." data-alt-zh="有菜市集作品集第 36 页，色彩、字体、图标与组件规范。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 36</span><span data-en="Color, type, icons and components" data-zh="色彩、字体、图标与组件规范">Color, type, icons and components</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/youcai/p36-900.webp" srcset="img/projects/portfolio-20261127/youcai/p36-900.webp 900w, img/projects/portfolio-20261127/youcai/p36.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="8150" alt="Youcai Market, portfolio page 36. Color, type, icons and components." data-alt-zh="有菜市集作品集第 36 页，色彩、字体、图标与组件规范。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 36</span><span data-en="Color, type, icons and components" data-zh="色彩、字体、图标与组件规范">Color, type, icons and components</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
         </ol>
@@ -700,6 +713,20 @@
         <article data-beat><span>02</span><h2 data-en="Reduce the buying path" data-zh="缩短购买路径">Reduce the buying path</h2><p data-en="Discovery, choice and confirmation stay close together. The interface avoids decorative detours when the user is ready to act." data-zh="浏览、挑选和确认集中在连贯的操作里，让已经选好商品的人可以直接结算。">Discovery, choice and confirmation stay close together. The interface avoids decorative detours when the user is ready to act.</p></article>
         <article data-beat><span>03</span><h2 data-en="Next question" data-zh="下一步验证">Next question</h2><p data-en="I would test whether delivery expectations, origin information and substitution rules appear early enough to support trust." data-zh="我想测试配送时间、产地信息和缺货替换规则出现得是否足够早，能否帮助用户安心购买。">I would test whether delivery expectations, origin information and substitution rules appear early enough to support trust.</p></article>
       </div>
+      <section class="portfolio-extra app-download" id="youcai-download" tabindex="-1" aria-labelledby="youcai-download-title">
+        <img class="download-qr" src="img/projects/yourchoice-android-qr.png" width="164" height="164" alt="QR code to download YourChoice for Android" data-alt-zh="扫码下载 YourChoice 安卓版" loading="lazy" />
+        <div class="download-copy">
+          <h2 id="youcai-download-title" data-en="YourChoice for Android" data-zh="YourChoice 安卓版">YourChoice for Android</h2>
+          <p data-en="Scan with an Android phone, or download the app directly." data-zh="用安卓手机扫码，或点下方按钮下载安装包。">Scan with an Android phone, or download the app directly.</p>
+          <div class="download-actions">
+            <a class="ui-button ui-button-primary" href="https://ycli-creator.github.io/yone/downloads/yourchoice.apk" download="yourchoice.apk">
+              <span data-en="Download APK" data-zh="下载 APK">Download APK</span>
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <span class="download-build">v1.0.0 · 30.7 MB</span>
+          </div>
+        </div>
+      </section>
     </article>
   </template>
 
@@ -718,42 +745,45 @@
         <header class="portfolio-pages-head">
           <h2 id="dahuo-boards-title" data-en="Portfolio pages" data-zh="作品集原稿">Portfolio pages</h2>
           <p data-en="Open any page at full size in a new tab." data-zh="点按任意一页，可在新标签页放大查看。">Open any page at full size in a new tab.</p>
+          <div class="portfolio-jumps">
+            <button type="button" aria-controls="dahuo-download" data-en="Try the Android app" data-zh="体验安卓版">Try the Android app</button>
+          </div>
         </header>
         <ol class="portfolio-sheet-list" role="list">
           <li>
             <a href="img/projects/portfolio-20261127/dahuo/p37.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/dahuo/p37-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p37-900.webp 900w, img/projects/portfolio-20261127/dahuo/p37.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Dahuo, portfolio page 37. Campus sports app cover." data-alt-zh="搭伙作品集第 37 页，搭伙运动校园封面。" loading="eager" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 37</span><span data-en="Campus sports app cover" data-zh="搭伙运动校园封面">Campus sports app cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/dahuo/p37-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p37-900.webp 900w, img/projects/portfolio-20261127/dahuo/p37.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Dahuo, portfolio page 37. Campus sports app cover." data-alt-zh="搭伙作品集第 37 页，搭伙运动校园封面。" loading="eager" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 37</span><span data-en="Campus sports app cover" data-zh="搭伙运动校园封面">Campus sports app cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/dahuo/p38.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/dahuo/p38-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p38-900.webp 900w, img/projects/portfolio-20261127/dahuo/p38.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Dahuo, portfolio page 38. App overview, research and user profiles." data-alt-zh="搭伙作品集第 38 页，产品简介、调研与用户画像。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 38</span><span data-en="App overview, research and user profiles" data-zh="产品简介、调研与用户画像">App overview, research and user profiles</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/dahuo/p38-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p38-900.webp 900w, img/projects/portfolio-20261127/dahuo/p38.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Dahuo, portfolio page 38. App overview, research and user profiles." data-alt-zh="搭伙作品集第 38 页，产品简介、调研与用户画像。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 38</span><span data-en="App overview, research and user profiles" data-zh="产品简介、调研与用户画像">App overview, research and user profiles</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/dahuo/p39.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/dahuo/p39-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p39-900.webp 900w, img/projects/portfolio-20261127/dahuo/p39.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Dahuo, portfolio page 39. Campus sports app architecture." data-alt-zh="搭伙作品集第 39 页，校园运动产品架构。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 39</span><span data-en="Campus sports app architecture" data-zh="校园运动产品架构">Campus sports app architecture</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/dahuo/p39-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p39-900.webp 900w, img/projects/portfolio-20261127/dahuo/p39.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Dahuo, portfolio page 39. Campus sports app architecture." data-alt-zh="搭伙作品集第 39 页，校园运动产品架构。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 39</span><span data-en="Campus sports app architecture" data-zh="校园运动产品架构">Campus sports app architecture</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/dahuo/p40.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/dahuo/p40-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p40-900.webp 900w, img/projects/portfolio-20261127/dahuo/p40.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Dahuo, portfolio page 40. Design system, components and mascot." data-alt-zh="搭伙作品集第 40 页，设计规范、组件与吉祥物。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 40</span><span data-en="Design system, components and mascot" data-zh="设计规范、组件与吉祥物">Design system, components and mascot</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/dahuo/p40-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p40-900.webp 900w, img/projects/portfolio-20261127/dahuo/p40.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Dahuo, portfolio page 40. Design system, components and mascot." data-alt-zh="搭伙作品集第 40 页，设计规范、组件与吉祥物。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 40</span><span data-en="Design system, components and mascot" data-zh="设计规范、组件与吉祥物">Design system, components and mascot</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/dahuo/p41.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/dahuo/p41-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p41-900.webp 900w, img/projects/portfolio-20261127/dahuo/p41.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="2758" alt="Dahuo, portfolio page 41. Running, events and teammate flows." data-alt-zh="搭伙作品集第 41 页，校园跑、赛事与运动搭子界面。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 41</span><span data-en="Running, events and teammate flows" data-zh="校园跑、赛事与运动搭子界面">Running, events and teammate flows</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/dahuo/p41-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p41-900.webp 900w, img/projects/portfolio-20261127/dahuo/p41.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="2758" alt="Dahuo, portfolio page 41. Running, events and teammate flows." data-alt-zh="搭伙作品集第 41 页，校园跑、赛事与运动搭子界面。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 41</span><span data-en="Running, events and teammate flows" data-zh="校园跑、赛事与运动搭子界面">Running, events and teammate flows</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/dahuo/p42.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/dahuo/p42-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p42-900.webp 900w, img/projects/portfolio-20261127/dahuo/p42.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Dahuo, portfolio page 42. Illustrations, wireframes and merchandise." data-alt-zh="搭伙作品集第 42 页，插画、低保真线框与衍生品。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 42</span><span data-en="Illustrations, wireframes and merchandise" data-zh="插画、低保真线框与衍生品">Illustrations, wireframes and merchandise</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/dahuo/p42-900.webp" srcset="img/projects/portfolio-20261127/dahuo/p42-900.webp 900w, img/projects/portfolio-20261127/dahuo/p42.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Dahuo, portfolio page 42. Illustrations, wireframes and merchandise." data-alt-zh="搭伙作品集第 42 页，插画、低保真线框与衍生品。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 42</span><span data-en="Illustrations, wireframes and merchandise" data-zh="插画、低保真线框与衍生品">Illustrations, wireframes and merchandise</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
         </ol>
@@ -763,6 +793,20 @@
         <article data-beat><span>02</span><h2 data-en="Keep energy in the interface" data-zh="让运动感贯穿界面">Keep energy in the interface</h2><p data-en="Bold yellow and purple create pace, while repeated cards and clear actions keep the experience usable rather than noisy." data-zh="明黄和紫色带出运动的节奏，重复使用的卡片和清晰的操作帮助用户快速找到下一步。">Bold yellow and purple create pace, while repeated cards and clear actions keep the experience usable rather than noisy.</p></article>
         <article data-beat><span>03</span><h2 data-en="Design for the handoff" data-zh="从线上匹配到线下见面">Design for the handoff</h2><p data-en="A successful match is not the finish. Reminders, meeting cues and post-activity feedback help the digital plan become a real event." data-zh="活动提醒、碰面信息和结束后的反馈，帮助参与者把线上约定落到一次真实活动中。">A successful match is not the finish. Reminders, meeting cues and post-activity feedback help the digital plan become a real event.</p></article>
       </div>
+      <section class="portfolio-extra app-download" id="dahuo-download" tabindex="-1" aria-labelledby="dahuo-download-title">
+        <img class="download-qr" src="img/projects/dazi-android-qr.png" width="164" height="164" alt="QR code to download Dahuo for Android" data-alt-zh="扫码下载「搭伙·运动校园」安卓版" loading="lazy" />
+        <div class="download-copy">
+          <h2 id="dahuo-download-title" data-en="Dahuo for Android" data-zh="搭伙·运动校园 安卓版">Dahuo for Android</h2>
+          <p data-en="Scan with an Android phone, or download the app directly." data-zh="用安卓手机扫码，或点下方按钮下载安装包。">Scan with an Android phone, or download the app directly.</p>
+          <div class="download-actions">
+            <a class="ui-button ui-button-primary" href="https://ycli-creator.github.io/yone/downloads/dazi.apk" download="dazi.apk">
+              <span data-en="Download APK" data-zh="下载 APK">Download APK</span>
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <span class="download-build">v2.6.0 · 24.0 MB</span>
+          </div>
+        </div>
+      </section>
     </article>
   </template>
 
@@ -781,89 +825,94 @@
         <header class="portfolio-pages-head">
           <h2 id="combos-boards-title" data-en="Portfolio pages" data-zh="作品集原稿">Portfolio pages</h2>
           <p data-en="Open any page at full size in a new tab." data-zh="点按任意一页，可在新标签页放大查看。">Open any page at full size in a new tab.</p>
+          <a class="ui-button ui-button-primary" href="https://combos.converge.ai/" target="_blank" rel="noopener">
+            <span lang="en">Go to Combos</span>
+            <svg class="ui-icon" viewBox="0 0 24 24" data-nudge="out" aria-hidden="true" focusable="false"><path d="M5.5 18.5l13-13m-11 0h11v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
         </header>
         <div class="portfolio-jumps">
           <button type="button" aria-controls="combos-app-pages"><span data-en="Mobile app" data-zh="移动端">Mobile app</span> · 04–16</button>
           <button type="button" aria-controls="combos-web-pages"><span data-en="Web" data-zh="网页端">Web</span> · 17–24</button>
+          <button type="button" aria-controls="combos-extra-title">Cover Maker</button>
         </div>
         <h3 class="portfolio-section-title" id="combos-app-pages" tabindex="-1" data-beat><span data-en="Mobile app" data-zh="移动端">Mobile app</span><span class="portfolio-sheet-number">P. 04–16</span></h3>
         <ol class="portfolio-sheet-list" role="list">
           <li>
             <a href="img/projects/portfolio-20261127/combos/p04.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p04-900.webp" srcset="img/projects/portfolio-20261127/combos/p04-900.webp 900w, img/projects/portfolio-20261127/combos/p04.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 4. Project cover." data-alt-zh="Combos.fun作品集第 4 页，项目封面。" loading="eager" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 04</span><span data-en="Project cover" data-zh="项目封面">Project cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p04-900.webp" srcset="img/projects/portfolio-20261127/combos/p04-900.webp 900w, img/projects/portfolio-20261127/combos/p04.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 4. Project cover." data-alt-zh="Combos.fun作品集第 4 页，项目封面。" loading="eager" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 04</span><span data-en="Project cover" data-zh="项目封面">Project cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p05.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p05-900.webp" srcset="img/projects/portfolio-20261127/combos/p05-900.webp 900w, img/projects/portfolio-20261127/combos/p05.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 5. Mobile app overview." data-alt-zh="Combos.fun作品集第 5 页，移动端界面总览。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 05</span><span data-en="Mobile app overview" data-zh="移动端界面总览">Mobile app overview</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p05-900.webp" srcset="img/projects/portfolio-20261127/combos/p05-900.webp 900w, img/projects/portfolio-20261127/combos/p05.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 5. Mobile app overview." data-alt-zh="Combos.fun作品集第 5 页，移动端界面总览。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 05</span><span data-en="Mobile app overview" data-zh="移动端界面总览">Mobile app overview</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p06.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p06-900.webp" srcset="img/projects/portfolio-20261127/combos/p06-900.webp 900w, img/projects/portfolio-20261127/combos/p06.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 6. Audience and visual mood board." data-alt-zh="Combos.fun作品集第 6 页，目标用户与情绪板。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 06</span><span data-en="Audience and visual mood board" data-zh="目标用户与情绪板">Audience and visual mood board</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p06-900.webp" srcset="img/projects/portfolio-20261127/combos/p06-900.webp 900w, img/projects/portfolio-20261127/combos/p06.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 6. Audience and visual mood board." data-alt-zh="Combos.fun作品集第 6 页，目标用户与情绪板。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 06</span><span data-en="Audience and visual mood board" data-zh="目标用户与情绪板">Audience and visual mood board</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p07.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p07-900.webp" srcset="img/projects/portfolio-20261127/combos/p07-900.webp 900w, img/projects/portfolio-20261127/combos/p07.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 7. Sign-in and gesture onboarding." data-alt-zh="Combos.fun作品集第 7 页，登录与手势引导。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 07</span><span data-en="Sign-in and gesture onboarding" data-zh="登录与手势引导">Sign-in and gesture onboarding</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p07-900.webp" srcset="img/projects/portfolio-20261127/combos/p07-900.webp 900w, img/projects/portfolio-20261127/combos/p07.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 7. Sign-in and gesture onboarding." data-alt-zh="Combos.fun作品集第 7 页，登录与手势引导。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 07</span><span data-en="Sign-in and gesture onboarding" data-zh="登录与手势引导">Sign-in and gesture onboarding</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p08.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p08-900.webp" srcset="img/projects/portfolio-20261127/combos/p08-900.webp 900w, img/projects/portfolio-20261127/combos/p08.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 8. Mobile web game pages." data-alt-zh="Combos.fun作品集第 8 页，H5 游戏页与下载引导。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 08</span><span data-en="Mobile web game pages" data-zh="H5 游戏页与下载引导">Mobile web game pages</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p08-900.webp" srcset="img/projects/portfolio-20261127/combos/p08-900.webp 900w, img/projects/portfolio-20261127/combos/p08.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 8. Mobile web game pages." data-alt-zh="Combos.fun作品集第 8 页，H5 游戏页与下载引导。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 08</span><span data-en="Mobile web game pages" data-zh="H5 游戏页与下载引导">Mobile web game pages</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p09.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p09-900.webp" srcset="img/projects/portfolio-20261127/combos/p09-900.webp 900w, img/projects/portfolio-20261127/combos/p09.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 9. Sharing games, posts and profiles." data-alt-zh="Combos.fun作品集第 9 页，游戏短码与跨平台分享。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 09</span><span data-en="Sharing games, posts and profiles" data-zh="游戏短码与跨平台分享">Sharing games, posts and profiles</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p09-900.webp" srcset="img/projects/portfolio-20261127/combos/p09-900.webp 900w, img/projects/portfolio-20261127/combos/p09.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 9. Sharing games, posts and profiles." data-alt-zh="Combos.fun作品集第 9 页，游戏短码与跨平台分享。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 09</span><span data-en="Sharing games, posts and profiles" data-zh="游戏短码与跨平台分享">Sharing games, posts and profiles</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p10.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p10-900.webp" srcset="img/projects/portfolio-20261127/combos/p10-900.webp 900w, img/projects/portfolio-20261127/combos/p10.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="3240" alt="Combos.fun, portfolio page 10. Wish cards and game requests." data-alt-zh="Combos.fun作品集第 10 页，心愿卡与游戏许愿流程。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 10</span><span data-en="Wish cards and game requests" data-zh="心愿卡与游戏许愿流程">Wish cards and game requests</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p10-900.webp" srcset="img/projects/portfolio-20261127/combos/p10-900.webp 900w, img/projects/portfolio-20261127/combos/p10.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="3240" alt="Combos.fun, portfolio page 10. Wish cards and game requests." data-alt-zh="Combos.fun作品集第 10 页，心愿卡与游戏许愿流程。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 10</span><span data-en="Wish cards and game requests" data-zh="心愿卡与游戏许愿流程">Wish cards and game requests</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p11.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p11-900.webp" srcset="img/projects/portfolio-20261127/combos/p11-900.webp 900w, img/projects/portfolio-20261127/combos/p11.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 11. Inbox and notification groups." data-alt-zh="Combos.fun作品集第 11 页，收件箱与消息聚合。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 11</span><span data-en="Inbox and notification groups" data-zh="收件箱与消息聚合">Inbox and notification groups</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p11-900.webp" srcset="img/projects/portfolio-20261127/combos/p11-900.webp 900w, img/projects/portfolio-20261127/combos/p11.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 11. Inbox and notification groups." data-alt-zh="Combos.fun作品集第 11 页，收件箱与消息聚合。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 11</span><span data-en="Inbox and notification groups" data-zh="收件箱与消息聚合">Inbox and notification groups</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p12.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p12-900.webp" srcset="img/projects/portfolio-20261127/combos/p12-900.webp 900w, img/projects/portfolio-20261127/combos/p12.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 12. Community posts and attachments." data-alt-zh="Combos.fun作品集第 12 页，社区帖子与附着卡片。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 12</span><span data-en="Community posts and attachments" data-zh="社区帖子与附着卡片">Community posts and attachments</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p12-900.webp" srcset="img/projects/portfolio-20261127/combos/p12-900.webp 900w, img/projects/portfolio-20261127/combos/p12.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 12. Community posts and attachments." data-alt-zh="Combos.fun作品集第 12 页，社区帖子与附着卡片。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 12</span><span data-en="Community posts and attachments" data-zh="社区帖子与附着卡片">Community posts and attachments</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p13.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p13-900.webp" srcset="img/projects/portfolio-20261127/combos/p13-900.webp 900w, img/projects/portfolio-20261127/combos/p13.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="2160" alt="Combos.fun, portfolio page 13. Profiles and editing." data-alt-zh="Combos.fun作品集第 13 页，个人主页与资料编辑。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 13</span><span data-en="Profiles and editing" data-zh="个人主页与资料编辑">Profiles and editing</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p13-900.webp" srcset="img/projects/portfolio-20261127/combos/p13-900.webp 900w, img/projects/portfolio-20261127/combos/p13.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="2160" alt="Combos.fun, portfolio page 13. Profiles and editing." data-alt-zh="Combos.fun作品集第 13 页，个人主页与资料编辑。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 13</span><span data-en="Profiles and editing" data-zh="个人主页与资料编辑">Profiles and editing</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p14.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p14-900.webp" srcset="img/projects/portfolio-20261127/combos/p14-900.webp 900w, img/projects/portfolio-20261127/combos/p14.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 14. Empty states and loading skeletons." data-alt-zh="Combos.fun作品集第 14 页，空状态与骨架屏。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 14</span><span data-en="Empty states and loading skeletons" data-zh="空状态与骨架屏">Empty states and loading skeletons</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p14-900.webp" srcset="img/projects/portfolio-20261127/combos/p14-900.webp 900w, img/projects/portfolio-20261127/combos/p14.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 14. Empty states and loading skeletons." data-alt-zh="Combos.fun作品集第 14 页，空状态与骨架屏。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 14</span><span data-en="Empty states and loading skeletons" data-zh="空状态与骨架屏">Empty states and loading skeletons</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p15.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p15-900.webp" srcset="img/projects/portfolio-20261127/combos/p15-900.webp 900w, img/projects/portfolio-20261127/combos/p15.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1830" alt="Combos.fun, portfolio page 15. Buttons, components and typography." data-alt-zh="Combos.fun作品集第 15 页，按钮、组件与字体规范。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 15</span><span data-en="Buttons, components and typography" data-zh="按钮、组件与字体规范">Buttons, components and typography</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p15-900.webp" srcset="img/projects/portfolio-20261127/combos/p15-900.webp 900w, img/projects/portfolio-20261127/combos/p15.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1830" alt="Combos.fun, portfolio page 15. Buttons, components and typography." data-alt-zh="Combos.fun作品集第 15 页，按钮、组件与字体规范。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 15</span><span data-en="Buttons, components and typography" data-zh="按钮、组件与字体规范">Buttons, components and typography</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p16.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p16-900.webp" srcset="img/projects/portfolio-20261127/combos/p16-900.webp 900w, img/projects/portfolio-20261127/combos/p16.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="3240" alt="Combos.fun, portfolio page 16. Brand and campaign artwork." data-alt-zh="Combos.fun作品集第 16 页，品牌延展与运营物料。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 16</span><span data-en="Brand and campaign artwork" data-zh="品牌延展与运营物料">Brand and campaign artwork</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p16-900.webp" srcset="img/projects/portfolio-20261127/combos/p16-900.webp 900w, img/projects/portfolio-20261127/combos/p16.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="3240" alt="Combos.fun, portfolio page 16. Brand and campaign artwork." data-alt-zh="Combos.fun作品集第 16 页，品牌延展与运营物料。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 16</span><span data-en="Brand and campaign artwork" data-zh="品牌延展与运营物料">Brand and campaign artwork</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
         </ol>
@@ -871,66 +920,65 @@
         <ol class="portfolio-sheet-list" role="list">
           <li>
             <a href="img/projects/portfolio-20261127/combos/p17.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p17-900.webp" srcset="img/projects/portfolio-20261127/combos/p17-900.webp 900w, img/projects/portfolio-20261127/combos/p17.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 17. Web platform cover." data-alt-zh="Combos.fun作品集第 17 页，网页端扉页。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 17</span><span data-en="Web platform cover" data-zh="网页端扉页">Web platform cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p17-900.webp" srcset="img/projects/portfolio-20261127/combos/p17-900.webp 900w, img/projects/portfolio-20261127/combos/p17.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 17. Web platform cover." data-alt-zh="Combos.fun作品集第 17 页，网页端扉页。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 17</span><span data-en="Web platform cover" data-zh="网页端扉页">Web platform cover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p18.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p18-900.webp" srcset="img/projects/portfolio-20261127/combos/p18-900.webp 900w, img/projects/portfolio-20261127/combos/p18.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 18. Web interface overview." data-alt-zh="Combos.fun作品集第 18 页，网页端界面总览。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 18</span><span data-en="Web interface overview" data-zh="网页端界面总览">Web interface overview</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p18-900.webp" srcset="img/projects/portfolio-20261127/combos/p18-900.webp 900w, img/projects/portfolio-20261127/combos/p18.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 18. Web interface overview." data-alt-zh="Combos.fun作品集第 18 页，网页端界面总览。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 18</span><span data-en="Web interface overview" data-zh="网页端界面总览">Web interface overview</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p19.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p19-900.webp" srcset="img/projects/portfolio-20261127/combos/p19-900.webp 900w, img/projects/portfolio-20261127/combos/p19.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 19. What Discover needed." data-alt-zh="Combos.fun作品集第 19 页，发现页需求分析。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 19</span><span data-en="What Discover needed" data-zh="发现页需求分析">What Discover needed</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p19-900.webp" srcset="img/projects/portfolio-20261127/combos/p19-900.webp 900w, img/projects/portfolio-20261127/combos/p19.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 19. What Discover needed." data-alt-zh="Combos.fun作品集第 19 页，发现页需求分析。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 19</span><span data-en="What Discover needed" data-zh="发现页需求分析">What Discover needed</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p20.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p20-900.webp" srcset="img/projects/portfolio-20261127/combos/p20-900.webp 900w, img/projects/portfolio-20261127/combos/p20.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 20. Comparing game discovery platforms." data-alt-zh="Combos.fun作品集第 20 页，发现页竞品分析。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 20</span><span data-en="Comparing game discovery platforms" data-zh="发现页竞品分析">Comparing game discovery platforms</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p20-900.webp" srcset="img/projects/portfolio-20261127/combos/p20-900.webp 900w, img/projects/portfolio-20261127/combos/p20.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 20. Comparing game discovery platforms." data-alt-zh="Combos.fun作品集第 20 页，发现页竞品分析。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 20</span><span data-en="Comparing game discovery platforms" data-zh="发现页竞品分析">Comparing game discovery platforms</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p21.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p21-900.webp" srcset="img/projects/portfolio-20261127/combos/p21-900.webp 900w, img/projects/portfolio-20261127/combos/p21.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="2580" alt="Combos.fun, portfolio page 21. Three iterations of Discover." data-alt-zh="Combos.fun作品集第 21 页，发现页的三个迭代版本。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 21</span><span data-en="Three iterations of Discover" data-zh="发现页的三个迭代版本">Three iterations of Discover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p21-900.webp" srcset="img/projects/portfolio-20261127/combos/p21-900.webp 900w, img/projects/portfolio-20261127/combos/p21.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="2580" alt="Combos.fun, portfolio page 21. Three iterations of Discover." data-alt-zh="Combos.fun作品集第 21 页，发现页的三个迭代版本。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 21</span><span data-en="Three iterations of Discover" data-zh="发现页的三个迭代版本">Three iterations of Discover</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p22.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p22-900.webp" srcset="img/projects/portfolio-20261127/combos/p22-900.webp 900w, img/projects/portfolio-20261127/combos/p22.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 22. Routing game and asset requests." data-alt-zh="Combos.fun作品集第 22 页，游戏创作与素材生成的意图分流。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 22</span><span data-en="Routing game and asset requests" data-zh="游戏创作与素材生成的意图分流">Routing game and asset requests</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p22-900.webp" srcset="img/projects/portfolio-20261127/combos/p22-900.webp 900w, img/projects/portfolio-20261127/combos/p22.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 22. Routing game and asset requests." data-alt-zh="Combos.fun作品集第 22 页，游戏创作与素材生成的意图分流。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 22</span><span data-en="Routing game and asset requests" data-zh="游戏创作与素材生成的意图分流">Routing game and asset requests</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p23.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p23-900.webp" srcset="img/projects/portfolio-20261127/combos/p23-900.webp 900w, img/projects/portfolio-20261127/combos/p23.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1080" alt="Combos.fun, portfolio page 23. Prompts and routing in the interface." data-alt-zh="Combos.fun作品集第 23 页，意图导流的界面与文案。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 23</span><span data-en="Prompts and routing in the interface" data-zh="意图导流的界面与文案">Prompts and routing in the interface</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p23-900.webp" srcset="img/projects/portfolio-20261127/combos/p23-900.webp 900w, img/projects/portfolio-20261127/combos/p23.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1080" alt="Combos.fun, portfolio page 23. Prompts and routing in the interface." data-alt-zh="Combos.fun作品集第 23 页，意图导流的界面与文案。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 23</span><span data-en="Prompts and routing in the interface" data-zh="意图导流的界面与文案">Prompts and routing in the interface</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/combos/p24.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/combos/p24-900.webp" srcset="img/projects/portfolio-20261127/combos/p24-900.webp 900w, img/projects/portfolio-20261127/combos/p24.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="2560" alt="Combos.fun, portfolio page 24. Asset generation, editing and retry states." data-alt-zh="Combos.fun作品集第 24 页，素材生成、编辑与失败重试。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 24</span><span data-en="Asset generation, editing and retry states" data-zh="素材生成、编辑与失败重试">Asset generation, editing and retry states</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/combos/p24-900.webp" srcset="img/projects/portfolio-20261127/combos/p24-900.webp 900w, img/projects/portfolio-20261127/combos/p24.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="2560" alt="Combos.fun, portfolio page 24. Asset generation, editing and retry states." data-alt-zh="Combos.fun作品集第 24 页，素材生成、编辑与失败重试。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 24</span><span data-en="Asset generation, editing and retry states" data-zh="素材生成、编辑与失败重试">Asset generation, editing and retry states</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
         </ol>
       </section>
-      <section class="portfolio-extra" aria-labelledby="combos-extra-title">
-        <h2 id="combos-extra-title" data-en="Cover Make" data-zh="Cover Make 封面工具">Cover Make</h2>
-        <div class="portfolio-extra-links">
-          <a class="case-source" href="img/projects/combos-fun.png" target="_blank" rel="noopener"><span data-en="Project board" data-zh="完整工具原稿">Project board</span></a>
-          <a class="case-source" href="img/projects/highlights/combos-editor.webp" target="_blank" rel="noopener"><span data-en="Layout editor" data-zh="布局编辑器">Layout editor</span></a>
-          <a class="case-source" href="img/projects/highlights/combos-covers.webp" target="_blank" rel="noopener"><span data-en="Cover examples" data-zh="封面示例">Cover examples</span></a>
-        </div>
+      <section class="portfolio-extra cover-maker-extra" aria-labelledby="combos-extra-title">
+        <h2 id="combos-extra-title" tabindex="-1" data-en="Cover Maker" data-zh="Cover Maker 封面工具">Cover Maker</h2>
+        <a class="ui-button ui-button-primary" href="https://c7286dd320e949ac8a5f9332a6080f23.prod.enter.pro/" target="_blank" rel="noopener">
+          <span lang="en">Cover Maker</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" data-nudge="out" aria-hidden="true" focusable="false"><path d="M5.5 18.5l13-13m-11 0h11v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
       </section>
       <div class="case-notes">
-        <article data-beat><span>01</span><h2 data-en="Work inside a live system" data-zh="在现有产品中改进体验">Work inside a live system</h2><p data-en="The task was not a visual reset. It was to improve existing features while respecting product logic, engineering limits and an active design language." data-zh="我结合产品逻辑、工程条件和已有的设计语言来改进功能。">The task was not a visual reset. It was to improve existing features while respecting product logic, engineering limits and an active design language.</p></article>
-        <article data-beat><span>02</span><h2 data-en="Own full paths" data-zh="负责完整功能路径">Own full paths</h2><p data-en="Work included infinite conversation for asset generation, Discover, intent-based routing and a mobile wish card, alongside banners and Gamescom campaign material." data-zh="工作包括素材生成的无限对话、发现页、意图路由和移动端心愿卡，也涉及横幅与 Gamescom 活动素材。">Work included infinite conversation for asset generation, Discover, intent-based routing and a mobile wish card, alongside banners and Gamescom campaign material.</p></article>
-        <article data-beat><span>03</span><h2 data-en="Close the gap to code" data-zh="跟进设计落地">Close the gap to code</h2><p data-en="I reviewed the live product, aligned with PM, engineering and operations, and used design-to-code workflows to make implementation more faithful." data-zh="我走查线上产品，与产品、工程和运营对齐细节，并用设计转代码的方式核对还原效果。">I reviewed the live product, aligned with PM, engineering and operations, and used design-to-code workflows to make implementation more faithful.</p></article>
+        <article data-beat><span>01</span><h2 data-en="The problem" data-zh="问题">The problem</h2><p data-en="Colleagues without design tools needed to make covers quickly while meeting format and brand requirements across channels." data-zh="非设计同事需要快速制作封面，同时满足不同渠道的尺寸和品牌格式要求。">Colleagues without design tools needed to make covers quickly while meeting format and brand requirements across channels.</p></article>
+        <article data-beat><span>02</span><h2 data-en="Preset the format" data-zh="先定渠道与布局">Preset the format</h2><p data-en="The editor puts the platform and layout choices before content entry. Teammates can choose a preset, add a title or background, and check the result in the preview before downloading." data-zh="编辑器把渠道和排版放在内容录入之前。同事可以先选预设，再补标题、替换背景，在预览中确认后下载。">The editor puts the platform and layout choices before content entry. Teammates can choose a preset, add a title or background, and check the result in the preview before downloading.</p></article>
+        <article data-beat><span>03</span><h2 data-en="My internship scope" data-zh="我的实习职责">My internship scope</h2><p data-en="I worked on the asset-generation conversation, Discover, intent-based routing and the mobile wish card. I also made campaign assets and reviewed implementation with product, engineering and operations." data-zh="我参与素材生成对话、发现页、意图识别导流和移动端心愿卡，也制作运营物料，并和产品、研发、运营一起走查落地。">I worked on the asset-generation conversation, Discover, intent-based routing and the mobile wish card. I also made campaign assets and reviewed implementation with product, engineering and operations.</p></article>
       </div>
     </article>
   </template>
@@ -954,38 +1002,38 @@
         <ol class="portfolio-sheet-list" role="list">
           <li>
             <a href="img/projects/portfolio-20261127/zhongda/p43.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/zhongda/p43-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p43-900.webp 900w, img/projects/portfolio-20261127/zhongda/p43.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Zhongda Digital, portfolio page 43. Arbitration platform internship." data-alt-zh="广电仲达数科作品集第 43 页，仲裁平台 UI 设计实习。" loading="eager" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 43</span><span data-en="Arbitration platform internship" data-zh="仲裁平台 UI 设计实习">Arbitration platform internship</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/zhongda/p43-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p43-900.webp 900w, img/projects/portfolio-20261127/zhongda/p43.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Zhongda Digital, portfolio page 43. Arbitration platform internship." data-alt-zh="广电仲达数科作品集第 43 页，仲裁平台 UI 设计实习。" loading="eager" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 43</span><span data-en="Arbitration platform internship" data-zh="仲裁平台 UI 设计实习">Arbitration platform internship</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/zhongda/p44.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/zhongda/p44-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p44-900.webp 900w, img/projects/portfolio-20261127/zhongda/p44.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Zhongda Digital, portfolio page 44. Chat interface before and after." data-alt-zh="广电仲达数科作品集第 44 页，聊天界面改版对比。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 44</span><span data-en="Chat interface before and after" data-zh="聊天界面改版对比">Chat interface before and after</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/zhongda/p44-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p44-900.webp 900w, img/projects/portfolio-20261127/zhongda/p44.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Zhongda Digital, portfolio page 44. Chat interface before and after." data-alt-zh="广电仲达数科作品集第 44 页，聊天界面改版对比。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 44</span><span data-en="Chat interface before and after" data-zh="聊天界面改版对比">Chat interface before and after</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/zhongda/p45.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/zhongda/p45-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p45-900.webp 900w, img/projects/portfolio-20261127/zhongda/p45.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Zhongda Digital, portfolio page 45. Desktop arbitration interfaces." data-alt-zh="广电仲达数科作品集第 45 页，仲裁平台网页端界面。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 45</span><span data-en="Desktop arbitration interfaces" data-zh="仲裁平台网页端界面">Desktop arbitration interfaces</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/zhongda/p45-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p45-900.webp 900w, img/projects/portfolio-20261127/zhongda/p45.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Zhongda Digital, portfolio page 45. Desktop arbitration interfaces." data-alt-zh="广电仲达数科作品集第 45 页，仲裁平台网页端界面。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 45</span><span data-en="Desktop arbitration interfaces" data-zh="仲裁平台网页端界面">Desktop arbitration interfaces</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/zhongda/p46.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/zhongda/p46-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p46-900.webp 900w, img/projects/portfolio-20261127/zhongda/p46.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Zhongda Digital, portfolio page 46. Mobile arbitration interfaces." data-alt-zh="广电仲达数科作品集第 46 页，仲裁平台移动端界面。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 46</span><span data-en="Mobile arbitration interfaces" data-zh="仲裁平台移动端界面">Mobile arbitration interfaces</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/zhongda/p46-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p46-900.webp 900w, img/projects/portfolio-20261127/zhongda/p46.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Zhongda Digital, portfolio page 46. Mobile arbitration interfaces." data-alt-zh="广电仲达数科作品集第 46 页，仲裁平台移动端界面。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 46</span><span data-en="Mobile arbitration interfaces" data-zh="仲裁平台移动端界面">Mobile arbitration interfaces</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/zhongda/p47.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/zhongda/p47-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p47-900.webp 900w, img/projects/portfolio-20261127/zhongda/p47.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Zhongda Digital, portfolio page 47. Seasonal promotional posters." data-alt-zh="广电仲达数科作品集第 47 页，节气宣传海报。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 47</span><span data-en="Seasonal promotional posters" data-zh="节气宣传海报">Seasonal promotional posters</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/zhongda/p47-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p47-900.webp 900w, img/projects/portfolio-20261127/zhongda/p47.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Zhongda Digital, portfolio page 47. Seasonal promotional posters." data-alt-zh="广电仲达数科作品集第 47 页，节气宣传海报。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 47</span><span data-en="Seasonal promotional posters" data-zh="节气宣传海报">Seasonal promotional posters</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
             <a href="img/projects/portfolio-20261127/zhongda/p48.webp" target="_blank" rel="noopener">
-              <img src="img/projects/portfolio-20261127/zhongda/p48-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p48-900.webp 900w, img/projects/portfolio-20261127/zhongda/p48.webp 1920w" sizes="(max-width: 734px) calc(100vw - 32px), (min-width: 1340px) min(1340px, calc(100vw - 160px)), min(1180px, calc(100vw - 48px))" width="1920" height="1377" alt="Zhongda Digital, portfolio page 48. Additional brand materials." data-alt-zh="广电仲达数科作品集第 48 页，其他品牌物料。" loading="lazy" decoding="async" />
-              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 48</span><span data-en="Additional brand materials" data-zh="其他品牌物料">Additional brand materials</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <img src="img/projects/portfolio-20261127/zhongda/p48-900.webp" srcset="img/projects/portfolio-20261127/zhongda/p48-900.webp 900w, img/projects/portfolio-20261127/zhongda/p48.webp 1920w" sizes="(max-width: 688px) calc(100vw - clamp(32px, 9.6vw, 48px)), (max-width: 1120px) 640px, calc(100vw - 480px)" width="1920" height="1377" alt="Zhongda Digital, portfolio page 48. Additional brand materials." data-alt-zh="广电仲达数科作品集第 48 页，其他品牌物料。" loading="lazy" decoding="async" />
+              <span class="portfolio-sheet-caption" aria-hidden="true"><span class="portfolio-sheet-number">P. 48</span><span data-en="Additional brand materials" data-zh="其他品牌物料">Additional brand materials</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
         </ol>
@@ -1006,33 +1054,45 @@
       </header>
       <figure class="case-visual case-gallery" data-beat>
         <figcaption>
-          <strong data-en="Project gallery" data-zh="项目图集">Project gallery</strong>
-          <span data-en="Open any image in a new tab to inspect the original." data-zh="点按图片，在新标签页查看原稿。">Open any image in a new tab to inspect the original.</span>
+          <strong data-en="Core flows and edge states" data-zh="核心流程与边缘状态">Core flows and edge states</strong>
+          <span data-en="Screens from the development build and the pairing prototype." data-zh="开发版界面与配对原型。">Screens from the development build and the pairing prototype.</span>
         </figcaption>
         <ul class="board-track" role="list" id="love-points-boards">
           <li>
-            <a class="board-link" href="img/projects/love-points.png" target="_blank" rel="noopener">
-              <span class="board-image"><img src="img/projects/love-points.png" width="1440" height="1000" alt="Love Points prototype and its screen index" data-alt-zh="Love Points 本地原型及其页面目录" loading="lazy" decoding="async" draggable="false" /></span>
-              <span class="board-label"><b data-en="Prototype index" data-zh="原型页面目录">Prototype index</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+            <a class="board-link board-tall" href="img/projects/love-points/01-paired-home.webp" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/love-points/01-paired-home.webp" width="488" height="1055" alt="Paired home showing shared time, points and today’s tasks" data-alt-zh="配对后首页显示相伴时间、积分和今日待办" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Paired home" data-zh="配对后的首页">Paired home</b><svg class="ui-icon" aria-hidden="true"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
           <li>
-            <a class="board-link board-tall" href="img/projects/love-points.png" target="_blank" rel="noopener">
+            <a class="board-link board-tall" href="img/projects/love-points/02-shared-tasks.webp" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/love-points/02-shared-tasks.webp" width="488" height="1055" alt="Shared to-do list showing today’s progress and rewards" data-alt-zh="双人待办列表展示今日进度与积分奖励" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Shared tasks" data-zh="双人待办">Shared tasks</b><svg class="ui-icon" aria-hidden="true"><use href="#yone-ui-arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link board-tall" href="img/projects/love-points/03-refund-rejected.webp" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/love-points/03-refund-rejected.webp" width="488" height="1055" alt="A reward refund was declined and can be requested again" data-alt-zh="兑换记录显示退款未通过，可重新申请" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Refund declined" data-zh="退款未通过">Refund declined</b><svg class="ui-icon" aria-hidden="true"><use href="#yone-ui-arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link board-tall" href="img/projects/love-points/04-privacy.webp" target="_blank" rel="noopener">
+              <span class="board-image"><img src="img/projects/love-points/04-privacy.webp" width="488" height="1055" alt="Privacy settings with the hide-all control enabled" data-alt-zh="开启一键不展示后的主页隐私设置" loading="lazy" decoding="async" draggable="false" /></span>
+              <span class="board-label"><b data-en="Private profile" data-zh="主页隐私">Private profile</b><svg class="ui-icon" aria-hidden="true"><use href="#yone-ui-arrow-right-up"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="board-link board-tall" href="img/projects/highlights/love-pairing.webp" target="_blank" rel="noopener">
               <span class="board-image"><img src="img/projects/highlights/love-pairing.webp" width="387" height="843" alt="The invitation and invite-code entry points" data-alt-zh="配对页的发出邀请和输入邀请码两个入口" loading="lazy" decoding="async" draggable="false" /></span>
-              <span class="board-label"><b data-en="Pairing flow" data-zh="配对入口">Pairing flow</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
-            </a>
-          </li>
-          <li>
-            <a class="board-link" href="img/projects/love-points-avatar.png" target="_blank" rel="noopener">
-              <span class="board-image"><img src="img/projects/highlights/love-mark.webp" width="360" height="360" alt="The two linked shapes of the Love Points mark" data-alt-zh="Love Points 标识中相连的两个形状" loading="lazy" decoding="async" draggable="false" /></span>
-              <span class="board-label"><b data-en="Product identity" data-zh="产品标识">Product identity</b><svg class="ui-icon" aria-hidden="true"><use href="img/icons/mingcute.svg#arrow-right-up"></use></svg></span>
+              <span class="board-label"><b data-en="Pairing prototype" data-zh="配对原型">Pairing prototype</b><svg class="ui-icon" aria-hidden="true"><use href="#yone-ui-arrow-right-up"></use></svg></span>
             </a>
           </li>
         </ul>
       </figure>
       <div class="case-notes">
         <article data-beat><span>01</span><h2 data-en="Make care concrete" data-zh="把心意记下来">Make care concrete</h2><p data-en="Tasks, points and rewards create a shared language without turning the relationship into a leaderboard. The tone stays warm, private and lightly playful." data-zh="双方用任务、积分和奖励表达对彼此付出的认可，互动保持私密、温暖和轻松。">Tasks, points and rewards create a shared language without turning the relationship into a leaderboard. The tone stays warm, private and lightly playful.</p></article>
-        <article data-beat><span>02</span><h2 data-en="Design the relationship states" data-zh="理清两个人的状态">Design the relationship states</h2><p data-en="The product covers pairing, invitations, approvals, redemption, records, privacy and unbinding. Edge states matter because they affect two people, not one account." data-zh="从配对邀请、审批和兑换，到记录、隐私与解绑，每一种状态都关系到两个人的体验。">The product covers pairing, invitations, approvals, redemption, records, privacy and unbinding. Edge states matter because they affect two people, not one account.</p></article>
+        <article data-beat><span>02</span><h2 data-en="Design the relationship states" data-zh="理清两个人的状态">Design the relationship states</h2><p data-en="Both partners can see shared progress. A declined refund stays visible with a way to request it again, and profile settings give each person control of what they share." data-zh="双方可以查看共同进度。退款未通过时保留结果，并给出重新申请的入口。主页隐私设置让每个人都能决定展示哪些信息。">Both partners can see shared progress. A declined refund stays visible with a way to request it again, and profile settings give each person control of what they share.</p></article>
         <article data-beat><span>03</span><h2 data-en="Prototype the whole system" data-zh="从交互到实现">Prototype the whole system</h2><p data-en="A native TypeScript Mini Program and a 16-screen interactive web prototype keep product logic, UI states and implementation decisions connected." data-zh="原生 TypeScript 小程序和含 16 个界面的交互原型，共同用于梳理产品逻辑、界面状态与实现细节。">A native TypeScript Mini Program and a 16-screen interactive web prototype keep product logic, UI states and implementation decisions connected.</p></article>
       </div>
     </article>
@@ -1124,14 +1184,36 @@
     </article>
   </template>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js?v=20261129-work-rack"></script>
-  <script type="module" src="js/galleries.js?v=20261128-portfolio"></script>
-  <script type="module" src="js/work-rack.js?v=20261129"></script>
+  <script src="js/vendor/gsap.min.js?v=3.13.0"></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.13.0"></script>
+  <script src="js/site.js?v=20261129-case-nav"></script>
+  <script type="module" src="js/galleries.js?v=20261129-hover-video"></script>
   <script type="module" src="js/hover-video.js?v=20261129"></script>
-  <script type="module" src="js/practice.js?v=20261121-practice"></script>
-  <script type="module" src="js/style-editor.js?v=20261124-white"></script>
+  <script type="module" src="js/style-editor.js?v=20261129-height"></script>
   <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore style="position:absolute">
+    <!-- MingCute Core Regular 3.1.0, Apache-2.0. See img/icons/LICENSE. -->
+    <symbol id="yone-ui-arrow-right" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159-.588-.34-.63-1.092-.207-1.573Z" />
+    </symbol>
+    <symbol id="yone-ui-arrow-right-up" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M15.586 7H10c-.639-.042-1.142-.603-.966-1.259.122-.453.515-.711.966-.741h8c.198.013.325.033.5.134.322.186.476.506.5.866v8c-.03.451-.288.844-.741.966-.656.176-1.217-.327-1.259-.966V8.414l-9.95 9.95c-.41.359-1.01.404-1.414 0-.405-.404-.359-1.005 0-1.414Z" />
+    </symbol>
+    <symbol id="yone-ui-copy-2" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17 20.057c-.063 1.1-.843 1.88-1.943 1.943H3.943c-.445-.026-.846-.153-1.198-.435-.47-.377-.711-.915-.745-1.508V8.943c.026-.445.153-.846.435-1.198.377-.47.915-.711 1.508-.745h11.114c1.1.063 1.88.843 1.943 1.943ZM4.006 9.006v10.988h10.988V9.006ZM18 17v-2l1.994-.006V4.006H9.006L9 6H7V3.943c.034-.593.275-1.131.745-1.508.352-.282.753-.409 1.198-.435h11.114c.445.026.846.153 1.198.435.47.377.711.915.745 1.508v11.114c-.026.445-.153.846-.435 1.198-.377.47-.915.711-1.508.745Z" />
+    </symbol>
+    <symbol id="yone-ui-left" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m10.414 12 4.95 4.95c.422.481.381 1.233-.207 1.573-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293.927 0 1.281 1.053.707 1.707Z" />
+    </symbol>
+    <symbol id="yone-ui-mail" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M22 17.04c-.067 1.67-1.29 2.893-2.96 2.96H4.96c-1.67-.067-2.893-1.29-2.96-2.96V6.96a3.1 3.1 0 0 1 .332-1.34C2.849 4.623 3.854 4.045 4.96 4h14.08c1.67.067 2.893 1.29 2.96 2.96ZM4 9.456v7.504c.025.622.418 1.015 1.04 1.04h13.92c.336-.014.641-.132.845-.412.138-.188.186-.398.195-.628V9.456l-6.28 4.536c-1.102.721-2.338.721-3.44 0Zm.004-2.464 7.374 5.325c.41.269.834.269 1.244 0l7.374-5.325c-.051-.603-.428-.968-1.036-.992H5.04c-.608.024-.985.389-1.036.992" />
+    </symbol>
+    <symbol id="yone-ui-right" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m13.586 12-4.95-4.95c-.574-.654-.22-1.707.707-1.707.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159-.588-.34-.629-1.092-.207-1.573Z" />
+    </symbol>
+    <symbol id="yone-ui-down" viewBox="0 0 24 24">
+      <path fill="currentColor" transform="rotate(90 12 12)" d="m13.586 12-4.95-4.95c-.574-.654-.22-1.707.707-1.707.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159-.588-.34-.629-1.092-.207-1.573Z" />
+    </symbol>
+  </svg>
 </body>
 </html>

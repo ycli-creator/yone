@@ -1,6 +1,6 @@
 (function () {
   var marks = {
-    signal: ["#ff3d00", "#e82f00"],
+    signal: ["#ff3d00", "var(--action-accent)"],
     cinder: ["#ff2a1a", "#d61c12"],
     moss: ["#3f7a52", "#245338"],
     lake: ["#2f6aa3", "#1c4a78"],

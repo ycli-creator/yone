@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="img/ink-library/pig-sniff.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motion studies · Yone</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=20261129-practice" />
+  <link rel="stylesheet" href="css/practice.css?v=20261129-practice" />
+  <script src="js/mark.js?v=20261127-visual"></script>
+</head>
+<body data-page="practice">
+  <a class="skip" href="#album" data-zh="跳到唱片架" data-en="Skip to the album rail">Skip to the album rail</a>
+  <header class="bar bar-cover">
+    <a class="brand" href="index.html" data-door="home" lang="en">Yone</a>
+    <nav class="jump" data-i-aria="navLabel" aria-label="Site navigation">
+      <a href="index.html#work" data-door="work" data-i="navWork">Work</a>
+      <a href="index.html#about" data-door="about" data-i="navAbout">About</a>
+      <a href="index.html#skills" class="is-parent" data-door="skills" data-i="navSkills">Practice</a>
+      <a href="index.html#contact" data-door="contact" data-i="navContact">Contact</a>
+    </nav>
+    <div class="bar-end">
+      <a class="cover-resume ui-button" href="resume.html" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a>
+      <div class="lang ui-segments" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-label="中文" aria-pressed="false">中</button>
+        <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="practice-page">
+    <header class="practice-hero">
+      <h1 data-zh="交互动效" data-en="Motion studies">Motion studies</h1>
+      <p data-zh="从翻动一张唱片，到调整一次缓动，试试动作怎么回应你的操作。" data-en="Flip through the record sleeves and compare how three easing curves respond to the same input.">Flip through the record sleeves and compare how three easing curves respond to the same input.</p>
+      <nav aria-label="Studies" data-i-aria="practiceNav">
+        <a class="ui-button" href="#album" data-zh="唱片架" data-en="Album Rail">Album Rail</a>
+        <a class="ui-button" href="#motion" data-zh="动效曲线" data-en="Motion curves">Motion curves</a>
+      </nav>
+    </header>
+
+    <section class="practice-module" id="album" aria-labelledby="album-title" data-album-rail>
+      <header class="practice-module-head">
+        <h3 id="album-title" data-zh="唱片架" data-en="Album Rail">Album Rail</h3>
+        <p id="album-help" data-zh="左右滑动翻看项目，点一下中间的封套抽出唱片。" data-en="Drag or swipe to browse. Select the centre sleeve to pull out its record.">Drag or swipe to browse. Select the centre sleeve to pull out its record.</p>
+      </header>
+      <div class="album-rail">
+        <div class="album-stage" data-album-stage aria-describedby="album-help">
+          <ul class="album-stack" role="list">
+            <li class="album-item album-youcai" data-position="0" data-case="youcai" data-note-zh="用大图和直观的状态提示，让人在浏览时就能判断食材的新鲜度。" data-note-en="Show freshness at a glance with large produce photos and clear status cues.">
+              <span class="album-vinyl" aria-hidden="true"></span>
+              <button class="album-sleeve" type="button" aria-current="true">
+                <img src="img/projects/youcai/02-cover.jpg" alt="" decoding="async" draggable="false" />
+                <span class="album-cover-name" data-zh="有菜市集" data-en="Youcai Market">Youcai Market</span>
+              </button>
+            </li>
+            <li class="album-item album-dahuo" data-position="1" data-case="dahuo" data-note-zh="报名之前就明确时间、地点和参与方式，减少约人运动时来回确认的成本。" data-note-en="Put time, place, and expectations up front so joining a campus game takes less back-and-forth.">
+              <span class="album-vinyl" aria-hidden="true"></span>
+              <button class="album-sleeve" type="button" tabindex="-1">
+                <img src="img/projects/dahuo/15-project-cover.jpg" alt="" decoding="async" draggable="false" />
+                <span class="album-cover-name" data-zh="搭伙" data-en="Dahuo">Dahuo</span>
+              </button>
+            </li>
+            <li class="album-item album-combos" data-position="2" data-case="combos" data-note-zh="让素材生成能在同一段对话中继续迭代，并沿用现有产品的界面语言。" data-note-en="Let people refine generated assets in the same conversation, using the product’s existing design language.">
+              <span class="album-vinyl" aria-hidden="true"></span>
+              <button class="album-sleeve" type="button" tabindex="-1">
+                <img src="img/projects/combos-fun.png" alt="" loading="lazy" decoding="async" draggable="false" />
+                <span class="album-cover-name">Combos.fun</span>
+              </button>
+            </li>
+            <li class="album-item album-love" data-position="-1" data-case="love-points" data-note-zh="用任务、积分和奖励，让两个人可以记下具体的心意。" data-note-en="Use tasks, points, and rewards to help two people notice small acts of care.">
+              <span class="album-vinyl" aria-hidden="true"></span>
+              <button class="album-sleeve" type="button" tabindex="-1">
+                <img src="img/projects/love-points-avatar.png" alt="" decoding="async" draggable="false" />
+                <span class="album-cover-name">Love Points</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <div class="album-toolbar">
+          <div class="album-description" aria-live="polite" aria-atomic="true">
+            <h4 data-album-name>Youcai Market</h4>
+            <p data-album-note>Show freshness at a glance with large produce photos and clear status cues.</p>
+          </div>
+          <div class="album-actions">
+            <div class="album-stepper">
+              <button class="ui-button ui-button-icon" type="button" data-album-step="-1" data-i-aria="albumPrevious" aria-label="Previous project">
+                <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="#yone-ui-left"></use></svg>
+              </button>
+              <span class="album-count" data-album-count aria-hidden="true">01 / 04</span>
+              <button class="ui-button ui-button-icon" type="button" data-album-step="1" data-i-aria="albumNext" aria-label="Next project">
+                <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="#yone-ui-right"></use></svg>
+              </button>
+            </div>
+            <a class="ui-button ui-button-tinted" href="index.html#work/youcai" data-album-case>
+              <span data-zh="看案例" data-en="View case">View case</span>
+              <svg class="ui-icon" data-nudge="out" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right-up"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice-module" id="motion" aria-labelledby="motion-title" data-motion-lab>
+      <header class="practice-module-head">
+        <h3 id="motion-title" data-zh="动效曲线" data-en="Motion curves">Motion curves</h3>
+        <p data-zh="选一条曲线再重放。三种缓动走同样的距离，都用 480 毫秒。" data-en="Pick a curve and replay the move. Each one covers the same distance in 480 milliseconds.">Pick a curve and replay the move. Each one covers the same distance in 480 milliseconds.</p>
+      </header>
+      <div class="motion-lab">
+        <div class="motion-visual">
+          <svg class="motion-plot" viewBox="0 0 352 180" aria-hidden="true" focusable="false">
+            <path class="motion-grid" d="M28 24H332 M28 56H332 M28 88H332 M28 120H332 M104 24V152 M180 24V152 M256 24V152 M332 24V152" />
+            <path class="motion-axes" d="M28 24V152H332" />
+            <path class="motion-reference" d="M28 152L332 24" />
+            <path class="motion-curve" data-motion-curve d="M28 152C94.88 24 137.44 24 332 24" />
+            <circle class="motion-dot" data-motion-dot cx="28" cy="152" r="5" />
+            <text x="28" y="14" data-zh="进度" data-en="Progress">Progress</text>
+            <text x="332" y="174" text-anchor="end" data-zh="时间" data-en="Time">Time</text>
+          </svg>
+          <div class="motion-runway" aria-hidden="true"><i class="motion-marker" data-motion-marker></i></div>
+        </div>
+        <div class="motion-controls">
+          <div class="ui-segments motion-presets" role="group" data-i-aria="motionCurve" aria-label="Easing curve">
+            <button type="button" data-curve="linear" aria-pressed="false" data-zh="匀速" data-en="Linear">Linear</button>
+            <button type="button" data-curve="ease-out" aria-pressed="true" data-zh="减速" data-en="Ease out">Ease out</button>
+            <button type="button" data-curve="ease-in-out" aria-pressed="false" data-zh="两端慢" data-en="Ease in-out">Ease in-out</button>
+          </div>
+          <p class="motion-note" data-motion-note>Moves right away, then slows as it settles.</p>
+          <label class="motion-scrubber">
+            <span data-zh="拖动时间轴" data-en="Scrub timeline">Scrub timeline</span>
+            <span class="motion-time" data-motion-time aria-hidden="true">0 ms</span>
+            <input type="range" min="0" max="480" value="0" step="1" data-motion-scrub aria-valuetext="0 ms" />
+          </label>
+          <button class="ui-button ui-button-raised" type="button" data-motion-replay>
+            <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-refresh-1"></use></svg>
+            <span data-zh="重放动效" data-en="Replay motion">Replay motion</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span data-i="foot">Li Yongchao · UI/UX Designer</span>
+    <a class="ui-button" href="index.html#skills" data-door="skills" data-zh="回到实践" data-en="Back to Practice">Back to Practice</a>
+  </footer>
+  <script src="js/vendor/gsap.min.js?v=3.13.0"></script>
+  <script src="js/site.js?v=20261127-visual"></script>
+  <script type="module" src="js/practice.js?v=20261127-layout"></script>
+  <script type="module" src="js/style-editor.js?v=20261129-height"></script>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore style="position:absolute">
+    <!-- MingCute Core Regular 3.1.0, Apache-2.0. See img/icons/LICENSE. -->
+    <symbol id="yone-ui-arrow-right-up" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M15.586 7H10c-.639-.042-1.142-.603-.966-1.259.122-.453.515-.711.966-.741h8c.198.013.325.033.5.134.322.186.476.506.5.866v8c-.03.451-.288.844-.741.966-.656.176-1.217-.327-1.259-.966V8.414l-9.95 9.95c-.41.359-1.01.404-1.414 0-.405-.404-.359-1.005 0-1.414Z" />
+    </symbol>
+    <symbol id="yone-ui-left" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m10.414 12 4.95 4.95c.422.481.381 1.233-.207 1.573-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293.927 0 1.281 1.053.707 1.707Z" />
+    </symbol>
+    <symbol id="yone-ui-right" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m13.586 12-4.95-4.95c-.574-.654-.22-1.707.707-1.707.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159-.588-.34-.629-1.092-.207-1.573Z" />
+    </symbol>
+    <symbol id="yone-ui-refresh-1" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19.521 9.287c-.488-1.415-1.427-2.683-2.605-3.6a8.04 8.04 0 0 0-3.457-1.553c-5.27-.985-10.043 3.493-9.404 8.818.53 4.412 4.622 7.581 9.031 6.975a8.07 8.07 0 0 0 4.802-2.509l.401-.47c.096-.123.372-.566.568-.725.587-.476 1.498-.126 1.617.62.083.521-.297.931-.59 1.311l-.5.591a9.94 9.94 0 0 1-4.555 2.847 10.034 10.034 0 0 1-12.242-6.216C.395 9.368 4.496 2.771 10.846 2.065a10 10 0 0 1 3.781.287 10.05 10.05 0 0 1 6.937 6.726c.219.701.351 1.429.409 2.161.057.72.076 1.533-.799 1.752-.319.08-.608.009-.885-.151l-2.673-1.802-.246-.232c-.249-.3-.303-.73-.157-1.089.42-1.037 1.502-.61 2.308-.43"/> 
+    </symbol>
+  </svg>
+</body>
+</html>

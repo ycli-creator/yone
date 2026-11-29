@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="img/ink-library/pig-sniff.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yone · Resume</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
@@ -9,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
-  <script src="js/mark.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=20261129-practice" />
+  <script src="js/mark.js?v=20261127-visual"></script>
 </head>
 <body data-page="resume">
   <aside class="ruler" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="progressLabel" aria-label="浏览进度">
@@ -19,36 +20,23 @@
       <i class="ruler-major"></i>
     </div>
     <div class="ruler-needle">
-      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg>
+      <svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-right"></use></svg>
       <i class="ruler-line"></i>
     </div>
   </aside>
-  <header class="bar">
-    <a class="brand" href="index.html" data-door="home">Yone</a>
-    <nav class="jump" aria-label="Site">
-      <a href="index.html#about" data-door="about" data-i="navAbout">关于</a>
-      <a href="index.html#work" data-door="work" data-i="navWork">作品</a>
-      <a href="index.html#skills" data-door="skills" data-i="navSkills">技能</a>
-      <a href="index.html#contact" data-door="contact" data-i="navContact">联系</a>
+  <header class="bar bar-cover">
+    <a class="brand" href="index.html" data-door="home" lang="en">Yone</a>
+    <nav class="jump" data-i-aria="navLabel" aria-label="Site navigation">
+      <a href="index.html#work" data-door="work" data-i="navWork">Work</a>
+      <a href="index.html#about" data-door="about" data-i="navAbout">About</a>
+      <a href="index.html#skills" data-door="skills" data-i="navSkills">Practice</a>
+      <a href="index.html#contact" data-door="contact" data-i="navContact">Contact</a>
     </nav>
     <div class="bar-end">
-      <div class="mark-pick">
-        <button type="button" class="mark-btn ui-button ui-button-icon" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" data-i-aria="markLabel" aria-label="标记色">
-          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#palette"></use></svg>
-        </button>
-        <div class="mark-menu" id="mark-menu" role="listbox" hidden>
-          <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
-          <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
-          <button type="button" role="option" data-swatch="moss" aria-label="Moss"></button>
-          <button type="button" role="option" data-swatch="lake" aria-label="Lake"></button>
-          <button type="button" role="option" data-swatch="iris" aria-label="Iris"></button>
-          <button type="button" role="option" data-swatch="ink" aria-label="Ink"></button>
-        </div>
-      </div>
-      <time class="clock"></time>
+      <a class="cover-resume ui-button" href="resume.html" aria-current="page" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a>
       <div class="lang ui-segments" role="group" aria-label="Language">
-        <button type="button" data-lang="zh" aria-pressed="true">中</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-label="中文" aria-pressed="false">中</button>
+        <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
       </div>
     </div>
   </header>
@@ -89,23 +77,10 @@
           <header class="cv-label">
             <h2 data-zh="_相关技能" data-en="_Skills">_相关技能</h2>
           </header>
-          <ul class="cv-bars">
-            <li>
-              <span>Figma</span>
-              <i class="cv-bar" style="--p:94%"><i></i></i>
-            </li>
-            <li>
-              <span>Illustrator</span>
-              <i class="cv-bar" style="--p:84%"><i></i></i>
-            </li>
-            <li>
-              <span>Photoshop</span>
-              <i class="cv-bar" style="--p:66%"><i></i></i>
-            </li>
-            <li>
-              <span>After Effects</span>
-              <i class="cv-bar" style="--p:62%"><i></i></i>
-            </li>
+          <ul class="cv-tools">
+            <li><b data-zh="界面与原型" data-en="Interface and prototyping">Interface and prototyping</b><span>Figma</span></li>
+            <li><b data-zh="视觉与动效" data-en="Visual and motion design">Visual and motion design</b><span>Illustrator · Photoshop · After Effects</span></li>
+            <li><b data-zh="设计转代码与走查" data-en="Design to code and QA">Design to code and QA</b><span>Cursor · Codex · Browser DevTools</span></li>
           </ul>
         </section>
 
@@ -200,7 +175,7 @@
               <p data-zh="UI/UX 设计实习生" data-en="UI/UX design intern">UI/UX 设计实习生</p>
             </header>
             <div class="cv-job-body">
-              <p data-zh="协助 MT 负责公司产品线之一 <b>Combos.fun</b> 的 UI/UX 设计，覆盖 web 端、移动端和日常运营物料。该产品是 Gaming AI agent。" data-en="Helped the MT own <b>Combos.fun</b>, a gaming AI agent. Work covered web, mobile, and daily ops art.">协助 MT 负责公司产品线之一 <b>Combos.fun</b> 的 UI/UX 设计，覆盖 web 端、移动端和日常运营物料。该产品是 Gaming AI agent。</p>
+              <p data-zh="与设计导师一起负责游戏 AI 助手 <b>Combos.fun</b> 的 UI/UX 设计，覆盖网页端、移动端和日常运营物料。" data-en="Worked with my design mentor on <b>Combos.fun</b>, a gaming AI agent. I designed for web, mobile and day-to-day product campaigns.">与设计导师一起负责游戏 AI 助手 <b>Combos.fun</b> 的 UI/UX 设计，覆盖网页端、移动端和日常运营物料。</p>
               <p><b data-zh="设计方向：" data-en="Design:">设计方向：</b></p>
               <ol>
                 <li data-zh="负责已有功能完善、部分功能 0-1 链路搭建；如素材生成页无限对话流、Discover 页面、意图识别导流链路、移动端愿望卡片等。" data-en="Shipped existing-feature polish and a few 0-to-1 flows: infinite chat on the asset page, Discover, intent-based routing, and the mobile wish card.">负责已有功能完善、部分功能 0-1 链路搭建；如素材生成页无限对话流、Discover 页面、意图识别导流链路、移动端愿望卡片等。</li>
@@ -236,13 +211,22 @@
 
   <footer class="site">
     <span data-zh="东北师范大学 · UI/UX Designer" data-en="Northeast Normal University · UI/UX Designer">东北师范大学 · UI/UX Designer</span>
-    <a class="text-link ui-button" href="index.html" data-door="home"><svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg> <span data-i="back">回主页</span></a>
+    <a class="text-link ui-button" href="index.html" data-door="home"><svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="#yone-ui-left"></use></svg> <span data-i="back">回主页</span></a>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js?v=20261123-pig-food"></script>
-  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script src="js/vendor/gsap.min.js?v=3.13.0"></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.13.0"></script>
+  <script src="js/site.js?v=20261127-visual"></script>
+  <script type="module" src="js/style-editor.js?v=20261129-height"></script>
   <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore style="position:absolute">
+    <!-- MingCute Core Regular 3.1.0, Apache-2.0. See img/icons/LICENSE. -->
+    <symbol id="yone-ui-left" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m10.414 12 4.95 4.95c.422.481.381 1.233-.207 1.573-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293.927 0 1.281 1.053.707 1.707Z" />
+    </symbol>
+    <symbol id="yone-ui-right" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m13.586 12-4.95-4.95c-.574-.654-.22-1.707.707-1.707.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159-.588-.34-.629-1.092-.207-1.573Z" />
+    </symbol>
+  </svg>
 </body>
 </html>

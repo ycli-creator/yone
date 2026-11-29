@@ -52,10 +52,7 @@ function bindAlbumRail(rail) {
     writeCaption();
     count.textContent = [current + 1, slides.length].map((n) => String(n).padStart(2, "0")).join(" / ");
 
-    const { case: id, routeName } = slides[current].item.dataset;
-    caseLink.href = `#work/${id}`;
-    caseLink.dataset.chamber = id;
-    caseLink.dataset.door = routeName;
+    caseLink.href = `index.html#work/${slides[current].item.dataset.case}`;
     if (focus) slides[current].button.focus({ preventScroll: true });
   };
 

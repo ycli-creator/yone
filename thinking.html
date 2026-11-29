@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="img/ink-library/pig-sniff.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Design Thinking · Yone</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
@@ -9,66 +10,65 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=20261123-pig-food" />
-  <link rel="stylesheet" href="css/thinking.css?v=20261121-practice" />
-  <script src="js/mark.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=20261129-highlight" />
+  <link rel="stylesheet" href="css/thinking.css?v=20261129-lab-nav" />
+  <script src="js/mark.js?v=20261127-visual"></script>
 </head>
 <body data-page="thinking">
-  <a class="skip" href="#experiments">Skip to experiments</a>
-  <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress">
+  <a class="skip" href="#experiments" data-en="Skip to experiments" data-zh="跳到实验">Skip to experiments</a>
+  <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress" data-aria-en="Reading progress" data-aria-zh="阅读进度">
     <div class="ruler-rail"><i class="ruler-minor"></i><i class="ruler-major"></i></div>
-    <div class="ruler-needle"><svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#right"></use></svg><i class="ruler-line"></i></div>
+    <div class="ruler-needle"><svg class="ui-icon ruler-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-right"></use></svg><i class="ruler-line"></i></div>
   </aside>
 
-  <header class="bar">
-    <div class="thinking-brand">
-      <a class="brand" href="index.html#skills" data-door="skills">Yone</a>
-      <span aria-hidden="true">/</span>
-      <span>Design Thinking</span>
-    </div>
-    <nav class="jump thinking-jump" aria-label="Within Design Thinking">
-      <a href="#principles">Principles</a>
-      <a href="#experiments">Experiments</a>
-      <a href="#responsive">Responsive</a>
+  <header class="bar bar-cover">
+    <a class="brand" href="index.html" data-door="home" lang="en">Yone</a>
+    <nav class="jump" data-i-aria="navLabel" aria-label="Site navigation">
+      <a href="index.html#work" data-door="work" data-i="navWork">Work</a>
+      <a href="index.html#about" data-door="about" data-i="navAbout">About</a>
+      <a href="index.html#skills" class="is-parent" data-door="skills" data-zh="实验" data-en="Lab">Lab</a>
+      <a class="jump-canvas" href="index.html#canvas-test" data-door="canvas" data-edit-key="nav-canvas" data-zh="画布" data-en="Canvas">Canvas</a>
+      <a href="index.html#contact" data-door="contact" data-i="navContact" data-edit-path="header:1/nav:1/a:4">Contact</a>
     </nav>
     <div class="bar-end">
-      <a class="context-back ui-button" href="index.html#skills" data-door="skills"><svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#left"></use></svg> Back to portfolio</a>
-      <div class="mark-pick">
-        <button type="button" class="mark-btn ui-button ui-button-icon" aria-haspopup="listbox" aria-expanded="false" aria-controls="mark-menu" aria-label="Mark color"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#palette"></use></svg></button>
-        <div class="mark-menu" id="mark-menu" role="listbox" hidden>
-          <button type="button" role="option" data-swatch="signal" aria-label="Signal"></button>
-          <button type="button" role="option" data-swatch="cinder" aria-label="Cinder"></button>
-          <button type="button" role="option" data-swatch="moss" aria-label="Moss"></button>
-          <button type="button" role="option" data-swatch="lake" aria-label="Lake"></button>
-          <button type="button" role="option" data-swatch="iris" aria-label="Iris"></button>
-          <button type="button" role="option" data-swatch="ink" aria-label="Ink"></button>
-        </div>
+      <a class="cover-resume ui-button" href="resume.html" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a>
+      <div class="lang ui-segments" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-label="中文" aria-pressed="false">中</button>
+        <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
       </div>
-      <time class="clock"></time>
     </div>
   </header>
 
+  <div class="chamber-tools dt-tools">
+    <a class="dt-return ui-button ui-button-raised" href="index.html#skills" data-door="skills">
+      <svg class="ui-icon" data-nudge="back" aria-hidden="true" focusable="false"><use href="#yone-ui-left"></use></svg>
+      <span data-en="Back to Lab" data-zh="返回实验区">Back to Lab</span>
+    </a>
+  </div>
+
   <main class="thinking">
     <section class="dt-hero" id="top" data-pig-food-area="carrot">
-      <h1>Good defaults.<br /><span class="slab">Visible reasons.</span></h1>
-      <p class="dt-lead">UI decisions become useful when people can feel the tradeoff. These experiments expose the variable, the recommendation and the reason behind it.</p>
-      <a class="dt-down ui-button ui-button-tinted" href="#experiments">Try the controls
-        <svg class="ui-icon" data-nudge="down" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#down"></use></svg>
+      <div class="dt-hero-title">
+        <h1><span data-en="Good defaults." data-zh="好的默认值。">Good defaults.</span><br /><span class="slab" data-en="Visible reasons." data-zh="看得见的理由。">Visible reasons.</span></h1>
+      </div>
+      <p class="dt-lead" data-en="UI decisions become useful when people can feel the tradeoff. These experiments expose the variable, the recommendation and the reason behind it." data-zh="动手调整，才能感受到设计取舍。这里可以改变一个变量，观察它如何影响界面，再看建议范围与理由。">UI decisions become useful when people can feel the tradeoff. These experiments expose the variable, the recommendation and the reason behind it.</p>
+      <a class="dt-down ui-button ui-button-tinted" href="#experiments"><span data-zh="试试控件" data-en="Try the controls">Try the controls</span>
+        <svg class="ui-icon" data-nudge="down" aria-hidden="true" focusable="false"><use href="#yone-ui-down"></use></svg>
       </a>
     </section>
 
     <section class="dt-principles" id="principles">
-      <p class="dt-side-label">Operating principles</p>
+      <p class="dt-side-label" data-en="Operating principles" data-zh="设计原则">Operating principles</p>
       <div class="dt-principle-list">
-        <article><span>01</span><h2>Clarity before decoration.</h2><p>A visual choice earns its place by improving hierarchy, orientation or feedback.</p></article>
-        <article><span>02</span><h2>Behavior is part of the form.</h2><p>A button is not only a rectangle. It has anticipation, response, recovery and edge states.</p></article>
-        <article><span>03</span><h2>Recommendations need context.</h2><p>There is no universal radius or font size. The useful answer is a range tied to device, density and intent.</p></article>
+        <article><span>01</span><h2 data-en="Clarity before decoration." data-zh="先清楚，再装饰。">Clarity before decoration.</h2><p data-en="A visual choice earns its place by improving hierarchy, orientation or feedback." data-zh="视觉选择应该让层级更清楚、位置更好找，或反馈更明确。">A visual choice earns its place by improving hierarchy, orientation or feedback.</p></article>
+        <article><span>02</span><h2 data-en="Behavior is part of the form." data-zh="行为也是形式的一部分。">Behavior is part of the form.</h2><p data-en="A button is not only a rectangle. It has anticipation, response, recovery and edge states." data-zh="一个按钮要考虑操作前的预期、按下后的回应、恢复，以及各种边缘状态。">A button is not only a rectangle. It has anticipation, response, recovery and edge states.</p></article>
+        <article><span>03</span><h2 data-en="Recommendations need context." data-zh="建议要结合使用场景。">Recommendations need context.</h2><p data-en="There is no universal radius or font size. The useful answer is a range tied to device, density and intent." data-zh="圆角和字号要根据设备、信息密度和操作目标来确定合适的范围。">There is no universal radius or font size. The useful answer is a range tied to device, density and intent.</p></article>
       </div>
     </section>
 
     <section class="dt-experiments" id="experiments">
       <header class="dt-section-head">
-        <h2 class="ink-heading">Move the rule.<br />Watch the system answer.
+        <h2 class="ink-heading"><span data-en="Move the rule." data-zh="调整参数，">Move the rule.</span><br /><span data-en="Watch the system answer." data-zh="看看界面如何回应。">Watch the system answer.</span>
           <svg class="ink-mark heading-underline" viewBox="0 0 144 14" data-ink="mark" aria-hidden="true">
             <path d="M3 8 Q50 4 79 7 T140 4" stroke-width="3" />
             <path d="M92 11 Q117 10 135 9" stroke-width="1.6" />
@@ -78,190 +78,193 @@
 
       <article class="lab" id="radius-lab">
         <header class="lab-head">
-          <div><span class="lab-index">01</span><h3>Corner radius</h3></div>
-          <p>Radius changes the perceived speed and character of an action before the label is read.</p>
-          <span class="touch-note">Better with touch</span>
+          <div><span class="lab-index">01</span><h3 data-en="Corner radius" data-zh="圆角">Corner radius</h3></div>
+          <p data-en="Radius changes the perceived speed and character of an action before the label is read." data-zh="在读到按钮文字之前，圆角就会影响我们对操作的感受。">Radius changes the perceived speed and character of an action before the label is read.</p>
+          <span class="touch-note" data-en="Better with touch" data-zh="试试触屏操作">Better with touch</span>
         </header>
         <div class="lab-body">
           <div class="lab-control">
-            <label for="radius-range">Radius <output data-radius-output>14 px</output></label>
+            <label for="radius-range"><span data-en="Radius" data-zh="圆角">Radius</span> <output data-radius-output>14 px</output></label>
             <input id="radius-range" data-radius type="range" min="0" max="32" value="14" />
-            <div class="range-scale"><span>0</span><span class="recommended-band">Recommended 10–16</span><span>32</span></div>
+            <div class="range-scale"><span>0</span><span class="recommended-band" data-en="Recommended 10–16" data-zh="建议 10–16">Recommended 10–16</span><span>32</span></div>
             <p class="lab-verdict is-good" data-radius-verdict aria-live="polite">Balanced for a medium primary action.</p>
-            <label for="radius-height">Button height <output data-radius-height-output>52 px</output></label>
+            <label for="radius-height"><span data-en="Button height" data-zh="按钮高度">Button height</span> <output data-radius-height-output>52 px</output></label>
             <input id="radius-height" data-radius-height type="range" min="42" max="68" value="52" />
-            <div class="range-scale"><span>42</span><span class="recommended-band">Recommended 48–56</span><span>68</span></div>
-            <label for="radius-width">Button width <output data-radius-width-output>220 px</output></label>
+            <div class="range-scale"><span>42</span><span class="recommended-band" data-en="Recommended 48–56" data-zh="建议 48–56">Recommended 48–56</span><span>68</span></div>
+            <label for="radius-width"><span data-en="Button width" data-zh="按钮宽度">Button width</span> <output data-radius-width-output>220 px</output></label>
             <input id="radius-width" data-radius-width type="range" min="160" max="300" step="4" value="220" />
-            <div class="range-scale"><span>160</span><span class="recommended-band">Recommended 192–240</span><span>300</span></div>
+            <div class="range-scale"><span>160</span><span class="recommended-band" data-en="Recommended 192–240" data-zh="建议 192–240">Recommended 192–240</span><span>300</span></div>
           </div>
           <div class="lab-stage radius-stage">
-            <button type="button" class="radius-sample" data-radius-sample>Continue <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button>
+            <button type="button" class="radius-sample" data-radius-sample><span data-en="Continue" data-zh="继续">Continue</span> <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button>
           </div>
         </div>
       </article>
 
       <article class="lab" id="type-lab">
         <header class="lab-head">
-          <div><span class="lab-index">02</span><h3>Type hierarchy</h3></div>
-          <p>Adjust the hierarchy, then switch the typeface without changing the content.</p>
+          <div><span class="lab-index">02</span><h3 data-en="Type hierarchy" data-zh="字阶">Type hierarchy</h3></div>
+          <p data-en="Adjust the hierarchy, then switch the typeface without changing the content." data-zh="调整文字层级，再用同一段内容比较不同字体。">Adjust the hierarchy, then switch the typeface without changing the content.</p>
         </header>
         <div class="lab-body">
           <div class="lab-control control-stack">
-            <p class="control-label">Page typeface</p>
-            <div class="font-switch ui-segments" role="group" aria-label="Page typeface">
+            <p class="control-label" data-en="Page typeface" data-zh="页面字体">Page typeface</p>
+            <div class="font-switch ui-segments" role="group" aria-label="Page typeface" data-aria-en="Page typeface" data-aria-zh="页面字体">
               <button type="button" class="is-on" data-font="satoshi" aria-pressed="true">Satoshi</button>
               <button type="button" data-font="cabinet" aria-pressed="false">Cabinet</button>
-              <button type="button" data-font="system" aria-pressed="false">System Sans</button>
+              <button type="button" data-font="system" aria-pressed="false" data-en="System Sans" data-zh="系统默认">System Sans</button>
               <button type="button" data-font="arial" aria-pressed="false">Arial</button>
             </div>
-            <label for="title-size">Title <output data-title-output>48 px</output></label>
+            <label for="title-size"><span data-en="Title" data-zh="标题">Title</span> <output data-title-output>48 px</output></label>
             <input id="title-size" data-title-size type="range" min="28" max="72" value="48" />
-            <p class="control-hint">Desktop recommendation: 40–56 px</p>
-            <label for="body-size">Body <output data-body-output>17 px</output></label>
+            <p class="control-hint" data-en="Desktop recommendation: 40–56 px" data-zh="桌面建议 40–56 px">Desktop recommendation: 40–56 px</p>
+            <label for="body-size"><span data-en="Body" data-zh="正文">Body</span> <output data-body-output>17 px</output></label>
             <input id="body-size" data-body-size type="range" min="14" max="22" value="17" />
-            <p class="control-hint">Reading recommendation: 16–18 px</p>
-            <label for="body-leading">Body leading <output data-leading-output>1.55×</output></label>
+            <p class="control-hint" data-en="Reading recommendation: 16–18 px" data-zh="阅读建议 16–18 px">Reading recommendation: 16–18 px</p>
+            <label for="body-leading"><span data-en="Body leading" data-zh="正文行高">Body leading</span> <output data-leading-output>1.55×</output></label>
             <input id="body-leading" data-body-leading type="range" min="1.2" max="1.9" step="0.05" value="1.55" />
-            <div class="range-scale"><span>1.20</span><span class="recommended-band">Recommended 1.45–1.65</span><span>1.90</span></div>
+            <div class="range-scale"><span>1.20</span><span class="recommended-band" data-en="Recommended 1.45–1.65" data-zh="建议 1.45–1.65">Recommended 1.45–1.65</span><span>1.90</span></div>
           </div>
           <div class="lab-stage type-stage" data-type-stage>
-            <p class="sample-kicker">A useful hierarchy</p>
-            <h4 data-type-title>Make the next action obvious.</h4>
-            <p data-type-body>Hierarchy is not a collection of sizes. It is the order in which a person understands what matters, what supports it and what can wait.</p>
+            <p class="sample-kicker" data-en="A useful hierarchy" data-zh="文字层级">A useful hierarchy</p>
+            <h4 data-type-title data-en="Make the next action obvious." data-zh="让下一步一眼可见。">Make the next action obvious.</h4>
+            <p data-type-body data-en="Hierarchy is not a collection of sizes. It is the order in which a person understands what matters, what supports it and what can wait." data-zh="文字层级决定阅读顺序：先看到重点，再读到说明，最后处理可以稍后看的内容。">Hierarchy is not a collection of sizes. It is the order in which a person understands what matters, what supports it and what can wait.</p>
           </div>
         </div>
       </article>
 
       <article class="lab" id="spacing-lab">
         <header class="lab-head">
-          <div><span class="lab-index">03</span><h3>Spacing rhythm</h3></div>
-          <p>Spacing is a relationship signal. Too little merges groups; too much breaks the sequence.</p>
-          <span class="touch-note">Better with touch</span>
+          <div><span class="lab-index">03</span><h3 data-en="Spacing rhythm" data-zh="间距节奏">Spacing rhythm</h3></div>
+          <p data-en="Spacing is a relationship signal. Too little merges groups; too much breaks the sequence." data-zh="间距提示信息之间的关系。太近容易混在一起，太远容易失去连贯。">Spacing is a relationship signal. Too little merges groups; too much breaks the sequence.</p>
+          <span class="touch-note" data-en="Better with touch" data-zh="试试触屏操作">Better with touch</span>
         </header>
         <div class="lab-body">
           <div class="lab-control">
-            <label for="spacing-range">Group gap <output data-spacing-output>24 px</output></label>
+            <label for="spacing-range"><span data-en="Group gap" data-zh="组间距">Group gap</span> <output data-spacing-output>24 px</output></label>
             <input id="spacing-range" data-spacing type="range" min="8" max="64" value="24" />
-            <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 20–32</span><span>64</span></div>
+            <div class="range-scale"><span>8</span><span class="recommended-band" data-en="Recommended 20–32" data-zh="建议 20–32">Recommended 20–32</span><span>64</span></div>
             <p class="lab-verdict is-good" data-spacing-verdict aria-live="polite">Related items still read as one group.</p>
-            <label for="row-padding">Row padding <output data-row-padding-output>16 px</output></label>
+            <label for="row-padding"><span data-en="Row padding" data-zh="行内留白">Row padding</span> <output data-row-padding-output>16 px</output></label>
             <input id="row-padding" data-row-padding type="range" min="8" max="28" value="16" />
             <div class="range-scale range-scale-compact"><span>8</span><span>28</span></div>
-            <label for="item-size">Marker size <output data-item-size-output>48 px</output></label>
+            <label for="item-size"><span data-en="Marker size" data-zh="标记尺寸">Marker size</span> <output data-item-size-output>48 px</output></label>
             <input id="item-size" data-item-size type="range" min="32" max="56" value="48" />
             <div class="range-scale range-scale-compact"><span>32</span><span>56</span></div>
           </div>
           <div class="lab-stage spacing-stage" data-spacing-stage>
-            <div><i>A</i><span><b>Morning run</b><small>Today · 07:30</small></span><em>Join</em></div>
-            <div><i>B</i><span><b>Badminton</b><small>Friday · 18:00</small></span><em>Join</em></div>
-            <div><i>C</i><span><b>Night cycling</b><small>Saturday · 20:00</small></span><em>Join</em></div>
+            <div><i>A</i><span><b data-en="Morning run" data-zh="晨跑">Morning run</b><small data-en="Today · 07:30" data-zh="今天 · 07:30">Today · 07:30</small></span><em data-en="Join" data-zh="参加">Join</em></div>
+            <div><i>B</i><span><b data-en="Badminton" data-zh="羽毛球">Badminton</b><small data-en="Friday · 18:00" data-zh="周五 · 18:00">Friday · 18:00</small></span><em data-en="Join" data-zh="参加">Join</em></div>
+            <div><i>C</i><span><b data-en="Night cycling" data-zh="夜骑">Night cycling</b><small data-en="Saturday · 20:00" data-zh="周六 · 20:00">Saturday · 20:00</small></span><em data-en="Join" data-zh="参加">Join</em></div>
           </div>
         </div>
       </article>
 
       <article class="lab" id="contrast-lab">
         <header class="lab-head">
-          <div><span class="lab-index">04</span><h3>Text contrast</h3></div>
-          <p>Contrast is not a mood slider. It decides whether information remains available to more people.</p>
+          <div><span class="lab-index">04</span><h3 data-en="Text contrast" data-zh="文字对比度">Text contrast</h3></div>
+          <p data-en="Contrast is not a mood slider. It decides whether information remains available to more people." data-zh="对比度决定有多少人能清楚读到界面上的信息。">Contrast is not a mood slider. It decides whether information remains available to more people.</p>
         </header>
         <div class="lab-body">
           <div class="lab-control">
-            <label for="contrast-range">Ink strength <output data-contrast-output>86%</output></label>
+            <label for="contrast-range"><span data-en="Ink strength" data-zh="文字深浅">Ink strength</span> <output data-contrast-output>86%</output></label>
             <input id="contrast-range" data-contrast type="range" min="20" max="100" value="86" />
             <p class="contrast-score"><b data-contrast-ratio>12.1:1</b><span data-contrast-grade>AAA for normal text</span></p>
-            <p class="control-hint">Recommended: at least 4.5:1 for normal text.</p>
-            <label for="contrast-size">Reading size <output data-contrast-size-output>17 px</output></label>
+            <p class="control-hint" data-en="Recommended: at least 4.5:1 for normal text." data-zh="普通文字建议达到 4.5:1。">Recommended: at least 4.5:1 for normal text.</p>
+            <label for="contrast-size"><span data-en="Reading size" data-zh="阅读字号">Reading size</span> <output data-contrast-size-output>17 px</output></label>
             <input id="contrast-size" data-contrast-size type="range" min="14" max="22" value="17" />
-            <div class="range-scale"><span>14</span><span class="recommended-band">Recommended 16–18</span><span>22</span></div>
+            <div class="range-scale"><span>14</span><span class="recommended-band" data-en="Recommended 16–18" data-zh="建议 16–18">Recommended 16–18</span><span>22</span></div>
           </div>
           <div class="lab-stage contrast-stage" data-contrast-stage>
-            <p class="sample-kicker">Readable by design</p>
-            <h4>Contrast carries meaning.</h4>
-            <p>Muted does not need to mean unavailable. Secondary copy can stay quiet while remaining readable.</p>
+            <p class="sample-kicker" data-en="Readable by design" data-zh="为阅读而设计">Readable by design</p>
+            <h4 data-en="Contrast carries meaning." data-zh="对比度也传达信息。">Contrast carries meaning.</h4>
+            <p data-en="Muted does not need to mean unavailable. Secondary copy can stay quiet while remaining readable." data-zh="辅助文字可以弱化视觉层级，同时保持清晰可读。">Muted does not need to mean unavailable. Secondary copy can stay quiet while remaining readable.</p>
           </div>
         </div>
       </article>
 
       <article class="lab" id="state-lab">
         <header class="lab-head">
-          <div><span class="lab-index">05</span><h3>Button states</h3></div>
-          <p>A component is complete only when its waiting, pressed and unavailable moments are designed.</p>
-          <span class="touch-note">Try press on mobile</span>
+          <div><span class="lab-index">05</span><h3 data-en="Button states" data-zh="按钮状态">Button states</h3></div>
+          <p data-en="A component is complete only when its waiting, pressed and unavailable moments are designed." data-zh="等待、按下和不可用，都需要有清楚的反馈。">A component is complete only when its waiting, pressed and unavailable moments are designed.</p>
+          <span class="touch-note" data-en="Try press on mobile" data-zh="可在手机上试按">Try press on mobile</span>
         </header>
         <div class="button-preview-bar">
-          <div class="preview-mode ui-segments" role="group" aria-label="Preview mode">
-            <button type="button" class="is-on" data-preview-mode="single" aria-pressed="true">Single</button>
-            <button type="button" data-preview-mode="map" aria-pressed="false">State map</button>
+          <div class="preview-mode ui-segments" role="group" aria-label="Preview mode" data-aria-en="Preview mode" data-aria-zh="预览模式">
+            <button type="button" class="is-on" data-preview-mode="single" aria-pressed="true" data-en="Single" data-zh="单个状态">Single</button>
+            <button type="button" data-preview-mode="map" aria-pressed="false" data-en="State map" data-zh="状态一览">State map</button>
           </div>
-          <div class="state-switch ui-segments" role="group" aria-label="Button state" data-state-switch>
-            <button type="button" class="is-on" data-button-state="default" aria-pressed="true">Default</button>
-            <button type="button" data-button-state="hover" aria-pressed="false">Hover</button>
-            <button type="button" data-button-state="pressed" aria-pressed="false">Pressed</button>
-            <button type="button" data-button-state="loading" aria-pressed="false">Loading</button>
-            <button type="button" data-button-state="disabled" aria-pressed="false">Disabled</button>
+          <div class="state-switch ui-segments" role="group" aria-label="Button state" data-aria-en="Button state" data-aria-zh="按钮状态" data-state-switch>
+            <button type="button" class="is-on" data-button-state="default" aria-pressed="true" data-en="Default" data-zh="默认">Default</button>
+            <button type="button" data-button-state="hover" aria-pressed="false" data-en="Hover" data-zh="悬停">Hover</button>
+            <button type="button" data-button-state="pressed" aria-pressed="false" data-en="Pressed" data-zh="按下">Pressed</button>
+            <button type="button" data-button-state="loading" aria-pressed="false" data-en="Loading" data-zh="加载中">Loading</button>
+            <button type="button" data-button-state="disabled" aria-pressed="false" data-en="Disabled" data-zh="禁用">Disabled</button>
           </div>
         </div>
         <div class="lab-body button-lab-body" data-button-lab>
           <div class="lab-control control-stack button-controls">
-            <label for="button-margin-y">Outer margin Y <output data-button-margin-y-output>8 px</output></label>
+            <label for="button-margin-y"><span data-en="Outer margin Y" data-zh="垂直外边距">Outer margin Y</span> <output data-button-margin-y-output>8 px</output></label>
             <input id="button-margin-y" data-button-margin-y type="range" min="0" max="24" value="8" />
             <div class="range-scale range-scale-compact"><span>0</span><span>24</span></div>
-            <label for="button-margin-x">Outer margin X <output data-button-margin-x-output>8 px</output></label>
+            <label for="button-margin-x"><span data-en="Outer margin X" data-zh="水平外边距">Outer margin X</span> <output data-button-margin-x-output>8 px</output></label>
             <input id="button-margin-x" data-button-margin-x type="range" min="0" max="24" value="8" />
             <div class="range-scale range-scale-compact"><span>0</span><span>24</span></div>
-            <label for="button-radius">Corner radius <output data-button-radius-output>12 px</output></label>
+            <label for="button-radius"><span data-en="Corner radius" data-zh="圆角">Corner radius</span> <output data-button-radius-output>12 px</output></label>
             <input id="button-radius" data-button-radius type="range" min="0" max="28" value="12" />
-            <div class="range-scale"><span>0</span><span class="recommended-band">Recommended 8–16</span><span>28</span></div>
-            <label for="button-padding-y">Inner padding Y <output data-button-padding-y-output>8 px</output></label>
+            <div class="range-scale"><span>0</span><span class="recommended-band" data-en="Recommended 8–16" data-zh="建议 8–16">Recommended 8–16</span><span>28</span></div>
+            <label for="button-padding-y"><span data-en="Inner padding Y" data-zh="垂直内边距">Inner padding Y</span> <output data-button-padding-y-output>8 px</output></label>
             <input id="button-padding-y" data-button-padding-y type="range" min="8" max="22" value="8" />
-            <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 8–12</span><span>22</span></div>
-            <label for="button-padding-x">Inner padding X <output data-button-padding-x-output>16 px</output></label>
+            <div class="range-scale"><span>8</span><span class="recommended-band" data-en="Recommended 8–12" data-zh="建议 8–12">Recommended 8–12</span><span>22</span></div>
+            <label for="button-padding-x"><span data-en="Inner padding X" data-zh="水平内边距">Inner padding X</span> <output data-button-padding-x-output>16 px</output></label>
             <input id="button-padding-x" data-button-padding-x type="range" min="12" max="36" value="16" />
-            <div class="range-scale"><span>12</span><span class="recommended-band">Recommended 16–24</span><span>36</span></div>
-            <label for="button-gap">Label / icon gap <output data-button-gap-output>12 px</output></label>
+            <div class="range-scale"><span>12</span><span class="recommended-band" data-en="Recommended 16–24" data-zh="建议 16–24">Recommended 16–24</span><span>36</span></div>
+            <label for="button-gap"><span data-en="Label / icon gap" data-zh="文字与图标间距">Label / icon gap</span> <output data-button-gap-output>12 px</output></label>
             <input id="button-gap" data-button-gap type="range" min="8" max="32" value="12" />
-            <div class="range-scale"><span>8</span><span class="recommended-band">Recommended 8–16</span><span>32</span></div>
+            <div class="range-scale"><span>8</span><span class="recommended-band" data-en="Recommended 8–16" data-zh="建议 8–16">Recommended 8–16</span><span>32</span></div>
           </div>
           <div class="state-stage" data-button-stage>
             <div class="single-state-preview" data-single-preview>
-              <button type="button" class="state-sample" data-state-sample><span data-state-label>Save changes</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg><i></i></button>
+              <span class="margin-preview-label" data-en="MARGIN PREVIEW" data-zh="外边距示意">MARGIN PREVIEW</span>
+              <div class="button-margin-box" data-edit-wrapper>
+                <button type="button" class="state-sample" data-state-sample><span data-state-label>Save changes</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg><i aria-hidden="true"></i></button>
+              </div>
             </div>
             <div class="state-map" data-state-map hidden>
-              <div><small>Default</small><button type="button" class="state-sample state-map-sample"><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
-              <div><small>Hover</small><button type="button" class="state-sample state-map-sample is-hover"><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
-              <div><small>Pressed</small><button type="button" class="state-sample state-map-sample is-pressed"><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
-              <div><small>Loading</small><button type="button" class="state-sample state-map-sample is-loading" aria-label="Working"><span>Working</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg><i></i></button></div>
-              <div><small>Disabled</small><button type="button" class="state-sample state-map-sample is-disabled" disabled><span>Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
+              <div><small data-en="Default" data-zh="默认">Default</small><button type="button" class="state-sample state-map-sample"><span data-en="Continue" data-zh="继续">Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button></div>
+              <div><small data-en="Hover" data-zh="悬停">Hover</small><button type="button" class="state-sample state-map-sample is-hover"><span data-en="Continue" data-zh="继续">Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button></div>
+              <div><small data-en="Pressed" data-zh="按下">Pressed</small><button type="button" class="state-sample state-map-sample is-pressed"><span data-en="Continue" data-zh="继续">Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button></div>
+              <div><small data-en="Loading" data-zh="加载中">Loading</small><button type="button" class="state-sample state-map-sample is-loading" aria-label="Working" data-aria-en="Working" data-aria-zh="处理中"><span data-en="Working" data-zh="处理中">Working</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg><i></i></button></div>
+              <div><small data-en="Disabled" data-zh="禁用">Disabled</small><button type="button" class="state-sample state-map-sample is-disabled" disabled><span data-en="Continue" data-zh="继续">Continue</span><svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button></div>
             </div>
             <p data-state-note aria-live="polite">Ready, legible and clearly actionable.</p>
           </div>
         </div>
         <section class="interaction-shelf" aria-labelledby="interaction-shelf-title">
           <header>
-            <h4 id="interaction-shelf-title">Four ways to answer a pointer.</h4>
-            <p>The response changes; the action and layout stay legible.</p>
+            <h4 id="interaction-shelf-title" data-en="Four ways to answer a pointer." data-zh="四种指针反馈">Four ways to answer a pointer.</h4>
+            <p data-en="The response changes; the action and layout stay legible." data-zh="比较不同反馈，观察操作含义和布局如何保持清楚。">The response changes; the action and layout stay legible.</p>
           </header>
           <div class="interaction-grid">
             <article class="interaction-card magnetic-card" data-magnetic-card tabindex="0">
               <span class="interaction-index">A</span>
-              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-magnetic" data-magnetic-button>Magnetic <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
-              <div><h5>Magnetic pull</h5><p>Moves toward intent, then returns without shifting its neighbours.</p></div>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-magnetic" data-magnetic-button><span data-en="Magnetic" data-zh="试试吸附">Magnetic</span> <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button></div>
+              <div><h5 data-en="Magnetic pull" data-zh="磁吸">Magnetic pull</h5><p data-en="Moves toward intent, then returns without shifting its neighbours." data-zh="轻微向指针靠近，再回到原位，周围布局保持稳定。">Moves toward intent, then returns without shifting its neighbours.</p></div>
             </article>
-            <article class="interaction-card spotlight-card" data-spotlight-card tabindex="0">
+            <article class="interaction-card">
               <span class="interaction-index">B</span>
-              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-spotlight">Follow light <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></button></div>
-              <div><h5>Local spotlight</h5><p>A restrained highlight tracks the pointer inside the component boundary.</p></div>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-spotlight" data-spotlight-button><span data-en="Follow light" data-zh="移动光斑">Follow light</span> <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></button></div>
+              <div><h5 data-en="Local spotlight" data-zh="局部光斑">Local spotlight</h5><p data-en="A restrained highlight tracks the pointer inside the component boundary." data-zh="微弱的高光在组件边界内跟随指针。">A restrained highlight tracks the pointer inside the component boundary.</p></div>
             </article>
             <article class="interaction-card shift-card" tabindex="0">
               <span class="interaction-index">C</span>
-              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-shift"><span>View case</span><span>Open case <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></span></button></div>
-              <div><h5>Label shift</h5><p>The promise becomes more specific on hover without resizing the button.</p></div>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-shift"><span data-en="View case" data-zh="查看案例">View case</span><span><span data-en="Open case" data-zh="打开案例">Open case</span> <svg class="ui-icon button-arrow" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></span></button></div>
+              <div><h5 data-en="Label shift" data-zh="标签切换">Label shift</h5><p data-en="The promise becomes more specific on hover without resizing the button." data-zh="悬停时切换成更具体的操作文字，按钮尺寸保持一致。">The promise becomes more specific on hover without resizing the button.</p></div>
             </article>
             <article class="interaction-card ripple-card" tabindex="0">
               <span class="interaction-index">D</span>
-              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-ripple" data-ripple-button><span>Press test</span><svg class="ui-icon button-plus" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#add"></use></svg></button></div>
-              <div><h5>Ink ripple</h5><p>Pointer-down creates a short-lived confirmation at the exact input point.</p></div>
+              <div class="interaction-demo-wrap"><button type="button" class="interaction-demo demo-ripple" data-ripple-button><span data-en="Press test" data-zh="试按一下">Press test</span><svg class="ui-icon button-plus" aria-hidden="true" focusable="false"><use href="#yone-ui-add"></use></svg></button></div>
+              <div><h5 data-en="Ink ripple" data-zh="墨滴扩散">Ink ripple</h5><p data-en="Pointer-down creates a short-lived confirmation at the exact input point." data-zh="按下时在指针位置产生短暂反馈。">Pointer-down creates a short-lived confirmation at the exact input point.</p></div>
             </article>
           </div>
         </section>
@@ -269,22 +272,22 @@
 
       <article class="lab" id="responsive">
         <header class="lab-head">
-          <div><span class="lab-index">06</span><h3>Responsive priority</h3></div>
-          <p>Responsive design is not shrinking. It is deciding what remains primary when space disappears.</p>
+          <div><span class="lab-index">06</span><h3 data-en="Responsive priority" data-zh="响应式优先级">Responsive priority</h3></div>
+          <p data-en="Responsive design is not shrinking. It is deciding what remains primary when space disappears." data-zh="可用空间变小时，先决定哪些信息和操作必须保留。">Responsive design is not shrinking. It is deciding what remains primary when space disappears.</p>
         </header>
         <div class="lab-body responsive-lab-body">
           <div class="lab-control viewport-control">
-            <label for="viewport-range">Preview width <output data-viewport-output>390 px</output></label>
+            <label for="viewport-range"><span data-en="Preview width" data-zh="预览宽度">Preview width</span> <output data-viewport-output>390 px</output></label>
             <input id="viewport-range" data-viewport type="range" min="320" max="720" value="390" />
             <p class="lab-verdict is-good" data-viewport-verdict aria-live="polite">Mobile: one action, one column, shorter labels.</p>
-            <label for="viewport-gutter">Content gutter <output data-viewport-gutter-output>24 px</output></label>
+            <label for="viewport-gutter"><span data-en="Content gutter" data-zh="内容边距">Content gutter</span> <output data-viewport-gutter-output>24 px</output></label>
             <input id="viewport-gutter" data-viewport-gutter type="range" min="16" max="48" value="24" />
-            <div class="range-scale"><span>16</span><span class="recommended-band">Responsive 20–40</span><span>48</span></div>
+            <div class="range-scale"><span>16</span><span class="recommended-band" data-en="Responsive 20–40" data-zh="响应式建议 20–40">Responsive 20–40</span><span>48</span></div>
           </div>
           <div class="viewport-shell">
             <div class="viewport-frame" data-viewport-frame>
-              <nav><b>Yone</b><span>Work&nbsp;&nbsp; Thinking&nbsp;&nbsp; Contact</span><i>Menu</i></nav>
-              <div class="viewport-copy"><small>Selected work · 04</small><h4>Interfaces built to be understood.</h4><p>Product cases, interaction studies and the reasoning that connects them.</p><button type="button" class="ui-button ui-button-primary">View work</button></div>
+              <nav><b>Yone</b><span data-en="Work&amp;nbsp;&amp;nbsp; Thinking&amp;nbsp;&amp;nbsp; Contact" data-zh="作品&amp;nbsp;&amp;nbsp; 思考&amp;nbsp;&amp;nbsp; 联系">Work&nbsp;&nbsp; Thinking&nbsp;&nbsp; Contact</span><i data-en="Menu" data-zh="菜单">Menu</i></nav>
+              <div class="viewport-copy"><small data-en="Selected work · 04" data-zh="精选作品 · 04">Selected work · 04</small><h4 data-en="Interfaces built to be understood." data-zh="让界面更容易读懂。">Interfaces built to be understood.</h4><p data-en="Product cases, interaction studies and the reasoning that connects them." data-zh="产品案例、交互实验，以及背后的设计判断。">Product cases, interaction studies and the reasoning that connects them.</p><button type="button" class="ui-button ui-button-primary" data-en="View work" data-zh="查看作品">View work</button></div>
             </div>
           </div>
         </div>
@@ -292,19 +295,40 @@
     </section>
 
     <section class="dt-outro">
-      <h2>The interface should explain itself before the case study does.</h2>
-      <p>These controls are not universal laws. They show how I test a decision, state a recommendation and leave room for context.</p>
-      <a class="ui-button" href="index.html#work" data-door="work">Return to product work <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#arrow-right"></use></svg></a>
+      <h2 data-en="The interface should explain itself before the case study does." data-zh="界面应该先让人看懂。">The interface should explain itself before the case study does.</h2>
+      <p data-en="These controls are not universal laws. They show how I test a decision, state a recommendation and leave room for context." data-zh="这些实验展示了我怎样验证设计选择，再根据使用场景给出建议。">These controls are not universal laws. They show how I test a decision, state a recommendation and leave room for context.</p>
+      <a class="ui-button" href="index.html#work" data-door="work"><span data-en="Return to product work" data-zh="回到产品作品">Return to product work</span> <svg class="ui-icon" data-nudge="forward" aria-hidden="true" focusable="false"><use href="#yone-ui-arrow-right"></use></svg></a>
     </section>
   </main>
 
-  <footer class="site"><span>Li Yongchao · UI/UX Designer</span><span>2026</span></footer>
+  <footer class="site"><span data-en="Li Yongchao · UI/UX Designer" data-zh="李永超 · UI/UX 设计师">Li Yongchao · UI/UX Designer</span><span>2026</span></footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/site.js?v=20261123-pig-food"></script>
-  <script src="js/thinking.js?v=20261120-controls"></script>
-  <script type="module" src="js/style-editor.js?v=20261120-trace"></script>
+  <script src="js/vendor/gsap.min.js?v=3.13.0"></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=3.13.0"></script>
+  <script src="js/site.js?v=20261129-lab-nav"></script>
+  <script src="js/thinking.js?v=20261129-icons"></script>
+  <script type="module" src="js/style-editor.js?v=20261129-height"></script>
   <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore style="position:absolute">
+    <!-- MingCute Core Regular 3.1.0, Apache-2.0. See img/icons/LICENSE. -->
+    <symbol id="yone-ui-add" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M13 13v6c-.036.543-.428 1-1 1s-.964-.457-1-1v-6H5c-.543-.036-1-.428-1-1s.457-.964 1-1h6V5c.036-.543.428-1 1-1s.964.457 1 1v6h6c.543.036 1 .428 1 1s-.457.964-1 1Z" />
+    </symbol>
+    <symbol id="yone-ui-arrow-right" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159-.588-.34-.63-1.092-.207-1.573Z" />
+    </symbol>
+    <symbol id="yone-ui-left" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m10.414 12 4.95 4.95c.422.481.381 1.233-.207 1.573-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293.927 0 1.331.985.707 1.707Z" />
+    </symbol>
+    <symbol id="yone-ui-right" viewBox="0 0 24 24">
+      <path fill="currentColor" d="m13.586 12-4.95-4.95c-.574-.654-.22-1.707.707-1.707.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159-.588-.34-.629-1.092-.207-1.573Z" />
+    </symbol>
+    <symbol id="yone-ui-down" viewBox="0 0 24 24">
+      <path fill="currentColor" transform="rotate(90 12 12)" d="m13.586 12-4.95-4.95c-.574-.654-.22-1.707.707-1.707.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159-.588-.34-.629-1.092-.207-1.573Z" />
+    </symbol>
+    <symbol id="yone-ui-refresh-1" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19.521 9.287c-.488-1.415-1.427-2.683-2.605-3.6a8.04 8.04 0 0 0-3.457-1.553c-5.27-.985-10.043 3.493-9.404 8.818.53 4.412 4.622 7.581 9.031 6.975a8.07 8.07 0 0 0 4.802-2.509l.401-.47c.096-.123.372-.566.568-.725.587-.476 1.498-.126 1.617.62.083.521-.297.931-.59 1.311l-.5.591a9.94 9.94 0 0 1-4.555 2.847 10.034 10.034 0 0 1-12.242-6.216C.395 9.368 4.496 2.771 10.846 2.065a10 10 0 0 1 3.781.287 10.05 10.05 0 0 1 6.937 6.726c.219.701.351 1.429.409 2.161.057.72.076 1.533-.799 1.752-.319.08-.608.009-.885-.151l-2.673-1.802-.246-.232c-.249-.3-.303-.73-.157-1.089.42-1.037 1.502-.61 2.308-.43"/> 
+    </symbol>
+  </svg>
 </body>
 </html>

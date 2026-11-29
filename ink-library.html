@@ -2,20 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" href="img/ink-library/pig-sniff.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Yone’s playable collection of line comics about a pig, a person, and lunch." />
   <title>Line Comics — Yone</title>
-  <link rel="stylesheet" href="css/ink-library.css" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=20261129-practice" />
+  <link rel="stylesheet" href="css/ink-library.css?v=20261129-practice" />
   <script type="module" src="js/ink-library.js"></script>
+  <script type="module" src="js/style-editor.js?v=20261129-height"></script>
 </head>
-<body>
+<body data-page="ink-library">
   <a class="ink-skip" href="#collection" data-zh="跳到漫画" data-en="Skip to the comics">Skip to the comics</a>
-  <header class="ink-bar ink-wrap">
-    <a class="ink-brand" href="index.html" aria-label="Yone">Yone<span aria-hidden="true">.</span></a>
-    <a class="ink-back" href="index.html#skills" data-zh="← 返回实践" data-en="← Back to Practice">← Back to Practice</a>
-    <div class="ink-language" role="group" aria-label="Language">
-      <button type="button" data-language="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">中</button>
-      <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  <header class="bar bar-cover">
+    <a class="brand" href="index.html" data-door="home" lang="en">Yone</a>
+    <nav class="jump" data-aria-zh="站点导航" data-aria-en="Site navigation" aria-label="Site navigation">
+      <a href="index.html#work" data-door="work" data-zh="作品" data-en="Work">Work</a>
+      <a href="index.html#about" data-door="about" data-zh="关于" data-en="About">About</a>
+      <a href="index.html#skills" class="is-parent" data-door="skills" data-zh="实践" data-en="Practice">Practice</a>
+      <a href="index.html#contact" data-door="contact" data-zh="联系" data-en="Contact">Contact</a>
+    </nav>
+    <div class="bar-end">
+      <a class="cover-resume ui-button" href="resume.html" data-door="resume" data-zh="简历" data-en="Résumé">Résumé</a>
+      <div class="lang ui-segments" role="group" aria-label="Language">
+        <button type="button" data-language="zh" aria-label="中文" aria-pressed="false">中</button>
+        <button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
     </div>
   </header>
 

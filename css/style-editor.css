@@ -19,7 +19,8 @@
 }
 
 .style-console [hidden],
-.style-console-outline[hidden] { display: none; }
+.style-console-outline[hidden],
+.style-height-handle[hidden] { display: none; }
 
 .style-console[data-dock-opposite] {
   left: 14px;
@@ -48,6 +49,7 @@
 #style-console-content { padding: 12px; }
 
 .style-console input,
+.style-console textarea,
 .style-console select {
   min-width: 0;
   min-height: 32px;
@@ -72,11 +74,12 @@
 }
 .style-console button:disabled { opacity: 0.45; cursor: default; }
 .style-console button:hover:not(:disabled) { background: #e5e5eb; }
-.style-console button[aria-pressed="true"] { background: var(--action-tint); color: var(--action-blue); }
+.style-console button[aria-pressed="true"] { background: var(--action-tint); color: var(--action-accent); }
 .style-console button:active:not(:disabled) { transform: scale(0.97); }
-.style-console :is(button, input, select):focus-visible { outline: 2px solid var(--action-blue); outline-offset: 2px; }
+.style-console :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--action-accent); outline-offset: 2px; }
 @media (pointer: coarse) {
   .style-console button { min-height: 44px; }
+  .style-console textarea { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .style-console button { transition: none; }
@@ -89,8 +92,7 @@
 .style-console-scope-actions,
 .style-console-actions {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: 6px;
 }
 
@@ -131,6 +133,28 @@
 
 .style-console-identity button { flex: none; }
 
+.style-console-copy,
+.style-console-height {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 8px;
+  border: 1px solid #d6d2c8;
+}
+.style-console-copy legend,
+.style-console-height legend { padding-inline: 3px; font-weight: 650; }
+.style-console-height p { margin: 0; color: #55534a; }
+.style-copy-fields, .style-copy-fields label { display: grid; gap: 5px; }
+.style-copy-fields textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.style-console-copy button { justify-self: end; }
+
 .style-console-bindings,
 .style-console-design fieldset {
   min-width: 0;
@@ -161,8 +185,8 @@
 .style-console-design-select { margin-bottom: 10px; }
 .style-console-design legend { margin-bottom: 8px; }
 .style-console-design fieldset + fieldset { margin-top: 18px; }
-.style-console-design [data-design-color-fields] .style-console-field {
-  grid-template-columns: 76px minmax(0, 1fr) auto;
+.style-console-design :is([data-design-layout-fields], [data-design-color-fields]) .style-console-field {
+  grid-template-columns: 84px minmax(0, 1fr) auto;
 }
 
 .style-console-fields {
@@ -213,6 +237,30 @@
   outline: 2px solid #b63813;
   outline-offset: -2px;
 }
+
+.style-height-handle {
+  position: fixed;
+  z-index: 201;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  min-height: 44px;
+  border: 1px solid #a23617;
+  border-radius: 999px;
+  background: #fffaf2;
+  color: #833317;
+  box-shadow: 0 2px 6px #2a160d20;
+  font: 700 13px/1 system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}
+
+.style-height-handle:is(:hover, :focus-visible) { background: #faebe4; }
+[data-style-resizing] { overflow-anchor: none; cursor: ns-resize; }
+[data-style-resizing] body { user-select: none; }
 
 @media (max-width: 600px) {
   .style-console {

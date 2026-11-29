@@ -1,6 +1,9 @@
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
+const isChinese = () => document.documentElement.lang === "zh-CN";
+const localize = (en, zh) => isChinese() ? zh : en;
+
 function paintRange(range) {
   const min = Number(range.min || 0);
   const max = Number(range.max || 100);
@@ -26,16 +29,16 @@ function bindRangeReset() {
     row.appendChild(range);
 
     const label = range.id ? document.querySelector('label[for="' + range.id + '"]') : null;
-    const controlName = label?.childNodes[0]?.textContent.trim() || "value";
     const reset = document.createElement("button");
     reset.type = "button";
     reset.className = "range-reset ui-button ui-button-icon";
-    reset.setAttribute("aria-label", "Reset " + controlName + " to " + range.defaultValue);
-    reset.title = "Reset to " + range.defaultValue;
-    reset.innerHTML = '<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="img/icons/mingcute.svg#refresh-1"></use></svg>';
+    reset.innerHTML = '<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#yone-ui-refresh-1"></use></svg>';
     row.appendChild(reset);
 
     const syncResetState = () => {
+      const controlName = label?.querySelector("span")?.textContent || localize("value", "数值");
+      reset.setAttribute("aria-label", localize(`Reset ${controlName} to ${range.defaultValue}`, `将${controlName}重置为 ${range.defaultValue}`));
+      reset.title = localize(`Reset to ${range.defaultValue}`, `重置为 ${range.defaultValue}`);
       reset.disabled = range.value === range.defaultValue;
     };
 
@@ -45,6 +48,7 @@ function bindRangeReset() {
       range.focus({ preventScroll: true });
     });
     range.addEventListener("input", syncResetState);
+    document.addEventListener("yone:lang", syncResetState);
     syncResetState();
   });
 }
@@ -77,9 +81,9 @@ function bindRadiusLab() {
     setVerdict(
       verdict,
       value >= 10 && value <= 16,
-      "Balanced for a medium primary action.",
-      "Sharper geometry feels more technical and strict.",
-      "A softer shape begins to read as friendly or playful.",
+      localize("Balanced for a medium primary action.", "适合中等尺寸的主要操作。"),
+      localize("Sharper geometry feels more technical and strict.", "小圆角显得更利落、严谨。"),
+      localize("A softer shape begins to read as friendly or playful.", "大圆角显得更柔和、轻松。"),
       value,
       10,
       16
@@ -87,6 +91,7 @@ function bindRadiusLab() {
   };
 
   [range, heightRange, widthRange].forEach((control) => control.addEventListener("input", update));
+  document.addEventListener("yone:lang", update);
   update();
 }
 
@@ -164,9 +169,9 @@ function bindSpacingLab() {
     setVerdict(
       verdict,
       value >= 20 && value <= 32,
-      "Related items still read as one group.",
-      "The rows begin to merge and scanning slows down.",
-      "The list loses continuity and starts to feel fragmented.",
+      localize("Related items still read as one group.", "相关项目仍然容易识别为同一组。"),
+      localize("The rows begin to merge and scanning slows down.", "相邻两行开始混在一起，扫读时更难分辨。"),
+      localize("The list loses continuity and starts to feel fragmented.", "各行距离太远，列表失去连贯性。"),
       value,
       20,
       32
@@ -174,6 +179,7 @@ function bindSpacingLab() {
   };
 
   [range, rowPaddingRange, itemSizeRange].forEach((control) => control.addEventListener("input", update));
+  document.addEventListener("yone:lang", update);
   update();
 }
 
@@ -207,13 +213,14 @@ function bindContrastLab() {
     $("[data-contrast-size-output]").textContent = `${size} px`;
     $("[data-contrast-ratio]").textContent = `${ratio.toFixed(1)}:1`;
     const grade = $("[data-contrast-grade]");
-    if (ratio >= 7) grade.textContent = "AAA for normal text";
-    else if (ratio >= 4.5) grade.textContent = "AA for normal text";
-    else if (ratio >= 3) grade.textContent = "Large text only";
-    else grade.textContent = "Below accessible contrast";
+    if (ratio >= 7) grade.textContent = localize("AAA for normal text", "普通文字达到 AAA");
+    else if (ratio >= 4.5) grade.textContent = localize("AA for normal text", "普通文字达到 AA");
+    else if (ratio >= 3) grade.textContent = localize("Large text only", "仅大号文字达到 AA");
+    else grade.textContent = localize("Below accessible contrast", "低于可读性对比度要求");
   };
 
   [range, sizeRange].forEach((control) => control.addEventListener("input", update));
+  document.addEventListener("yone:lang", update);
   update();
 }
 
@@ -228,11 +235,11 @@ function bindStateLab() {
   if (!root || !sample || !label || !note || !single || !stateMap || !stateSwitch) return;
 
   const notes = {
-    default: "Ready, legible and clearly actionable.",
-    hover: "A visible invitation for pointer users, without moving the layout.",
-    pressed: "A short compression confirms that the input was received.",
-    loading: "The action stays in place while duplicate input is prevented.",
-    disabled: "Unavailable is visible, but the interface should also explain why."
+    default: () => localize("Ready, legible and clearly actionable.", "文字清楚，可以立即操作。"),
+    hover: () => localize("A visible invitation for pointer users, without moving the layout.", "指针悬停时给出提示，布局保持稳定。"),
+    pressed: () => localize("A short compression confirms that the input was received.", "短暂收缩，确认按钮收到了操作。"),
+    loading: () => localize("The action stays in place while duplicate input is prevented.", "加载时保留按钮位置，并阻止重复提交。"),
+    disabled: () => localize("Unavailable is visible, but the interface should also explain why.", "禁用时应让人看出按钮不可用，并说明原因。")
   };
 
   const controls = [
@@ -262,9 +269,7 @@ function bindStateLab() {
       single.hidden = isMap;
       stateMap.hidden = !isMap;
       stateSwitch.hidden = isMap;
-      note.textContent = isMap
-        ? "All states share one geometry, so the component never jumps when its status changes."
-        : notes[$("[data-button-state].is-on")?.dataset.buttonState || "default"];
+      renderStateCopy();
     });
   });
 
@@ -274,10 +279,21 @@ function bindStateLab() {
       $$('[data-button-state]').forEach((item) => classTogglePressed(item, item === button));
       sample.className = `state-sample${state === "default" ? "" : ` is-${state}`}`;
       sample.disabled = state === "disabled";
-      label.textContent = state === "loading" ? "Working" : "Save changes";
-      note.textContent = notes[state];
+      renderStateCopy();
     });
   });
+  function renderStateCopy() {
+    const state = root.querySelector("[data-button-state].is-on")?.dataset.buttonState || "default";
+    label.textContent = localize("Save changes", "保存更改");
+    if (state === "loading") sample.setAttribute("aria-label", localize("Working", "处理中"));
+    else sample.removeAttribute("aria-label");
+    note.textContent = single.hidden
+      ? localize("All states share one geometry, so the component never jumps when its status changes.", "不同状态共用尺寸，切换时组件位置保持稳定。")
+      : notes[state]();
+  }
+
+  document.addEventListener("yone:lang", renderStateCopy);
+  renderStateCopy();
   updateGeometry();
 }
 
@@ -289,20 +305,28 @@ function bindViewportLab() {
   const gutterRange = $("[data-viewport-gutter]");
   if (!range || !frame || !gutterRange) return;
 
+  const shell = frame.parentElement;
+  const fitPreview = () => {
+    // Preserve the selected CSS viewport, even on a phone narrower than the demo.
+    frame.style.zoom = Math.min(1, (shell.clientWidth - 32) / Number(range.value));
+  };
   const update = () => {
     const value = Number(range.value);
     const gutter = Number(gutterRange.value);
     frame.style.width = `${value}px`;
+    fitPreview();
     frame.style.setProperty("--viewport-gutter", `${gutter}px`);
     frame.classList.toggle("is-wide", value >= 560);
     output.textContent = `${value} px`;
     $("[data-viewport-gutter-output]").textContent = `${gutter} px`;
     verdict.textContent = value >= 560
-      ? "Wide: expose navigation and give the message more breathing room."
-      : "Mobile: one action, one column, shorter labels.";
+      ? localize("Wide: expose navigation and give the message more breathing room.", "宽屏：展开导航，给正文留出更多空间。")
+      : localize("Mobile: one action, one column, shorter labels.", "窄屏：保留一个操作、一列内容，缩短标签。");
   };
 
   [range, gutterRange].forEach((control) => control.addEventListener("input", update));
+  new ResizeObserver(fitPreview).observe(shell);
+  document.addEventListener("yone:lang", update);
   update();
 }
 
@@ -323,11 +347,17 @@ function bindInteractionShelf() {
     });
   }
 
-  const spotlight = $("[data-spotlight-card]");
+  const spotlight = $("[data-spotlight-button]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   spotlight?.addEventListener("pointermove", (event) => {
+    if (reduceMotion.matches || event.pointerType === "touch") return;
     const bounds = spotlight.getBoundingClientRect();
     spotlight.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
     spotlight.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
+  });
+  spotlight?.addEventListener("pointerleave", () => {
+    spotlight.style.removeProperty("--pointer-x");
+    spotlight.style.removeProperty("--pointer-y");
   });
 
   $$('[data-ripple-button]').forEach((button) => {
@@ -347,10 +377,11 @@ function bindInteractionShelf() {
 function bindThinkingMotion() {
   if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from(".dt-hero > *", { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.07, ease: "power3.out" });
-  ScrollTrigger.batch(".dt-principle-list article, .lab", {
-    start: "top 88%",
-    onEnter: (batch) => gsap.fromTo(batch, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.06, ease: "power3.out", overwrite: true })
+  gsap.from(".dt-hero > *", { y: 12, duration: 0.38, stagger: 0.05, ease: "power3.out", clearProps: "transform" });
+  ScrollTrigger.batch(".dt-principle-list article, .lab-head", {
+    once: true,
+    start: "top 95%",
+    onEnter: (batch) => gsap.from(batch, { y: 12, duration: 0.36, stagger: 0.04, ease: "power3.out", clearProps: "transform" })
   });
 }
 

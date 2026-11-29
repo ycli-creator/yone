@@ -1,48 +1,61 @@
-import { fields, makeField, normalize, propertyDeclaration, typographyProperties } from "./style-editor-fields.js";
+import { fields, labelOf, makeField, normalize, propertyDeclaration, typographyProperties, ui } from "./style-editor-fields.js?v=20261129-practice";
 
 const levels = {
   display: {
     label: "大标题",
-    selector: ".inner-hero h1, .dt-hero h1, .studio-head h1, .cv-name",
+    en: "Display",
+    selector: ".hero-title, .inner-hero h1, .dt-hero h1, .studio-head h1, .cv-name, .ink-intro h1, .practice-hero h1",
     defaults: { "font-family": "cabinet", "font-size": "80px", "font-weight": "800", "line-height": "0.96", "letter-spacing": "-3px" },
     mobileSize: 32
   },
   title: {
     label: "标题",
-    selector: ".section-head h2, .case-notes h2, .highlight-copy > b, .case-gallery figcaption strong, .practice-module-head h3, .dt-section-head h2, .lab-head h3, .dt-principle-list h2, .cv-sec h2, .cv-job h3, .reach h2",
+    en: "Heading",
+    selector: ".section-head h2, .case-notes h2, .work-title-row h3, .lab-body h2, .highlight-copy > b, .case-gallery figcaption strong, .practice-module-head h3, .dt-section-head h2, .lab-head h3, .dt-principle-list h2, .cv-sec h2, .cv-job h3, .reach h2, .portfolio-pages-head h2, .portfolio-extra h2, .ink-wrap h2",
     defaults: { "font-family": "cabinet", "font-size": "36px", "font-weight": "800", "line-height": "1.12", "letter-spacing": "-1px" },
     mobileSize: 22
   },
   body: {
     label: "正文",
-    selector: ".intro-copy p, .case-notes p, .inner-hero .lead, .highlight-copy > span, .practice-module-head > p, .album-description > p, .practice-links p, .motion-note, .dt-lead, .lab-head > p, .cv-main p:not(.kicker), .reach-lead",
+    en: "Body",
+    selector: ".hero-lead, .section-lead, .intro-copy p, .about-bio, .case-notes p, .inner-hero .lead, .work-summary, .lab-body p, .highlight-copy > span, .practice-hero p, .practice-module-head > p, .album-description > p, .practice-links p, .motion-note, .dt-lead, .lab-head > p, .cv-main p:not(.kicker), .reach-lead, .ink-intro p",
     defaults: { "font-family": "satoshi", "font-size": "16px", "font-weight": "400", "line-height": "1.55", "letter-spacing": "0px" }
   },
   support: {
     label: "辅助文字",
-    selector: ".kicker, .clock, .jump > a, .case-meta dt, .case-notes article > span, .board-label > b, .lab-index, .cv-edu time, .cv-job time",
+    en: "Supporting text",
+    selector: ".kicker, .section-kicker, .hero-eyebrow, .clock, .jump > a, .case-meta dt, .case-notes article > span, .board-label > b, .cv-edu time, .cv-job time, .portfolio-sheet-caption",
     defaults: { "font-family": "satoshi", "font-size": "13px", "font-weight": "500", "line-height": "1.4", "letter-spacing": "0px" }
   }
 };
 
 const colors = {
-  paper: { label: "主背景色", value: "#e6e6e2", variable: "--paper" },
-  surface: { label: "辅助底色", value: "#d8d8d2", variable: "--soft" },
-  ink: { label: "主文字色", value: "#101010", variable: "--ink" },
-  muted: { label: "辅助文字色", value: "#5e5e59", variable: "--mute" },
-  accent: { label: "强调色", value: "#ff3d00" }
+  paper: { label: "主背景色", en: "Page color", value: "#e6e6e2", variable: "--paper" },
+  surface: { label: "辅助底色", en: "Surface color", value: "#d8d8d2", variable: "--soft" },
+  ink: { label: "主文字色", en: "Text color", value: "#101010", variable: "--ink" },
+  muted: { label: "辅助文字色", en: "Muted text", value: "#5e5e59", variable: "--mute" },
+  accent: { label: "强调色", en: "Accent", value: "#ff3d00", variable: "--signal" }
+};
+
+const layoutFields = {
+  buttonSize: { label: "按钮高度", en: "Button height", property: "height", value: "44px", min: 36, max: 72, variable: "--yone-button-size" },
+  buttonPadding: { label: "按钮内边距", en: "Button padding", property: "width", value: "16px", min: 8, max: 32, variable: "--yone-button-padding" },
+  gutter: { label: "页面边距", en: "Page margins", property: "width", value: "200px", min: 0, max: 280, variable: "--yone-page-margin" },
+  gap: { label: "组件间距", en: "Component gap", property: "width", value: "24px", min: 0, max: 48, variable: "--yone-component-gap" },
+  radius: { label: "组件圆角", en: "Corner radius", property: "border-radius", value: "18px", min: 0, max: 36, variable: "--yone-corner-radius" }
 };
 
 const bindingKinds = {
-  typography: { label: "文字等级", options: levels, property: "font-family" },
-  text: { label: "文字配色", options: colors, property: "color" },
-  background: { label: "背景配色", options: colors, property: "background-color" }
+  typography: { label: "文字等级", en: "Text role", options: levels, property: "font-family" },
+  text: { label: "文字配色", en: "Text color", options: colors, property: "color" },
+  background: { label: "背景配色", en: "Background", options: colors, property: "background-color" }
 };
 
 export function emptyDesign() {
   return {
     typography: Object.create(null),
     colors: Object.create(null),
+    layout: Object.create(null),
     bindings: Object.create(null)
   };
 }
@@ -55,6 +68,12 @@ function record(value) {
 function paletteColor(value) {
   const clean = normalize("background-color", value);
   return clean?.startsWith("#") ? clean : null;
+}
+
+function layoutValue(field, value) {
+  const clean = normalize(field.property, value);
+  const amount = Number.parseFloat(clean);
+  return clean?.endsWith("px") && amount >= field.min && amount <= field.max ? clean : null;
 }
 
 export function readDesign(input, pages, idPattern) {
@@ -78,6 +97,11 @@ export function readDesign(input, pages, idPattern) {
     const clean = Object.hasOwn(colors, key) && paletteColor(value);
     if (!clean) throw new Error("设计规范含有无效色值");
     design.colors[key] = clean;
+  }
+  for (const [key, value] of Object.entries(input.layout ?? {})) {
+    const clean = Object.hasOwn(layoutFields, key) && layoutValue(layoutFields[key], value);
+    if (!clean) throw new Error("设计规范含有无效布局值");
+    design.layout[key] = clean;
   }
   for (const [page, elements] of Object.entries(input.bindings ?? {})) {
     if (!pages.has(page)) throw new Error("设计规范含有未知页面");
@@ -107,6 +131,7 @@ export function mergeProperties(target, source) {
 export function mergeDesign(target, source) {
   mergeProperties(target.typography, source.typography);
   Object.assign(target.colors, source.colors);
+  Object.assign(target.layout, source.layout);
   for (const [route, bindings] of Object.entries(source.bindings)) {
     mergeProperties(target.bindings[route] ??= Object.create(null), bindings);
   }
@@ -130,14 +155,17 @@ function typographyDeclarations(level, values) {
 export function designRules(design, page) {
   const foundation = [];
   const assignments = [];
-  const rootColors = [];
+  const variables = [];
   for (const [role, value] of Object.entries(design.colors)) {
-    const variable = colors[role].variable;
-    if (variable) rootColors.push(`${variable}:${value}`);
+    variables.push(`${colors[role].variable}:${value}`, `--yone-color-${role}:${value}`);
   }
-  if (rootColors.length) foundation.push(`:root{${rootColors.join(";")}}`);
+  for (const [key, value] of Object.entries(design.layout)) {
+    variables.push(`${layoutFields[key].variable}:${value}`);
+  }
+  if (variables.length) foundation.push(`:root{${variables.join(";")}}`);
   const accent = design.colors.accent;
   if (accent) {
+    foundation.push(`:root{--yone-accent-ink:color-mix(in srgb, ${accent} 68%, black);--yone-accent-tint:color-mix(in srgb, ${accent} 12%, white)}`);
     foundation.push(`:root:is([data-swatch="signal"], :not([data-swatch])){--mark:${accent} !important;--mark-ink:color-mix(in srgb, ${accent} 88%, black) !important}`);
     foundation.push(`.mark-menu [data-swatch="signal"]{--swatch:${accent}}`);
   }
@@ -195,25 +223,26 @@ export function renderBindings(container, targets, properties, design, update) {
   if (!targets.length) return;
 
   const legend = document.createElement("legend");
-  legend.textContent = "绑定规范";
+  legend.textContent = ui("绑定规范", "Design tokens");
   container.append(legend);
   for (const [kind, field] of Object.entries(bindingKinds)) {
     if (!properties.includes(field.property)) continue;
     const row = document.createElement("label");
     row.className = "style-console-binding";
-    row.append(field.label);
+    row.append(labelOf(field));
     const select = document.createElement("select");
     select.dataset.designBinding = kind;
     const inferred = kind === "typography" && inferredLevel(targets[0].element);
+    const automatic = ui("自动", "Auto");
     const defaultLabel = inferred && targets.every(({ element }) => inferredLevel(element) === inferred)
-      ? `自动 · ${levels[inferred].label}` : "自动";
+      ? `${automatic} · ${labelOf(levels[inferred])}` : automatic;
     select.add(new Option(defaultLabel, ""));
-    select.add(new Option("独立样式", "custom"));
-    for (const [key, option] of Object.entries(field.options)) select.add(new Option(option.label, key));
+    select.add(new Option(ui("独立样式", "Custom style"), "custom"));
+    for (const [key, option] of Object.entries(field.options)) select.add(new Option(labelOf(option), key));
     const values = targets.map((target) => bindingsOf(design, target)?.[kind] ?? "");
     const mixed = values.some((value) => value !== values[0]);
     if (mixed) {
-      const different = new Option("多种绑定", "mixed");
+      const different = new Option(ui("多种绑定", "Mixed"), "mixed");
       different.disabled = true;
       select.add(different);
     }
@@ -228,19 +257,25 @@ export function renderDesignPanel(panel, draft, effective, save, report) {
   const selected = panel.querySelector("#style-design-level")?.value ?? "display";
   panel.innerHTML = `
     <fieldset>
-      <legend>文字规范</legend>
-      <label class="style-console-design-select">文字等级 <select id="style-design-level"></select></label>
+      <legend>${ui("布局与组件", "Layout and components")}</legend>
+      <div class="style-console-fields" data-design-layout-fields></div>
+    </fieldset>
+    <fieldset>
+      <legend>${ui("文字规范", "Typography")}</legend>
+      <label class="style-console-design-select">${ui("文字等级", "Text role")} <select id="style-design-level"></select></label>
       <div class="style-console-fields" data-design-type-fields></div>
     </fieldset>
     <fieldset>
-      <legend>色彩规范</legend>
+      <legend>${ui("色彩规范", "Colors")}</legend>
       <div class="style-console-fields" data-design-color-fields></div>
     </fieldset>`;
   const choice = panel.querySelector("#style-design-level");
-  for (const [key, level] of Object.entries(levels)) choice.add(new Option(level.label, key));
+  for (const [key, level] of Object.entries(levels)) choice.add(new Option(labelOf(level), key));
   choice.value = selected;
   const typeFields = panel.querySelector("[data-design-type-fields]");
   const colorFields = panel.querySelector("[data-design-color-fields]");
+  const layout = panel.querySelector("[data-design-layout-fields]");
+  const pageStyles = getComputedStyle(document.body);
 
   function refreshAfterReset(id) {
     renderDesignPanel(panel, draft, effective, save, report);
@@ -250,7 +285,7 @@ export function renderDesignPanel(panel, draft, effective, save, report) {
   function writeType(property, value) {
     const clean = value === "" ? "" : normalize(property, value);
     if (clean === null) {
-      report(`请检查${fields[property].label}的值。`);
+      report(ui(`请检查${labelOf(fields[property])}的值。`, `Enter a valid value for ${labelOf(fields[property]).toLowerCase()}.`));
       return false;
     }
     const key = choice.value;
@@ -275,13 +310,35 @@ export function renderDesignPanel(panel, draft, effective, save, report) {
     )));
   }
 
+  for (const [key, field] of Object.entries(layoutFields)) {
+    layout.append(makeField(
+      field.property, draft.layout[key], effective().layout[key] ?? field.value,
+      (_property, value) => {
+        const clean = value === "" ? "" : layoutValue(field, value);
+        if (clean === null) {
+          report(ui(`${field.label}请输入 ${field.min}–${field.max} px。`, `${field.en} accepts ${field.min}–${field.max} px.`));
+          return false;
+        }
+        if (clean) draft.layout[key] = clean;
+        else delete draft.layout[key];
+        save();
+        return true;
+      },
+      false,
+      { label: labelOf(field), id: `style-design-layout-${key}`, onReset: refreshAfterReset }
+    ));
+  }
+
   for (const [key, color] of Object.entries(colors)) {
+    const variable = key === "paper" ? "--sheet"
+      : key === "surface" ? "--surface-card" : color.variable;
+    const fallback = pageStyles.getPropertyValue(variable).trim() || color.value;
     colorFields.append(makeField(
-      "background-color", draft.colors[key], effective().colors[key] ?? color.value,
+      "background-color", draft.colors[key], effective().colors[key] ?? fallback,
       (_property, value) => {
         const clean = value === "" ? "" : paletteColor(value);
         if (clean === null) {
-          report("请输入六位十六进制色值。");
+          report(ui("请输入六位十六进制色值。", "Enter a six-digit hex color."));
           return false;
         }
         if (clean) draft.colors[key] = clean;
@@ -290,7 +347,7 @@ export function renderDesignPanel(panel, draft, effective, save, report) {
         return true;
       },
       false,
-      { label: color.label, id: `style-design-color-${key}`, onReset: refreshAfterReset }
+      { label: labelOf(color), id: `style-design-color-${key}`, onReset: refreshAfterReset }
     ));
   }
   choice.addEventListener("change", renderType);

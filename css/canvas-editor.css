@@ -1,0 +1,107 @@
+.node-editor {
+  position: absolute;
+  z-index: 3;
+  left: var(--editor-left, 0px);
+  top: var(--editor-top, 0px);
+  width: min(572px, calc(100% - 24px));
+  height: clamp(180px, 25vh, 230px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 15px 11px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 32px #32281a10, 0 2px 5px #32281a0a;
+}
+.node-editor.is-expanded { height: clamp(210px, 38dvh, 370px); }
+.editor-head, .editor-foot, .editor-inputs, .editor-choice, .editor-submit, .input-chip { display: flex; align-items: center; }
+.editor-head, .editor-foot { flex: none; gap: 6px; }
+.editor-foot { border-top: 1px solid #eeeae3; padding-top: 8px; }
+.editor-head .icon-button { width: 32px; height: 32px; }
+.editor-add { background: var(--field); }
+.editor-add .icon { width: 17px; height: 17px; }
+.editor-quiet { color: var(--muted); }
+.editor-quiet .icon { width: 15px; height: 15px; }
+.editor-inputs { flex: 1; min-width: 0; gap: 5px; overflow-x: auto; scrollbar-width: thin; }
+.input-chip {
+  flex: none; gap: 6px; min-height: 29px; max-width: 148px; padding: 0 9px;
+  color: var(--muted); font-size: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+}
+.input-chip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.input-chip .icon { width: 13px; height: 13px; }
+.input-chip:hover, .editor-choice:hover { background: var(--field); color: var(--ink); }
+#node-prompt {
+  display: block; flex: 1; width: 100%; min-height: 0; padding: 3px 2px; border: 0; outline: none; resize: none;
+  background: transparent; color: var(--ink); font-size: 16px; line-height: 1.6;
+}
+#node-prompt::placeholder { color: #777570; }
+.node-editor:focus-within { border-color: var(--focus-halo); }
+.editor-choice {
+  min-width: 0; gap: 6px; min-height: 34px; padding: 0 7px; border-radius: 8px;
+  color: #49443c; font-size: 13px; font-weight: 550;
+}
+.editor-choice span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.editor-choice > .icon { width: 16px; height: 16px; }
+.editor-choice > .icon:last-child { width: 11px; height: 11px; color: var(--muted); }
+#editor-format { flex: none; min-height: 28px; padding: 0 7px; background: var(--field); color: var(--muted); font-size: 11px; letter-spacing: .025em; }
+#editor-format:hover, #editor-format[aria-expanded="true"] { background: #ede9e2; color: var(--ink); }
+#editor-format > .icon:first-child { width: 13px; height: 13px; }
+#editor-model { flex: 0 1 auto; padding: 2px 6px 2px 1px; text-align: left; }
+#editor-model > .icon:first-child { width: 27px; height: 27px; padding: 5px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); }
+#editor-model[aria-expanded="true"], #editor-settings[aria-expanded="true"] { background: var(--field); }
+.model-label { min-width: 0; display: grid; gap: 2px; line-height: 1.1; }
+.model-label small { color: var(--muted); font-size: 10px; font-weight: 500; }
+.model-label strong { overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 600; }
+#editor-settings { color: var(--muted); font-size: 12px; font-weight: 450; }
+.editor-estimate { display: inline-flex; flex: none; align-items: center; gap: 5px; margin-left: auto; color: var(--muted); white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.editor-estimate .icon { width: 16px; height: 16px; color: #9b7049; }
+.editor-submit {
+  gap: 5px; flex: none; justify-content: center; min-height: 34px; margin-left: 3px; padding: 0 12px;
+  border-radius: 20px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 600;
+}
+.editor-submit .icon { width: 15px; height: 15px; }
+.editor-submit:disabled { background: var(--control); color: #8b847c; }
+.editor-submit:not(:disabled):hover { background: #f6dace; }
+.model-price { margin-left: auto; color: var(--muted); white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.model-estimate-note { margin: 5px 2px 0; padding: 8px 7px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.45; }
+.parameter-group { margin: 0 0 4px; padding: 7px; border: 0; }
+.parameter-group legend { padding: 5px 2px 0; color: var(--muted); font-size: 12px; }
+.parameter-options { display: flex; flex-wrap: wrap; gap: 4px; }
+.parameter-options button {
+  min-height: 34px; padding: 0 9px; border-radius: 7px; font-size: 12px;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+  background: color-mix(in srgb, var(--control) 50%, transparent);
+}
+.parameter-options button:where(:hover) { background: color-mix(in srgb, var(--control-hover) 50%, transparent); }
+.parameter-options button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent-soft); box-shadow: inset 0 0 0 1px #cb8e715e; }
+@media (max-width: 650px) {
+  .node-editor {
+    left: 8px; right: 8px; top: auto; bottom: max(calc(8px + var(--keyboard-inset, 0px)), env(safe-area-inset-bottom));
+    width: auto; height: clamp(154px, 25dvh, 212px); padding: 10px 11px; gap: 5px; border-radius: 18px;
+  }
+  .node-editor.is-expanded { height: clamp(180px, 43dvh, 340px); }
+  .workspace.editing-node .canvas-footer { visibility: hidden; }
+  .editor-foot { gap: 4px; padding-top: 5px; }
+  .editor-choice { min-height: 40px; padding: 0 4px; gap: 4px; font-size: 12px; }
+  .editor-submit { min-height: 40px; padding: 0 10px; }
+  .editor-head .icon-button { width: 38px; height: 38px; }
+}
+@media (max-width: 480px) {
+  .editor-head { gap: 3px; }
+  .editor-head .editor-quiet { width: 32px; }
+  .editor-inputs { scrollbar-width: none; }
+  .input-chip { max-width: min(148px, 100%); padding-inline: 6px; }
+  #editor-settings { flex: none; width: 36px; justify-content: center; }
+  #editor-settings span, #editor-settings > .icon:last-child { display: none; }
+  .editor-submit { width: 40px; height: 40px; padding: 0; }
+  .editor-submit span { display: none; }
+}
+@media (max-width: 360px) {
+  #editor-model { gap: 4px; padding-left: 4px; }
+  #editor-model > .icon:first-child { display: none; }
+  .editor-estimate { gap: 3px; font-size: 11px; }
+}
+@media (max-height: 440px) {
+  .node-editor, .node-editor.is-expanded { height: min(150px, 50dvh); }
+}

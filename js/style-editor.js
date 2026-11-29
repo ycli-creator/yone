@@ -1,18 +1,23 @@
-import { fields, makeField, normalize, propertyDeclaration, textProperties } from "./style-editor-fields.js";
+import { fields, labelOf, makeField, normalize, propertyDeclaration, textProperties, ui } from "./style-editor-fields.js?v=20261129-height";
+import { bindTextPanel, createTextPreview } from "./style-editor-text.js?v=20261129-practice";
+import { bindSectionHeight } from "./style-editor-height.js?v=20261129-height";
 import {
   bindingsOf, boundProperties, designRules, emptyDesign, mergeDesign, mergeProperties,
   readDesign, renderBindings, renderDesignPanel, targetSelector
-} from "./style-design-system.js?v=20261124-white";
+} from "./style-design-system.js?v=20261129-screens";
 
 const query = new URL(location.href).searchParams;
-const editing = query.get("edit") === "1";
-const publishedPath = document.querySelector('meta[name="yone-style-config"]')?.content;
+const localEditor = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const publishedPath = document.querySelector('meta[name="yone-style-config"]')?.content
+  ?? new URL("../css/yone-styles.json", import.meta.url).href;
 const draftKey = "yone-style-draft-v1";
 const page = document.body.dataset.page;
 const pages = new Map([
   ["home", { file: "index.html", label: "首页" }],
   ["resume", { file: "resume.html", label: "简历" }],
   ["thinking", { file: "thinking.html", label: "Design Thinking" }],
+  ["practice", { file: "practice.html", label: "交互动效" }],
+  ["ink-library", { file: "ink-library.html", label: "线条漫画库" }],
   ["stills", { file: "stills.html", label: "静帧" }],
   ["video", { file: "video.html", label: "影像" }],
   ["studio", { file: "ae.html", label: "动效工作室" }],
@@ -23,18 +28,21 @@ const skipped = `script, style, template, br, source, track, [data-edit-ignore],
 const idPattern = /^[a-z][a-z0-9_:@/-]{0,319}$/i;
 const textSelector = "h1,h2,h3,h4,h5,h6,p,button,a,span,label,legend,li,small,b,strong,em,figcaption,time";
 const mediaSelector = "img,video,picture,canvas,svg,[data-character]";
+const sectionSelector = "main > section, .dt-experiments > .lab";
 
 if (pages.has(page)) {
-  const enableEditor = (editing || publishedPath) ? initialize() : null;
-  if (editing) {
-    enableEditor();
-  } else {
-    bindEditorShortcut(() => {
-      const url = new URL(location.href);
-      url.searchParams.set("edit", "1");
-      history.replaceState(history.state, "", url);
-      (enableEditor ?? initialize())();
-    });
+  const enableEditor = initialize();
+  if (localEditor) {
+    if (query.get("edit") === "1") {
+      enableEditor(query.get("panel") === "design");
+    } else {
+      bindEditorShortcut(() => {
+        const url = new URL(location.href);
+        url.searchParams.set("edit", "1");
+        history.replaceState(history.state, "", url);
+        enableEditor(false);
+      });
+    }
   }
 }
 
@@ -68,7 +76,7 @@ function bindEditorShortcut(open) {
 }
 
 function emptyConfig() {
-  return { version: 1, pages: Object.create(null), design: emptyDesign() };
+  return { version: 1, pages: Object.create(null), design: emptyDesign(), copy: Object.create(null) };
 }
 
 function isRecord(value) {
@@ -76,13 +84,29 @@ function isRecord(value) {
 }
 
 function readConfig(input) {
-  if (input.length > 256_000) throw new Error("配置文件超过 256 KB");
   const source = JSON.parse(input);
   if (!isRecord(source) || source.version !== 1 || !isRecord(source.pages)) {
     throw new Error("需要有效的 Yone v1 样式配置");
   }
   const config = emptyConfig();
   config.design = readDesign(source.design, pages, idPattern);
+  if (source.copy !== undefined && !isRecord(source.copy)) throw new Error("文字配置格式无效");
+  for (const [route, entries] of Object.entries(source.copy ?? {})) {
+    if (!pages.has(route) || !isRecord(entries)) throw new Error("文字配置含有未知页面");
+    const group = config.copy[route] = Object.create(null);
+    for (const [key, translations] of Object.entries(entries)) {
+      const [id, slot, extra] = key.split("#");
+      if (!idPattern.test(id) || !/^[1-9]\d*$/.test(slot) || extra !== undefined || !isRecord(translations)) {
+        throw new Error("文字配置含有无效位置");
+      }
+      const text = Object.create(null);
+      for (const [lang, value] of Object.entries(translations)) {
+        if (!["en", "zh"].includes(lang) || typeof value !== "string") throw new Error("文字配置含有无效文案");
+        text[lang] = value;
+      }
+      group[key] = text;
+    }
+  }
   for (const [route, elements] of Object.entries(source.pages)) {
     if (!pages.has(route) || !isRecord(elements)) throw new Error("配置含有未知页面");
     config.pages[route] = Object.create(null);
@@ -101,6 +125,9 @@ function readConfig(input) {
 }
 
 function mergeConfig(target, source) {
+  for (const [route, entries] of Object.entries(source.copy)) {
+    mergeProperties(target.copy[route] ??= Object.create(null), entries);
+  }
   for (const [route, elements] of Object.entries(source.pages)) {
     mergeProperties(target.pages[route] ??= Object.create(null), elements);
   }
@@ -143,6 +170,11 @@ function selectorKey(element, root = element.closest("[data-edit-scope]") || doc
   const path = [];
   let node = element;
   while (node && node !== root) {
+    // Moved sections keep the addresses used in existing layout and copy drafts.
+    if (node.dataset.editPath) {
+      path.unshift(node.dataset.editPath);
+      break;
+    }
     const named = node.dataset.editKey || node.id;
     if (named && /^[a-z][a-z0-9_-]*$/i.test(named)) {
       path.unshift(`@${named}`);
@@ -286,6 +318,7 @@ function applicableProperties(element) {
   );
   const media = element.matches(mediaSelector);
   return Object.keys(fields).filter((property) => {
+    if (property === "min-height") return false;
     if (textProperties.has(property)) return hasText;
     if (property === "object-fit") return element.matches("img,video,canvas");
     if (property === "saturation") return media;
@@ -300,10 +333,12 @@ function rulesFor(config) {
     return `${targetSelector(id)}{${declarations.join(";")}}`;
   });
   const { foundation, assignments } = designRules(config.design, page);
-  return [...foundation, ...direct, ...assignments].join("\n");
+  const textLines = "[data-yone-text-lines]{white-space:pre-line;overflow-wrap:anywhere}";
+  return [...foundation, ...direct, ...assignments, textLines].join("\n");
 }
 
 function initialize() {
+  const textPreview = createTextPreview();
   const styles = document.createElement("style");
   styles.dataset.editIgnore = "";
   document.head.append(styles);
@@ -313,12 +348,15 @@ function initialize() {
   let editor;
   let index = new Map();
   let pending = false;
+  let tracking = false;
 
-  function applyStyles(draft = preview) {
+  function applyConfig(draft = preview) {
     preview = draft;
     current = published && preview ? mergeConfig(mergeConfig(emptyConfig(), published), preview)
       : preview ?? published ?? emptyConfig();
-    styles.textContent = rulesFor(current);
+    const rules = rulesFor(current);
+    if (styles.textContent !== rules) styles.textContent = rules;
+    textPreview.apply(index, current.copy[page]);
   }
 
   function scan() {
@@ -330,6 +368,7 @@ function initialize() {
       element.dataset.yoneStyleId = id;
       index.set(id, element);
     }
+    textPreview.apply(index, current.copy[page]);
     editor?.refresh();
   }
 
@@ -342,11 +381,15 @@ function initialize() {
     });
   }
 
-  scan();
-  document.addEventListener("yone:lang", invalidate);
-  new MutationObserver((records) => {
-    if (records.some((record) => !record.target.closest?.("[data-edit-ignore]"))) invalidate();
-  }).observe(document.body, { childList: true, subtree: true });
+  function trackElements() {
+    if (tracking) return;
+    tracking = true;
+    scan();
+    document.addEventListener("yone:lang", invalidate);
+    new MutationObserver((records) => {
+      if (records.some((record) => !record.target.closest?.("[data-edit-ignore]"))) invalidate();
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
   if (publishedPath) {
     fetch(new URL(publishedPath, document.baseURI)).then((response) => {
@@ -354,54 +397,70 @@ function initialize() {
       return response.text();
     }).then((raw) => {
       published = readConfig(raw);
-      applyStyles();
+      if (published.pages[page] || published.design.bindings[page] || published.copy[page]
+        || Object.keys(published.design.typography).length) trackElements();
+      applyConfig();
       editor?.refreshPanel();
     }).catch(() => {});
   }
 
-  return () => {
-    editor = openEditor(applyStyles, () => index, () => current.design);
+  return (showDesign) => {
+    trackElements();
+    editor = openEditor(applyConfig, () => index, () => current.design, textPreview, showDesign);
     editor.refresh();
   };
 }
 
-function openEditor(applyStyles, index, design) {
+function openEditor(applyConfig, index, design, textPreview, showDesign) {
   document.documentElement.setAttribute("data-style-editing", "");
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("../css/style-editor.css?v=20261120-trace", import.meta.url).href;
+  stylesheet.href = new URL("../css/style-editor.css?v=20261129-height", import.meta.url).href;
   document.head.append(stylesheet);
 
   const panel = document.createElement("aside");
   panel.className = "style-console";
   panel.dataset.editIgnore = "";
-  panel.setAttribute("aria-label", "样式编辑台");
+  panel.setAttribute("aria-labelledby", "style-console-title");
   panel.innerHTML = `
     <div class="style-console-head">
-      <h2>样式编辑台</h2>
-      <button type="button" data-action="dock" aria-label="切换面板位置">换边</button>
-      <button type="button" data-action="collapse" aria-expanded="true" aria-controls="style-console-content">收起</button>
-      <button type="button" data-action="exit">退出</button>
+      <h2 id="style-console-title" data-editor-zh="样式编辑台" data-editor-en="Page editor"></h2>
+      <button type="button" data-action="dock" data-editor-zh="换边" data-editor-en="Move"></button>
+      <button type="button" data-action="collapse" aria-expanded="true" aria-controls="style-console-content"></button>
+      <button type="button" data-action="exit" data-editor-zh="退出" data-editor-en="Exit"></button>
     </div>
     <div id="style-console-content">
-      <div class="style-console-tabs" role="group" aria-label="编辑面板">
-        <button type="button" data-action="elements" aria-pressed="true">元素</button>
-        <button type="button" data-action="design" aria-pressed="false">设计规范</button>
+      <div class="style-console-tabs">
+        <button type="button" data-action="elements" aria-pressed="true" data-editor-zh="文字与元素" data-editor-en="Text and elements"></button>
+        <button type="button" data-action="design" aria-pressed="false" data-editor-zh="全局样式" data-editor-en="Global styles"></button>
       </div>
       <div class="style-console-elements">
-        <div class="style-console-modes" role="group" aria-label="编辑模式">
-          <button type="button" data-action="pick" aria-pressed="true">点选</button>
-          <button type="button" data-action="browse" aria-pressed="false">浏览</button>
+        <div class="style-console-modes">
+          <button type="button" data-action="pick" aria-pressed="true" data-editor-zh="点选" data-editor-en="Pick"></button>
+          <button type="button" data-action="browse" aria-pressed="false" data-editor-zh="浏览" data-editor-en="Browse"></button>
         </div>
-        <label class="style-console-select">页面元素 <select aria-label="页面元素"></select></label>
+        <label class="style-console-select">
+          <span data-editor-zh="页面元素" data-editor-en="Page element"></span>
+          <select></select>
+        </label>
         <div class="style-console-identity">
-          <strong>点选页面元素</strong>
-          <button type="button" data-action="parent" hidden>选父级</button>
+          <strong></strong>
+          <button type="button" data-action="parent" data-editor-zh="选父级" data-editor-en="Select parent" hidden></button>
         </div>
+        <fieldset class="style-console-height" hidden>
+          <legend data-editor-zh="版块高度" data-editor-en="Section height"></legend>
+          <div data-height-field></div>
+          <p data-editor-zh="拖动页面上的 ↕ 手柄。dvh 随屏幕高度缩放，内容较多时会撑开版块。" data-editor-en="Drag the ↕ handle. dvh scales with the screen height. Content can grow past the minimum."></p>
+        </fieldset>
+        <fieldset class="style-console-copy" hidden>
+          <legend></legend>
+          <div class="style-copy-fields"></div>
+          <button type="button" data-editor-zh="恢复原文" data-editor-en="Reset text"></button>
+        </fieldset>
         <div class="style-console-scope" hidden>
-          <div class="style-console-scope-actions" role="group" aria-label="编辑范围">
-            <button type="button" data-action="single" aria-pressed="true">当前元素</button>
-            <button type="button" data-action="similar" aria-pressed="false">同类元素</button>
+          <div class="style-console-scope-actions">
+            <button type="button" data-action="single" aria-pressed="true" data-editor-zh="当前元素" data-editor-en="This element"></button>
+            <button type="button" data-action="similar" aria-pressed="false"></button>
           </div>
           <p class="style-console-scope-note" aria-live="polite" hidden></p>
         </div>
@@ -410,12 +469,12 @@ function openEditor(applyStyles, index, design) {
       </div>
       <div class="style-console-design" hidden></div>
       <div class="style-console-actions">
-        <button type="button" data-action="element-reset" disabled>恢复元素</button>
-        <button type="button" data-action="import">导入</button>
-        <button type="button" data-action="export">导出</button>
+        <button type="button" data-action="element-reset" disabled></button>
+        <button type="button" data-action="import" data-editor-zh="导入" data-editor-en="Import"></button>
+        <button type="button" data-action="export" data-editor-zh="导出" data-editor-en="Export"></button>
         <input type="file" accept=".json,application/json" hidden />
       </div>
-      <p class="style-console-status" role="status">草稿保存在此浏览器。</p>
+      <p class="style-console-status" role="status"></p>
     </div>`;
   const outlines = document.createElement("div");
   outlines.dataset.editIgnore = "";
@@ -435,7 +494,7 @@ function openEditor(applyStyles, index, design) {
   const propertyList = panel.querySelector(".style-console-fields");
   const fileInput = panel.querySelector('input[type="file"]');
   const cases = projectCases();
-  const draft = readDraft();
+  let draft = readDraft();
   let pageSources;
   let picking = true;
   let editingDesign = false;
@@ -446,7 +505,49 @@ function openEditor(applyStyles, index, design) {
   let hover;
   let outlineFrame;
   let refreshTimer;
-  applyStyles(draft);
+  const showText = bindTextPanel(panel.querySelector(".style-console-copy"), changeText);
+  const sectionHeight = bindSectionHeight(panel, panel.querySelector(".style-console-height"), (element, value) => {
+    const id = element.dataset.yoneStyleId;
+    writeStyle(page, id, "min-height", value);
+    button("element-reset").disabled = !activeTargets().some(hasEdits);
+    save();
+  });
+  applyConfig(draft);
+  translatePanel();
+  document.addEventListener("yone:lang", () => {
+    translatePanel();
+    refreshPanel();
+  });
+
+  function translatePanel() {
+    for (const item of panel.querySelectorAll("[data-editor-zh]")) {
+      item.textContent = ui(item.dataset.editorZh, item.dataset.editorEn);
+    }
+    button("dock").setAttribute("aria-label", ui("切换面板位置", "Move editor to the opposite edge"));
+    status.textContent = ui("草稿保存在此浏览器。", "Drafts are saved in this browser.");
+    syncCollapse();
+  }
+
+  function refreshText() {
+    showText(editingSimilar ? [] : textPreview.parts(selected), draft.copy[page]);
+    const label = selected ? nameOf(selected) : ui("点选想改的文字或元素", "Pick the text or element you want to edit");
+    if (title.textContent !== label) title.textContent = label;
+  }
+
+  function changeText(keys, lang, value) {
+    const entries = draft.copy[page] ??= Object.create(null);
+    for (const key of keys) {
+      if (value !== undefined) {
+        (entries[key] ??= Object.create(null))[lang] = value;
+      } else if (entries[key]) {
+        delete entries[key][lang];
+        if (!Object.keys(entries[key]).length) delete entries[key];
+      }
+    }
+    save(value === undefined ? ui("已恢复当前语言的原文。", "Original text restored.") : ui("文字草稿已保存。", "Text draft saved."));
+    refreshText();
+    if (chooser.selectedOptions[0]) chooser.selectedOptions[0].textContent = title.textContent;
+  }
 
   function setMode(next) {
     picking = next;
@@ -455,16 +556,17 @@ function openEditor(applyStyles, index, design) {
     button("browse").setAttribute("aria-pressed", String(!next));
     document.dispatchEvent(new CustomEvent("yone:style-mode", { detail: { picking: next } }));
     hover = undefined;
+    syncSectionHeight();
     scheduleOutline();
   }
 
-  function save(message = "本地草稿已保存。") {
-    applyStyles(draft);
+  function save(message = ui("本地草稿已保存。", "Draft saved in this browser.")) {
+    applyConfig(draft);
     try {
       localStorage.setItem(draftKey, JSON.stringify(draft));
       status.textContent = message;
     } catch {
-      status.textContent = "浏览器暂时无法保存，导出可保留本次改动。";
+      status.textContent = ui("浏览器暂时无法保存，导出可保留本次改动。", "Browser storage is unavailable. Export to keep your changes.");
     }
     if (refreshTimer) clearTimeout(refreshTimer);
     refreshTimer = setTimeout(() => window.ScrollTrigger?.refresh(), 180);
@@ -475,6 +577,7 @@ function openEditor(applyStyles, index, design) {
     if (outlineFrame) return;
     outlineFrame = requestAnimationFrame(() => {
       outlineFrame = undefined;
+      sectionHeight.layout();
       let boxes = [];
       if (picking && !body.hidden) {
         const targets = editingSimilar ? related.filter(mountedTarget).map(({ element }) => element).filter(visible)
@@ -511,6 +614,23 @@ function openEditor(applyStyles, index, design) {
     return draft.pages[target.page]?.[target.id];
   }
 
+  function writeStyle(route, id, property, value) {
+    const group = draft.pages[route];
+    if (value) {
+      const entries = group ?? (draft.pages[route] = Object.create(null));
+      (entries[id] ??= Object.create(null))[property] = value;
+    } else if (group?.[id]) {
+      delete group[id][property];
+      if (!Object.keys(group[id]).length) delete group[id];
+    }
+  }
+
+  function syncSectionHeight() {
+    const section = picking && !body.hidden ? selected?.closest(sectionSelector) : undefined;
+    const id = section?.dataset.yoneStyleId;
+    sectionHeight.show(id ? section : undefined, draft.pages[page]?.[id]?.["min-height"]);
+  }
+
   function hasEdits(target) {
     return Boolean(stylesOf(target) || bindingsOf(draft.design, target));
   }
@@ -518,7 +638,7 @@ function openEditor(applyStyles, index, design) {
   function refreshPanel() {
     if (editingDesign) {
       renderDesignPanel(designPanel, draft.design, design,
-        () => save("设计规范已保存到草稿。"), (message) => { status.textContent = message; });
+        () => save(), (message) => { status.textContent = message; });
     } else {
       renderFields();
     }
@@ -533,6 +653,11 @@ function openEditor(applyStyles, index, design) {
     button("element-reset").hidden = showDesign;
     setMode(!showDesign);
     refreshPanel();
+  }
+
+  function syncCollapse() {
+    button("collapse").textContent = body.hidden ? ui("展开", "Expand") : ui("收起", "Collapse");
+    button("collapse").setAttribute("aria-expanded", String(!body.hidden));
   }
 
   function setScope(similar) {
@@ -568,24 +693,26 @@ function openEditor(applyStyles, index, design) {
     const similar = button("similar");
     similar.setAttribute("aria-pressed", String(editingSimilar));
     similar.disabled = Boolean(waiting) || related.length < 2;
-    similar.textContent = related.length > 1 && !waiting ? `同类元素（${related.length}）` : "同类元素";
+    const similarLabel = ui("同类元素", "Matching elements");
+    similar.textContent = related.length > 1 && !waiting ? `${similarLabel} (${related.length})` : similarLabel;
     const notes = [];
-    if (waiting) notes.push("正在查找其他页面…");
-    if (labels.length > 1) notes.push(`同类范围 ${labels.join("、")}`);
-    if (incomplete) notes.push("部分页面暂时无法读取");
-    scopeNote.textContent = notes.join("。 ");
+    if (waiting) notes.push(ui("正在查找其他页面。", "Looking for matches on other pages."));
+    if (labels.length > 1) notes.push(ui(`范围包括 ${labels.join("、")}。`, `Matches on ${labels.join(", ")}.`));
+    if (incomplete) notes.push(ui("部分页面暂时无法读取。", "Some pages are currently unavailable."));
+    scopeNote.textContent = notes.join(" ");
     scopeNote.hidden = notes.length === 0;
   }
 
   function renderFields() {
     propertyList.replaceChildren();
-    title.textContent = selected ? nameOf(selected) : "点选页面元素";
+    syncSectionHeight();
+    refreshText();
     button("parent").hidden = !selected || selected === document.body;
     renderScope();
 
     const targets = activeTargets();
     const reset = button("element-reset");
-    reset.textContent = editingSimilar ? "恢复同类" : "恢复元素";
+    reset.textContent = editingSimilar ? ui("恢复同类样式", "Reset matching styles") : ui("恢复样式", "Reset styles");
     reset.disabled = !targets.some(hasEdits);
     const supported = targets.map(({ element }) => applicableProperties(element));
     const shared = (supported[0] ?? []).filter((key) => supported.every((props) => props.includes(key)));
@@ -617,7 +744,7 @@ function openEditor(applyStyles, index, design) {
           if (!Object.keys(binding).length) delete draft.design.bindings[target.page][target.id];
         }
       }
-      save("规范绑定已保存到草稿。");
+      save();
       renderFields();
       bindingPanel.querySelector(`[data-design-binding="${kind}"]`)?.focus({ preventScroll: true });
     }
@@ -625,22 +752,15 @@ function openEditor(applyStyles, index, design) {
     function update(property, value) {
       const clean = value === "" ? "" : normalize(property, value);
       if (clean === null) {
-        status.textContent = `请检查${fields[property].label}的值。`;
+        const label = labelOf(fields[property]);
+        status.textContent = ui(`请检查${label}的值。`, `Enter a valid value for ${label.toLowerCase()}.`);
         return false;
       }
       for (const { page: route, id } of targets) {
-        if (clean) {
-          const group = draft.pages[route] ??= Object.create(null);
-          (group[id] ??= Object.create(null))[property] = clean;
-        } else {
-          const group = draft.pages[route];
-          if (!group?.[id]) continue;
-          delete group[id][property];
-          if (!Object.keys(group[id]).length) delete group[id];
-        }
+        writeStyle(route, id, property, clean);
       }
       reset.disabled = !targets.some(hasEdits);
-      save(editingSimilar ? `已保存 ${targets.length} 个元素的草稿。` : undefined);
+      save(editingSimilar ? ui(`已保存 ${targets.length} 个元素的草稿。`, `Saved changes to ${targets.length} elements.`) : undefined);
       return true;
     }
   }
@@ -649,7 +769,8 @@ function openEditor(applyStyles, index, design) {
     const current = index().get(selectedId);
     if (selectedId && current !== selected) pick(current, true);
     else if (selected && refreshRelated()) renderFields();
-    const blank = new Option("点选元素或从列表选择", "");
+    else if (selected) refreshText();
+    const blank = new Option(ui("点选元素或从列表选择", "Pick on the page or choose here"), "");
     chooser.replaceChildren(blank);
     for (const [id, element] of index()) {
       if (!visible(element)) continue;
@@ -661,17 +782,19 @@ function openEditor(applyStyles, index, design) {
 
   function preserveEditorLink(event) {
     const link = event.target.closest?.("a[href]");
-    if (!link || link.hasAttribute("download") || link.target === "_blank") return;
+    if (!link || link.matches("[download], [data-style-preview]") || link.target === "_blank") return;
     const href = link.getAttribute("href");
     if (href.startsWith("#")) return;
     const url = new URL(href, location.href);
-    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+    const file = url.pathname.slice(url.pathname.lastIndexOf("/") + 1) || "index.html";
+    if (url.origin !== location.origin || ![...pages.values()].some((entry) => entry.file === file)) return;
     url.searchParams.set("edit", "1");
     link.href = url.href;
   }
 
   window.addEventListener("click", (event) => {
     if (!(event.target instanceof Element) || event.target.closest("[data-edit-ignore]")) return;
+    if (event.target.closest("button[data-lang], button[data-language]")) return;
     if (!picking || body.hidden) {
       preserveEditorLink(event);
       return;
@@ -681,6 +804,7 @@ function openEditor(applyStyles, index, design) {
     event.preventDefault();
     event.stopImmediatePropagation();
     pick(element);
+    if (event.detail === 2) panel.querySelector(".style-console-copy:not([hidden]) textarea")?.focus();
   }, true);
 
   window.addEventListener("pointermove", (event) => {
@@ -708,16 +832,20 @@ function openEditor(applyStyles, index, design) {
   button("single").addEventListener("click", () => setScope(false));
   button("similar").addEventListener("click", () => setScope(true));
   button("parent").addEventListener("click", () => pick(nearestEditable(selected?.parentElement)));
-  button("dock").addEventListener("click", () => panel.toggleAttribute("data-dock-opposite"));
+  button("dock").addEventListener("click", () => {
+    panel.toggleAttribute("data-dock-opposite");
+    scheduleOutline();
+  });
   button("collapse").addEventListener("click", () => {
     body.hidden = !body.hidden;
-    button("collapse").textContent = body.hidden ? "展开" : "收起";
-    button("collapse").setAttribute("aria-expanded", String(!body.hidden));
-    setMode(!body.hidden && picking);
+    syncCollapse();
+    syncSectionHeight();
+    scheduleOutline();
   });
   button("exit").addEventListener("click", () => {
     const url = new URL(location.href);
     url.searchParams.delete("edit");
+    url.searchParams.delete("panel");
     location.assign(url.href);
   });
   button("element-reset").addEventListener("click", () => {
@@ -736,7 +864,7 @@ function openEditor(applyStyles, index, design) {
     link.download = "yone-style-draft-v1.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = "已导出本地草稿。";
+    status.textContent = ui("已导出本地草稿。", "Draft exported.");
   });
   button("import").addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", async () => {
@@ -744,14 +872,21 @@ function openEditor(applyStyles, index, design) {
     fileInput.value = "";
     if (!file) return;
     try {
-      if (file.size > 256_000) throw new Error("配置文件超过 256 KB");
+      if (file.size > 16 * 1024 * 1024) throw new Error(ui("配置文件超过 16 MB", "The file exceeds 16 MB."));
       const config = readConfig(await file.text());
       mergeConfig(draft, config);
-      save("已导入草稿并覆盖文件内同名样式。");
+      save(ui("已导入草稿。", "Draft imported."));
       refreshPanel();
     } catch (error) {
-      status.textContent = `导入失败：${error.message}`;
+      status.textContent = ui(`导入失败：${error.message}`, `Could not import the draft. ${error.message}`);
     }
+  });
+
+  window.addEventListener("storage", event => {
+    if (event.key !== draftKey && event.key !== null) return;
+    draft = readDraft();
+    applyConfig(draft);
+    refreshPanel();
   });
 
   loadPageSources().then((sources) => {
@@ -761,6 +896,6 @@ function openEditor(applyStyles, index, design) {
       renderScope();
     }
   });
-  setMode(true);
+  setTab(showDesign);
   return { refresh, refreshPanel };
 }

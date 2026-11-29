@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="img/ink-library/pig-sniff.svg" type="image/svg+xml">
+  <title>Infinite Canvas · Yone</title>
+  <link rel="stylesheet" href="css/workflow-canvas.css?v=20261129-ports">
+  <link rel="stylesheet" href="css/canvas-editor.css?v=20261128k">
+  <script type="importmap">
+    {
+      "imports": {
+        "./js/canvas/assistant-demo.js": "./js/canvas/assistant-demo.js?v=20261128h",
+        "./js/canvas/board.js": "./js/canvas/board.js?v=20261129-icons",
+        "./js/canvas/copy.js": "./js/canvas/copy.js?v=20261129-screens",
+        "./js/canvas/gestures.js": "./js/canvas/gestures.js?v=20261128b",
+        "./js/canvas/menus.js": "./js/canvas/menus.js?v=20261128h",
+        "./js/canvas/model.js": "./js/canvas/model.js?v=20261128b",
+        "./js/canvas/node-editor.js": "./js/canvas/node-editor.js?v=20261128f",
+        "./js/canvas/node-media.js": "./js/canvas/node-media.js?v=20261128h"
+      }
+    }
+  </script>
+  <script type="module" src="js/canvas/app.js?v=20261129-icons"></script>
+</head>
+<body>
+  <main class="studio" id="studio">
+    <section class="workspace" data-region="workspace">
+      <h1 class="sr-only" data-label="page">Infinite Canvas</h1>
+      <div id="stage" tabindex="0" data-region="board" aria-describedby="board-instruction" aria-keyshortcuts="T I V">
+        <span id="board-instruction" class="sr-only" data-label="boardHelp"></span>
+        <div class="world" id="world">
+          <div id="selection-hull" aria-hidden="true" hidden></div>
+          <svg class="wires" id="wires" width="1" height="1" aria-label="Connections">
+            <defs>
+              <radialGradient id="wire-current-gradient" fx="75%" fy="50%">
+                <stop stop-color="#cb794e"/>
+                <stop offset=".35" stop-color="#d99266" stop-opacity=".85"/>
+                <stop offset=".72" stop-color="#e4ad87" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#e4ad87" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g id="edge-list"></g>
+            <path id="wire-preview" class="wire-preview" hidden></path>
+          </svg>
+          <div id="nodes"></div>
+        </div>
+        <div id="selection-box" aria-hidden="true" hidden></div>
+      </div>
+
+      <form class="node-editor" id="node-editor" role="dialog" data-region="nodeEditor" hidden>
+        <div class="editor-head">
+          <button class="icon-button editor-add" type="button" id="editor-add" data-tip="addInput" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-plus"></use></svg></button>
+          <div class="editor-inputs" id="editor-inputs" role="group" data-region="inputSources"></div>
+          <button type="button" class="editor-choice" id="editor-format" aria-haspopup="dialog"></button>
+          <button class="icon-button editor-quiet" type="button" data-action="node-options" data-tip="nodeOptions" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-more"></use></svg></button>
+          <button class="icon-button editor-quiet" type="button" id="editor-expand" data-tip="expandInput" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-expand"></use></svg></button>
+          <button class="icon-button editor-quiet" type="button" id="editor-close" data-tip="closeEditor"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-close"></use></svg></button>
+        </div>
+        <textarea id="node-prompt" rows="3" spellcheck="true"></textarea>
+        <div class="editor-foot">
+          <button type="button" class="editor-choice" id="editor-model" aria-haspopup="dialog" aria-controls="popover" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#yone-canvas-cube"></use></svg>
+            <span class="model-label"><small data-label="model">Model</small><strong id="editor-model-name"></strong></span>
+            <svg class="icon" aria-hidden="true"><use href="#yone-canvas-down"></use></svg>
+          </button>
+          <button type="button" class="editor-choice" id="editor-settings" aria-haspopup="dialog"></button>
+          <span class="editor-estimate">
+            <svg class="icon" aria-hidden="true"><use href="#yone-canvas-credits"></use></svg>
+            <output id="editor-credits" aria-live="polite" aria-atomic="true"></output>
+          </span>
+          <button type="submit" class="editor-submit" data-tip="makeOutput" aria-describedby="editor-credits"><span data-label="outputVerb">Output</span><svg class="icon" aria-hidden="true"><use href="#yone-canvas-up"></use></svg></button>
+        </div>
+      </form>
+
+      <div class="project-bar float-bar">
+        <a class="home-mark" href="index.html#canvas-test" data-tip="backHome" aria-label="Back to the canvas section"><span lang="en">Yone</span></a>
+        <button type="button" class="project-button" data-action="project" aria-haspopup="dialog" aria-controls="popover" aria-expanded="false">
+          <span id="project-title">New Project</span><svg class="icon" aria-hidden="true"><use href="#yone-canvas-down"></use></svg>
+        </button>
+      </div>
+      <button type="button" class="assistant-tab icon-button float-bar" data-action="assistant-open" data-tip="openPanel" aria-label="Open assistant" aria-controls="assistant" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="#yone-canvas-panel"></use></svg></button>
+
+      <div class="welcome" id="welcome">
+        <button type="button" data-action="add" class="welcome-add"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-click"></use></svg><span data-label="addNode">Add a node</span></button>
+        <div class="starter-cards" id="starter-cards"></div>
+        <button class="welcome-import" type="button" data-action="import"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-import"></use></svg><strong data-label="importAssets">Import files</strong><span data-label="dropHint">or drop images, videos or TXT here</span></button>
+      </div>
+      <div class="drop-guide" id="drop-guide" hidden aria-hidden="true"><div><svg class="icon"><use href="#yone-canvas-import"></use></svg><strong data-label="dropNow"></strong></div></div>
+
+      <div id="selection-tools" class="float-bar" role="group" data-region="selectionTools" hidden>
+        <button type="button" class="arrange-button" data-action="arrange" data-tip="arrange" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-arrange"></use></svg><span data-label="arrangeShort"></span><svg class="icon" aria-hidden="true"><use href="#yone-canvas-down"></use></svg></button>
+        <button type="button" class="icon-button" data-action="fit-selected" data-tip="fitSelected"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-fit"></use></svg></button>
+      </div>
+      <div class="canvas-footer" id="canvas-footer">
+        <nav class="tool-rail float-bar" data-region="tools">
+          <button type="button" class="icon-button" aria-keyshortcuts="N" aria-haspopup="dialog" aria-expanded="false" data-action="add" data-tip="addNode" aria-label="addNode"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-plus"></use></svg></button>
+          <button type="button" class="icon-button" aria-keyshortcuts="S" data-action="select" data-tip="selectTool" aria-label="selectTool" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-pointer"></use></svg></button>
+          <button type="button" class="icon-button" aria-keyshortcuts="H" data-action="hand" data-tip="handTool" aria-label="handTool" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-hand"></use></svg></button>
+          <button type="button" class="icon-button " data-action="outline" data-tip="outline" aria-label="outline"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-layers"></use></svg></button>
+          <span class="rail-rule" aria-hidden="true"></span>
+          <button type="button" class="icon-button " data-action="undo" data-tip="undo" aria-label="undo" disabled><svg class="icon" aria-hidden="true"><use href="#yone-canvas-undo"></use></svg></button>
+          <button type="button" class="icon-button " data-action="redo" data-tip="redo" aria-label="redo" disabled><svg class="icon" aria-hidden="true"><use href="#yone-canvas-redo"></use></svg></button>
+          <button type="button" class="icon-button " data-action="help" data-tip="help" aria-label="help"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-help"></use></svg></button>
+        </nav>
+        <div class="zoom-bar float-bar" role="group" data-region="viewTools">
+          <svg id="minimap" class="float-bar" tabindex="0" role="group" data-region="minimap" aria-describedby="map-help" hidden>
+            <g class="map-nodes" aria-hidden="true"></g>
+            <rect class="map-viewport" aria-hidden="true"></rect>
+          </svg>
+          <span class="sr-only" id="map-help" data-label="mapHelp"></span>
+          <button type="button" class="icon-button " data-action="fit" data-tip="fit" aria-label="fit"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-fit"></use></svg></button>
+          <button type="button" class="icon-button" data-action="minimap" data-tip="minimap" aria-controls="minimap" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-map"></use></svg></button>
+          <button type="button" class="icon-button " data-action="grid" data-tip="grid" aria-label="grid" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-grid"></use></svg></button>
+          <button type="button" class="icon-button " data-action="snap" data-tip="snap" aria-label="snap" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-magnet"></use></svg></button>
+          <span class="bar-rule"></span>
+          <button type="button" class="icon-button " data-action="zoom-out" data-tip="zoomOut" aria-label="zoomOut"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-minus"></use></svg></button>
+          <button type="button" class="zoom-value" data-action="zoom-menu" data-tip="zoomMenu" aria-haspopup="dialog" aria-expanded="false">73%</button>
+          <button type="button" class="icon-button " data-action="zoom-in" data-tip="zoomIn" aria-label="zoomIn"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-plus"></use></svg></button>
+        </div>
+        <div class="selection-bar float-bar" id="edge-tools" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#yone-canvas-link"></use></svg><span data-label="connection"></span>
+          <button type="button" class="icon-button " data-action="remove" data-tip="removeLink" aria-label="removeLink"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-trash"></use></svg></button>
+        </div>
+        <span class="graph-count" id="graph-count" hidden></span>
+      </div>
+    </section>
+
+    <button type="button" class="panel-scrim" data-action="assistant-close" aria-hidden="true" tabindex="-1" hidden></button>
+    <aside class="assistant-panel" id="assistant" data-region="assistant">
+      <header class="panel-head">
+        <div class="assistant-heading">
+          <button type="button" class="icon-button" data-action="assistant-close" data-tip="closePanel" aria-label="Close assistant" aria-controls="assistant" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-panel"></use></svg></button>
+          <h2 data-label="assistantTitle">Canvas assistant</h2>
+        </div>
+        <button type="button" class="icon-button" data-action="assistant-expand" data-tip="expandPanel" aria-label="Resize assistant" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-expand"></use></svg></button>
+      </header>
+      <div class="panel-scroll">
+        <div id="assistant-welcome">
+          <img class="studio-pig" src="img/ink-library/pig-sniff.svg" alt="" width="116" height="76">
+          <div class="suggestions">
+            <button type="button" data-demo="1"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-note"></use></svg><span data-label="demoSketch"></span><svg class="icon" aria-hidden="true"><use href="#yone-canvas-right"></use></svg></button>
+            <button type="button" data-demo="2"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-image"></use></svg><span data-label="demoFlat"></span><svg class="icon" aria-hidden="true"><use href="#yone-canvas-right"></use></svg></button>
+            <button type="button" data-demo="3"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-cube"></use></svg><span data-label="demoClay"></span><svg class="icon" aria-hidden="true"><use href="#yone-canvas-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="assistant-chat" id="assistant-chat" role="log" tabindex="-1" data-region="demoConversation" aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+      <div class="compose-wrap">
+        <form class="composer" id="composer">
+          <div class="compose-head">
+            <button type="button" class="icon-button compose-add" data-action="demo-presets" data-tip="demoPresets" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-plus"></use></svg></button>
+            <button type="button" class="icon-button " data-action="compose-expand" data-tip="expandInput" aria-label="expandInput"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-expand"></use></svg></button>
+          </div>
+          <textarea id="idea" rows="2" data-placeholder="demoPlaceholder" data-region="demoMessage"></textarea>
+          <div class="compose-foot">
+            <span class="demo-mode"><svg class="icon" aria-hidden="true"><use href="#yone-canvas-spark"></use></svg><span data-label="demoMode"></span></span>
+            <button type="submit" class="send-button" data-tip="sendMessage" disabled><svg class="icon" aria-hidden="true"><use href="#yone-canvas-up"></use></svg></button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+  <div class="popover" id="popover" hidden></div>
+  <input type="file" id="file-input" multiple hidden>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" id="notice"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore style="position:absolute">
+    <!-- Canvas icons from img/icons/canvas-tools.svg. -->
+    <symbol id="yone-canvas-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="yone-canvas-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g></symbol>
+    <symbol id="yone-canvas-sliders" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="yone-canvas-files" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1"/><path d="M3 9.5h18l-1.4 9a2 2 0 0 1-2 1.5H6.3a2 2 0 0 1-2-1.5L3 9.5Z"/></symbol>
+    <symbol id="yone-canvas-import" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="yone-canvas-export" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></symbol>
+    <symbol id="yone-canvas-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19.5 6"/></symbol>
+    <symbol id="yone-canvas-warning" viewBox="0 0 24 24"><path d="m10.4 4.4-8 13.7A1.9 1.9 0 0 0 4 21h16a1.9 1.9 0 0 0 1.6-2.9l-8-13.7a1.85 1.85 0 0 0-3.2 0Z"/><path d="M12 9v5m0 3.5v.1"/></symbol>
+    <symbol id="yone-canvas-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="yone-canvas-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="yone-canvas-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="yone-canvas-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="yone-canvas-back" viewBox="0 0 24 24"><path d="M20 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="yone-canvas-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="yone-canvas-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="yone-canvas-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-1-5-6 6M10 20H4v-6m1 5 6-6"/></symbol>
+    <symbol id="yone-canvas-pointer" viewBox="0 0 24 24"><path d="m5 3 15 10-7 1.5L9.5 21 5 3Z"/></symbol>
+    <symbol id="yone-canvas-click" viewBox="0 0 24 24"><path d="m9 9 12 5-5.6 1.5L13 21 9 9Z M4 4l2 2 M9 1v3 M1 10h3 M14 3l-1.4 2.3"/></symbol>
+    <symbol id="yone-canvas-hand" viewBox="0 0 24 24"><path d="M7.7 13.4V6.6a1.45 1.45 0 0 1 2.9 0V12 4.6a1.45 1.45 0 0 1 2.9 0V12 5.7a1.45 1.45 0 0 1 2.9 0v6.6-4.2a1.45 1.45 0 0 1 2.9 0v6.5c0 4-2.5 6.4-6.1 6.4h-.5c-2.2 0-3.8-1-5.1-2.7l-4.1-5.6a1.55 1.55 0 0 1 2.3-2l1.9 2.7Z"/></symbol>
+    <symbol id="yone-canvas-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="yone-canvas-templates" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M4 9h16M10 9v11"/></symbol>
+    <symbol id="yone-canvas-undo" viewBox="0 0 24 24"><path d="m8.5 4-5 5 5 5M4 9h9c4.5 0 7 2.2 7 5.5S17.4 20 14 20"/></symbol>
+    <symbol id="yone-canvas-redo" viewBox="0 0 24 24"><path d="m15.5 4 5 5-5 5M20 9h-9c-4.5 0-7 2.2-7 5.5S6.6 20 10 20"/></symbol>
+    <symbol id="yone-canvas-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 .4c0 1.9-3 2.3-3 4.3M12 17h.01"/></symbol>
+    <symbol id="yone-canvas-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="8" height="8" rx="1.4"/></symbol>
+    <symbol id="yone-canvas-grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></g></symbol>
+    <symbol id="yone-canvas-magnet" viewBox="0 0 24 24"><path d="m14 4 5 5a6.35 6.35 0 0 1-9 9l-5-5 3-3 5 5a2.1 2.1 0 0 0 3-3l-5-5 3-3ZM7.5 15.5l3-3m3-3 3-3"/></symbol>
+    <symbol id="yone-canvas-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14.5 4v16"/></symbol>
+    <symbol id="yone-canvas-play" viewBox="0 0 24 24"><path d="m7 4.5 12 7.5-12 7.5v-15Z"/></symbol>
+    <symbol id="yone-canvas-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="yone-canvas-text" viewBox="0 0 24 24"><path d="M4.5 7V4.5h15V7M12 5v14.5M8.5 19.5h7"/></symbol>
+    <symbol id="yone-canvas-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.3"/><path d="m4 17 5-5 3.5 3.5 3.5-5 4.5 5.5"/></symbol>
+    <symbol id="yone-canvas-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="yone-canvas-spark" viewBox="0 0 24 24"><path d="M13 3c.8 4.9 3.2 7.2 8 8-4.8.8-7.2 3.1-8 8-.8-4.9-3.2-7.2-8-8 4.8-.8 7.2-3.1 8-8Z" fill="currentColor" stroke="none"/><path d="M4.5 2.5v4m-2-2h4"/></symbol>
+    <symbol id="yone-canvas-note" viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M10 14l1-4 7-7 3 3-7 7-4 1Z"/></symbol>
+    <symbol id="yone-canvas-cube" viewBox="0 0 24 24"><path d="m12 2.8 8.4 4.8v9L12 21.4l-8.4-4.8v-9L12 2.8ZM4 8l8 4.6L20 8m-8 4.6v8.5"/></symbol>
+    <symbol id="yone-canvas-credits" viewBox="0 0 24 24"><ellipse cx="10" cy="7" rx="7" ry="3.5"/><path d="M3 7v4c0 2 3.1 3.5 7 3.5s7-1.5 7-3.5V7M3 11v4c0 2 3.1 3.5 7 3.5 1.1 0 2.2-.1 3.1-.4M20.5 10.5v6c0 2-3.1 3.5-7 3.5"/></symbol>
+    <symbol id="yone-canvas-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="yone-canvas-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6V4h6v2M6 7l1 13h10l1-13M10 10v6m4-6v6"/></symbol>
+    <symbol id="yone-canvas-link" viewBox="0 0 24 24"><path d="M9 6H7a4 4 0 0 0 0 8h2m6-4h2a4 4 0 0 1 0 8h-2M8 14l8-5"/></symbol>
+    <symbol id="yone-canvas-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="yone-canvas-map" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M6.5 8h5v3.5h-5zM13.5 13h4v3h-4z"/></symbol>
+    <symbol id="yone-canvas-arrange" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="yone-canvas-row" viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></symbol>
+    <symbol id="yone-canvas-column" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="7" rx="2"/><rect x="5" y="14" width="14" height="7" rx="2"/></symbol>
+  </svg>
+</body>
+</html>

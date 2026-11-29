@@ -1,6 +1,8 @@
 const I18N = {
   zh: {
     skip: "跳到个人信息",
+    navLabel: "站点导航",
+    practiceNav: "动效实验",
     navWork: "作品",
     navMotion: "影像",
     navStills: "静帧",
@@ -13,6 +15,7 @@ const I18N = {
     doorAbout: "关于",
     doorWork: "作品",
     doorSkills: "实践",
+    doorCanvas: "无限画布测试",
     doorContact: "联系",
     doorResume: "简历",
     doorVideo: "影像",
@@ -28,7 +31,7 @@ const I18N = {
     videoHint: "视频与时间轴",
     stills: "静帧",
     stillsHint: "界面与平面",
-    toResume: "看简历",
+    toResume: "查看简历",
     progressLabel: "浏览进度",
     roomLabel: "房间进度",
     roomClose: "回目录",
@@ -53,7 +56,8 @@ const I18N = {
     doorMicro: "微动效",
     doorScroll: "滚动",
     doorThinking: "设计思考",
-    doorYoucai: "有菜市场",
+    doorYoucai: "有菜市集",
+    doorPractice: "交互动效",
     doorDahuo: "搭伙",
     doorZhongda: "广电仲达数科",
     doorCombos: "Combos.fun",
@@ -88,6 +92,8 @@ const I18N = {
   },
   en: {
     skip: "Skip to about",
+    navLabel: "Site navigation",
+    practiceNav: "Motion studies",
     navWork: "Work",
     navMotion: "Motion",
     navStills: "Stills",
@@ -100,6 +106,7 @@ const I18N = {
     doorAbout: "About",
     doorWork: "Work",
     doorSkills: "Practice",
+    doorCanvas: "Infinite Canvas Test",
     doorContact: "Contact",
     doorResume: "Resume",
     doorVideo: "Motion",
@@ -115,7 +122,7 @@ const I18N = {
     videoHint: "Pictures that move",
     stills: "Stills",
     stillsHint: "Frames that stay",
-    toResume: "Resume",
+    toResume: "View résumé",
     progressLabel: "Reading progress",
     roomLabel: "Room progress",
     roomClose: "Index",
@@ -141,6 +148,7 @@ const I18N = {
     doorScroll: "Scroll",
     doorThinking: "Design thinking",
     doorYoucai: "Youcai Market",
+    doorPractice: "Motion studies",
     doorDahuo: "Dahuo",
     doorZhongda: "Zhongda Digital",
     doorCombos: "Combos.fun",
@@ -179,7 +187,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(pointer: fine)");
 
 const MARKS = {
-  signal: { fill: "#ff3d00", ink: "#e82f00" },
+  signal: { fill: "#ff3d00", ink: "var(--action-accent)" },
   cinder: { fill: "#ff2a1a", ink: "#d61c12" },
   moss: { fill: "#3f7a52", ink: "#245338" },
   lake: { fill: "#2f6aa3", ink: "#1c4a78" },
@@ -187,13 +195,22 @@ const MARKS = {
   ink: { fill: "#101010", ink: "#101010" }
 };
 
+let activeLang = (() => {
+  try {
+    return localStorage.getItem("yone-lang") === "zh" ? "zh" : "en";
+  } catch {
+    return "en";
+  }
+})();
+
 function currentLang() {
-  return localStorage.getItem("yone-lang") === "zh" ? "zh" : "en";
+  return activeLang;
 }
 
 function applyLang(next, afterTranslate) {
-  const t = I18N[next];
-  document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+  activeLang = next === "zh" ? "zh" : "en";
+  const t = I18N[activeLang];
+  document.documentElement.lang = activeLang === "en" ? "en" : "zh-CN";
   document.querySelectorAll("[data-i]").forEach((el) => {
     if (t[el.dataset.i]) el.textContent = t[el.dataset.i];
   });
@@ -201,19 +218,24 @@ function applyLang(next, afterTranslate) {
     const key = el.dataset.iAria;
     if (t[key]) el.setAttribute("aria-label", t[key]);
   });
+  document.querySelectorAll("[data-aria-en][data-aria-zh]").forEach((el) => {
+    el.setAttribute("aria-label", activeLang === "zh" ? el.dataset.ariaZh : el.dataset.ariaEn);
+  });
   document.querySelectorAll("img[data-alt-zh]").forEach(img => {
     img.dataset.altEn ??= img.alt;
-    img.alt = next === "zh" ? img.dataset.altZh : img.dataset.altEn;
+    img.alt = activeLang === "zh" ? img.dataset.altZh : img.dataset.altEn;
   });
   document.querySelectorAll("[data-zh]").forEach((el) => {
-    const copy = next === "en" ? (el.dataset.en || el.dataset.zh) : el.dataset.zh;
+    const copy = activeLang === "en" ? (el.dataset.en || el.dataset.zh) : el.dataset.zh;
     if (el.namespaceURI === "http://www.w3.org/2000/svg") el.textContent = copy;
     else el.innerHTML = copy;
   });
   document.querySelectorAll("[data-lang]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.lang === next));
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === activeLang));
   });
-  localStorage.setItem("yone-lang", next);
+  try {
+    localStorage.setItem("yone-lang", activeLang);
+  } catch {}
   afterTranslate?.();
   document.dispatchEvent(new Event("yone:lang"));
 }
@@ -222,17 +244,18 @@ function bindLang() {
   applyLang(currentLang());
   const switchLanguage = bindCoverNavResize() || applyLang;
   const coverBar = document.querySelector(".bar-cover");
-  const panels = [...document.querySelectorAll("main .home-panel")];
-  document.querySelectorAll("[data-lang]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (btn.dataset.lang === currentLang()) return;
-      const edge = coverBar?.getBoundingClientRect().bottom;
-      const landed = !document.body.classList.contains("is-chamber") &&
-        panels.find(panel => Math.abs(panel.getBoundingClientRect().top - edge) < 2);
-      switchLanguage(btn.dataset.lang);
-      // Earlier sections can change height when translated on a short screen.
-      if (landed) landed.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+  const panels = [...document.querySelectorAll('[data-page="home"] main > section[id]')];
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-lang]");
+    if (!btn) return;
+    const next = btn.dataset.lang === "zh" ? "zh" : "en";
+    if (next === currentLang()) return;
+    const edge = coverBar?.getBoundingClientRect().bottom;
+    const landed = !document.body.classList.contains("is-chamber") &&
+      panels.find(panel => Math.abs(panel.getBoundingClientRect().top - edge) < 2);
+    switchLanguage(next);
+    // Earlier sections can change height when translated on a short screen.
+    if (landed) landed.scrollIntoView({ block: "start", behavior: "instant" });
   });
 }
 
@@ -431,6 +454,7 @@ function bindRuler() {
   if (!ruler || !needle || !rail) return;
 
   const nav = document.querySelector(".jump");
+  const coverBar = nav?.closest(".bar-cover");
   const coverInk = bindCoverNavInk(nav);
   const jumps = nav ? [...nav.querySelectorAll("a[href^='#']")] : [];
   let marksHost = rail.querySelector(".ruler-marks");
@@ -450,6 +474,7 @@ function bindRuler() {
     marksHost.appendChild(mark);
     return { id, el, link, mark };
   }).filter(Boolean).sort((a, b) => a.el.offsetTop - b.el.offsetTop);
+  const work = chapters.find((item) => item.id === "work")?.el;
 
   let hot = null;
   let tick = null;
@@ -535,15 +560,20 @@ function bindRuler() {
 
   const spy = (progress) => {
     if (chapters.length) {
-      const line = window.scrollY + parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) + 12;
+      const edge = coverBar?.getBoundingClientRect().bottom ?? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar"));
+      const workBox = work?.getBoundingClientRect();
+      const darkWork = work?.dataset.theme === "dark";
+      coverBar?.classList.toggle("is-dark", Boolean(darkWork && !locked && workBox && workBox.top <= edge && workBox.bottom > edge));
+      if (locked) {
+        showChapter(chapters.find((item) => item.id === lockId));
+        return;
+      }
+      const line = edge + window.innerHeight * 0.28;
       let active = null;
       chapters.forEach((item) => {
-        if (item.el.getBoundingClientRect().top + window.scrollY <= line) active = item;
+        if (item.el.getBoundingClientRect().top <= line) active = item;
       });
-      const last = chapters[chapters.length - 1];
-      if (last && last.el.getBoundingClientRect().top < window.innerHeight * 0.62) {
-        active = last;
-      }
+      if (progress >= 0.999) active = chapters.at(-1);
       showChapter(active);
       return;
     }
@@ -660,7 +690,7 @@ function bindRuler() {
     const on = nav && nav.querySelector("a.is-on");
     placeJump(on);
   };
-  document.addEventListener("yone:lang", syncJump);
+  document.addEventListener("yone:lang", sync);
   if (coverInk) {
     const navResize = new ResizeObserver(syncJump);
     jumps.forEach((link) => navResize.observe(link));
@@ -732,6 +762,8 @@ function doorName(key) {
     about: t.doorAbout,
     work: t.doorWork,
     skills: t.doorSkills,
+    canvas: t.doorCanvas,
+    practice: t.doorPractice,
     contact: t.doorContact,
     resume: t.doorResume,
     video: t.doorVideo,
@@ -760,6 +792,7 @@ function doorKeyFromHref(href) {
   if (href.includes("stills.html")) return "stills";
   if (href.includes("thinking.html")) return "thinking";
   const hash = href.includes("#") ? href.slice(href.indexOf("#") + 1) : "";
+  if (hash === "canvas-test") return "canvas";
   if (hash === "about" || hash === "work" || hash === "skills" || hash === "contact") return hash;
   return "home";
 }
@@ -781,8 +814,8 @@ function scrollToId(id, behavior = "instant") {
   const target = document.getElementById(id);
   const destination = () => {
     if (!target || id === "top") return 0;
-    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 48;
-    return Math.max(0, target.getBoundingClientRect().top + scrollY - bar);
+    const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 48;
+    return Math.max(0, target.getBoundingClientRect().top + scrollY - scrollPadding);
   };
   window.scrollTo({ top: destination(), behavior });
   if (behavior !== "smooth") return;
@@ -1043,35 +1076,40 @@ function mountPigs(scope) {
   }
 }
 
-function watchInk(scope, scrollRoot = null) {
+function watchInk(scope, scrollRoot = null, drawn = new Set()) {
   const drawings = [...scope.querySelectorAll("svg[data-ink]")];
   if (!drawings.length || !("IntersectionObserver" in window)) return;
 
-  const drawingTimes = { cover: 1050, portrait: 790, pig: 600, mark: 410 };
-  const visible = new Set();
-  const startRatio = 0.22;
-  const exitRatio = 0.02;
-  const sync = () => {
-    if (doorBusy || document.documentElement.classList.contains("is-doored")) return;
-    const behindCase = !scrollRoot && document.body.classList.contains("is-chamber");
-    drawings.forEach((drawing) => {
-      drawing.classList.toggle("ink-drawing", visible.has(drawing) && !behindCase);
-    });
+  const drawingTimes = { cover: 760, portrait: 560, pig: 380, mark: 360 };
+  const pending = new Set();
+  const startRatio = 0.01;
+  const drawNow = (drawing) => {
+    drawing.classList.add("ink-drawing");
+    drawn.add(drawings.indexOf(drawing));
+    observer.unobserve(drawing);
+    pending.delete(drawing);
   };
-  const barHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 0;
+  const sync = () => {
+    if (doorBusy || document.documentElement.matches(".is-doored, .home-loading")) return;
+    if (!scrollRoot && document.body.classList.contains("is-chamber")) return;
+    for (const drawing of [...pending]) {
+      drawNow(drawing);
+    }
+  };
   const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting, intersectionRatio } of entries) {
-      if (isIntersecting && intersectionRatio >= startRatio) visible.add(target);
-      else if (!isIntersecting || intersectionRatio <= exitRatio) visible.delete(target);
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) pending.add(target);
+      else pending.delete(target);
     }
     sync();
   }, {
     root: scrollRoot,
-    rootMargin: scrollRoot ? "0px" : `-${barHeight}px 0px 0px`,
-    threshold: [exitRatio, startRatio]
+    rootMargin: scrollRoot ? "0px 0px 80px 0px" : "0px 0px 120px 0px",
+    threshold: startRatio
   });
 
-  for (const drawing of drawings) {
+  for (const [index, drawing] of drawings.entries()) {
+    if (drawn.has(index)) continue;
     const strokes = [...drawing.querySelectorAll("path")];
     const lengths = strokes.map((stroke) => Math.max(stroke.getTotalLength(), 16));
     const totalLength = lengths.reduce((sum, length) => sum + length, 0);
@@ -1088,12 +1126,16 @@ function watchInk(scope, scrollRoot = null) {
     drawing.style.setProperty("--ink-finish", `${elapsed}ms`);
     drawing.classList.add("ink-ready");
     observer.observe(drawing);
+    if (!scrollRoot && drawing.closest(".hero")) pending.add(drawing);
   }
+  requestAnimationFrame(sync);
 
   document.addEventListener("yone:revealed", sync);
+  document.addEventListener("yone:chamber", sync);
   return () => {
     observer.disconnect();
     document.removeEventListener("yone:revealed", sync);
+    document.removeEventListener("yone:chamber", sync);
   };
 }
 
@@ -1136,18 +1178,18 @@ function playDoor({ name, onCovered, skipIn }) {
     gsap.set(nameEl, { yPercent: 0, autoAlpha: 1 });
     if (onCovered) onCovered();
     document.documentElement.classList.remove("is-doored");
-    tl.to(nameEl, { yPercent: -18, autoAlpha: 0, duration: 0.28, ease: "power2.in" }, 0.12)
-      .to(curtain, { yPercent: -100, duration: 0.62 }, 0.18);
+    tl.to(nameEl, { yPercent: -16, autoAlpha: 0, duration: 0.2, ease: "power2.in" }, 0.08)
+      .to(curtain, { yPercent: -100, duration: 0.42 }, 0.14);
     return tl;
   }
 
   gsap.set(curtain, { yPercent: 100 });
-  gsap.set(nameEl, { yPercent: 28, autoAlpha: 0 });
-  tl.to(curtain, { yPercent: 0, duration: 0.62 })
-    .to(nameEl, { yPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power3.out" }, "-=0.22")
+  gsap.set(nameEl, { yPercent: 24, autoAlpha: 0 });
+  tl.to(curtain, { yPercent: 0, duration: 0.38 })
+    .to(nameEl, { yPercent: 0, autoAlpha: 1, duration: 0.24, ease: "power3.out" }, "-=0.14")
     .add(() => { if (onCovered) onCovered(); })
-    .to(nameEl, { yPercent: -18, autoAlpha: 0, duration: 0.28, ease: "power2.in" }, "+=0.36")
-    .to(curtain, { yPercent: -100, duration: 0.62 }, "-=0.08");
+    .to(nameEl, { yPercent: -16, autoAlpha: 0, duration: 0.2, ease: "power2.in" }, "+=0.18")
+    .to(curtain, { yPercent: -100, duration: 0.4 }, "-=0.06");
   return tl;
 }
 
@@ -1248,10 +1290,18 @@ function bindChamber() {
   if (!root || !pane) return;
   const bar = document.querySelector(".bar-cover");
   const background = [main, document.querySelector("footer.site"), document.querySelector(".skip")].filter(Boolean);
-  const entrances = [...document.querySelectorAll("a[data-chamber]")];
   const workTrack = document.getElementById("work-track");
+  const entrances = [...document.querySelectorAll("a[data-chamber]")].filter(link => !root.contains(link));
+  const caseNav = root.querySelector(".case-nav");
+  const caseNavToggle = root.querySelector(".case-nav-toggle");
+  const caseLinks = caseNav.querySelectorAll("a[data-chamber]");
+  const caseBranches = caseNav.querySelectorAll("[data-case-branch]");
+  const caseNavIsOpen = () => caseNavToggle.getAttribute("aria-expanded") === "true";
+  const setCaseNavOpen = open => caseNavToggle.setAttribute("aria-expanded", String(open));
+  caseNavToggle.addEventListener("click", () => setCaseNavOpen(!caseNavIsOpen()));
 
   const portrait = document.getElementById("case-portrait");
+  const drawnByCase = new Map();
   const templates = {};
   document.querySelectorAll("template[data-chamber]").forEach((tpl) => {
     templates[tpl.dataset.chamber] = tpl;
@@ -1275,9 +1325,10 @@ function bindChamber() {
     ruler.setRoom(progressOf(), true);
   };
 
-  const mount = (id, nextChapter) => {
+  const mount = (id, nextChapter, animateBranch) => {
     const tpl = templates[id];
     if (!tpl) return false;
+    const switching = Boolean(active);
     pane.dataset.editScope = `case-${id}`;
     stopInk?.();
     pane.innerHTML = "";
@@ -1297,15 +1348,25 @@ function bindChamber() {
     active = id;
     chapter = nextChapter;
     closing = false;
+    caseNav.toggleAttribute("data-animate-branch", animateBranch);
+    caseLinks.forEach(link => {
+      if (link.dataset.chamber === id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    caseBranches.forEach(branch => branch.toggleAttribute("data-current", branch.dataset.caseBranch === id));
+    setCaseNavOpen(false);
     pane.scrollTop = 0;
-    stopInk = watchInk(pane, pane);
+    // Case contents are cloned again each time the visitor opens the same case.
+    if (!drawnByCase.has(id)) drawnByCase.set(id, new Set());
+    stopInk = watchInk(pane, pane, drawnByCase.get(id));
     if (ruler) {
       ruler.lockTo(nextChapter);
       ruler.setRoom(0, true);
       requestAnimationFrame(() => ruler.setRoomBeats(pane));
     }
-    const closeBtn = root.querySelector(".chamber-close");
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    const focusTarget = switching ? pane.querySelector("#chamber-title") : root.querySelector(".chamber-close");
+    if (switching) focusTarget?.setAttribute("tabindex", "-1");
+    focusTarget?.focus({ preventScroll: true });
     document.dispatchEvent(new Event("yone:chamber"));
     return true;
   };
@@ -1326,6 +1387,7 @@ function bindChamber() {
     } else document.activeElement?.blur();
     root.hidden = true;
     root.setAttribute("aria-hidden", "true");
+    setCaseNavOpen(false);
     stopInk?.();
     stopInk = undefined;
     pane.innerHTML = "";
@@ -1355,18 +1417,16 @@ function bindChamber() {
       // Fragment traversal can reset focus and scroll after popstate has fired.
       const returnUrl = location.href;
       const returnY = lastY;
-      const returnWorkLeft = lastWorkLeft;
       const trigger = lastFocus;
       requestAnimationFrame(() => {
         if (active || location.href !== returnUrl) return;
-        if (workTrack) workTrack.scrollLeft = returnWorkLeft;
         window.scrollTo({ top: returnY, behavior: "instant" });
         trigger?.focus({ preventScroll: true });
       });
     }
   };
 
-  const open = (id, nextChapter, { trigger, instant = false } = {}) => {
+  const open = (id, nextChapter, { trigger, instant = false, animateBranch = false } = {}) => {
     if (!templates[id] || active === id) return;
     const route = `#${nextChapter}/${id}`;
     if (!active) {
@@ -1376,10 +1436,12 @@ function bindChamber() {
       lastWorkLeft = origin?.workLeft ?? workTrack?.scrollLeft ?? 0;
     }
     if (trigger) {
-      const origin = { entrance: entrances.indexOf(trigger), scrollY: lastY, workLeft: lastWorkLeft };
-      history.pushState({ yoneCase: id, origin }, "", route);
+      const origin = { entrance: entrances.indexOf(lastFocus), scrollY: lastY, workLeft: lastWorkLeft };
+      const previousDepth = history.state?.yoneCase === active ? (history.state.caseDepth ?? 1) : 0;
+      const caseDepth = active ? (previousDepth ? previousDepth + 1 : 0) : 1;
+      history.pushState({ yoneCase: id, origin, caseDepth }, "", route);
     }
-    const go = () => { if (location.hash === route) mount(id, nextChapter); };
+    const go = () => { if (location.hash === route) mount(id, nextChapter, animateBranch); };
     if (instant || doorBusy) go();
     else playDoor({ name: doorName(trigger?.dataset.door || id), onCovered: go });
   };
@@ -1390,7 +1452,8 @@ function bindChamber() {
     const route = location.hash;
     const go = () => {
       if (location.hash !== route || !active) return;
-      if (history.state?.yoneCase === active) history.back();
+      const caseDepth = history.state?.yoneCase === active ? (history.state.caseDepth ?? 1) : 0;
+      if (caseDepth) history.go(-caseDepth);
       else {
         history.replaceState(null, "", "#" + chapter);
         unmount({ direct: true });
@@ -1402,6 +1465,7 @@ function bindChamber() {
 
   document.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (caseNavIsOpen() && !e.target.closest(".case-nav, .case-nav-toggle")) setCaseNavOpen(false);
     const closer = e.target.closest(".chamber-close");
     if (closer) {
       e.preventDefault();
@@ -1409,29 +1473,47 @@ function bindChamber() {
       close(e.detail === 0);
       return;
     }
-    if (active) {
+    if (active && e.target.closest("[data-case-index]")) {
+      e.preventDefault();
+      history.pushState(null, "", "#work");
+      unmount({ direct: true });
+      return;
+    }
+    const trigger = e.target.closest("[data-chamber]");
+    const fromCaseNav = caseNav.contains(trigger);
+    if (active && !fromCaseNav) {
       const nav = e.target.closest("a[data-door]");
       if (nav && nav.closest(".bar-cover")) unmount();
       return;
     }
-    const trigger = e.target.closest("[data-chamber]");
     if (!trigger) return;
     const id = trigger.dataset.chamber;
     if (!templates[id]) return;
     e.preventDefault();
     e.stopPropagation();
-    open(id, trigger.dataset.chapter || "work", { trigger, instant: e.detail === 0 });
+    if (fromCaseNav && active === id && caseNavIsOpen()) {
+      setCaseNavOpen(false);
+      caseNavToggle.focus({ preventScroll: true });
+    }
+    open(id, trigger.dataset.chapter || "work", {
+      trigger,
+      instant: fromCaseNav || e.detail === 0,
+      animateBranch: fromCaseNav && e.detail > 0
+    });
   }, true);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && active) {
       e.preventDefault();
-      close(true);
+      if (caseNavIsOpen() && caseNavToggle.getClientRects().length) {
+        setCaseNavOpen(false);
+        caseNavToggle.focus({ preventScroll: true });
+      } else close(true);
       return;
     }
     if (active && e.key === "Tab" && !document.documentElement.hasAttribute("data-style-editing")) {
       const stops = [...root.querySelectorAll('a[href], button:enabled, input, [tabindex="0"]')]
-        .filter(element => element.tabIndex >= 0 && element.getClientRects().length);
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility === "visible");
       const first = stops[0], last = stops.at(-1);
       if ((e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
         e.preventDefault();
@@ -1509,7 +1591,9 @@ function bindCopy() {
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-copy]");
     if (!btn) return;
-    const value = btn.dataset.copy || "";
+    const contact = btn.querySelector("[data-copy-value]");
+    const value = (contact?.textContent ?? btn.dataset.copy).trim();
+    if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -1525,10 +1609,24 @@ function bindCopy() {
       field.addEventListener("keydown", event => {
         if (event.key === "Escape") { event.stopPropagation(); btn.focus(); }
       });
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch {}
+      if (!copied) return;
+      field.remove();
+      btn.focus({ preventScroll: true });
+    }
+    clearTimeout(feedbackTimers.get(btn));
+    if (contact) {
+      const status = btn.closest(".reach-row").querySelector("[data-copy-status]");
+      btn.setAttribute("data-copied", "");
+      status.textContent = I18N[currentLang()].copied;
+      feedbackTimers.set(btn, window.setTimeout(() => {
+        btn.removeAttribute("data-copied");
+        if (!status.parentElement.querySelector("[data-copied]")) status.textContent = "";
+      }, 1600));
       return;
     }
     const label = btn.querySelector("[data-i]") || btn.querySelector("span") || btn;
-    clearTimeout(feedbackTimers.get(btn));
     label.textContent = I18N[currentLang()].copied;
     feedbackTimers.set(btn, window.setTimeout(() => {
       const lang = currentLang();
@@ -1549,48 +1647,6 @@ function introInner() {
   });
 }
 
-function scrollHome() {
-  if (!hasGsap() || typeof ScrollTrigger === "undefined" || reduceMotion.matches) return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  const manifest = document.querySelector(".manifest");
-  if (manifest) {
-    const lines = manifest.querySelectorAll(".line");
-    // A sticky child keeps the entire reading sequence inside one scroll-snap area.
-    manifest.classList.add("is-sequenced");
-    gsap.set(lines, { opacity: 0.12 });
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: manifest,
-        start: () => "top " + getComputedStyle(document.documentElement).getPropertyValue("--bar").trim(),
-        end: "bottom bottom",
-        scrub: 0.65
-      }
-    });
-    lines.forEach((line, i) => {
-      tl.to(line, { opacity: 1, duration: 1 }, i * 0.85)
-        .to(line, { opacity: i === lines.length - 1 ? 1 : 0.14, duration: 1 }, i * 0.85 + 0.95);
-    });
-  }
-
-  ScrollTrigger.batch(".intro-copy p, .help li", {
-    start: "top 90%",
-    interval: 0.1,
-    batchMax: 4,
-    onEnter: (batch) => {
-      gsap.fromTo(batch, { y: 18, autoAlpha: 0 }, {
-        y: 0,
-        autoAlpha: 1,
-        duration: 0.65,
-        stagger: 0.06,
-        ease: "power3.out",
-        overwrite: true
-      });
-    }
-  });
-  document.addEventListener("yone:lang", () => ScrollTrigger.refresh());
-}
-
 mountPigs(document.body);
 bindPigFeedCounter();
 bindLang();
@@ -1607,7 +1663,9 @@ const page = document.body.dataset.page;
 if (page === "home") {
   bindIndexPreview();
   bindChamber();
-  scrollHome();
+  if (typeof ScrollTrigger !== "undefined") {
+    document.addEventListener("yone:lang", () => ScrollTrigger.refresh());
+  }
 } else {
   introInner();
   bindInnerRoom();
