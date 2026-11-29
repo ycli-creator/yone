@@ -2,10 +2,10 @@ const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Native scrolling owns touch and trackpad momentum. Paddles, keys and mouse
 // drags use the same measured snap positions, including the shorter last step.
-export function bindTrack(track, { change, interact, signal }) {
-  const items = [...track.children];
+export function bindTrack(track, { change, interact, signal, items = [...track.children], snapOnResize = true }) {
   const events = { signal };
   let offsets = [];
+  let maxScroll = 0;
   let selected = 0;
   let destination = null;
   let settleTimer;
@@ -13,10 +13,10 @@ export function bindTrack(track, { change, interact, signal }) {
   let suppressClickUntil = 0;
 
   function measure() {
-    const start = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
-    const end = track.scrollWidth - track.clientWidth;
-    offsets = items.map(item => Math.min(end, Math.max(0,
-      item.getBoundingClientRect().left - start + track.scrollLeft)));
+    const start = items[0]?.getBoundingClientRect().left ?? 0;
+    maxScroll = track.scrollWidth - track.clientWidth;
+    offsets = items.map(item => Math.min(maxScroll, Math.max(0,
+      item.getBoundingClientRect().left - start)));
   }
 
   function nearest() {
@@ -32,6 +32,7 @@ export function bindTrack(track, { change, interact, signal }) {
   }
 
   function go(index, instant = false) {
+    measure();
     const next = Math.min(items.length - 1, Math.max(0, index));
     destination = next;
     track.scrollTo({ left: offsets[next], behavior: instant || motion.matches ? "instant" : "smooth" });
@@ -46,7 +47,7 @@ export function bindTrack(track, { change, interact, signal }) {
   }
 
   function step(direction, instant = false) {
-    const base = offsets[destination ?? selected];
+    const base = destination === null ? track.scrollLeft : offsets[destination];
     const next = direction > 0
       ? offsets.findIndex(left => left > base + 1)
       : offsets.findLastIndex(left => left < base - 1);
@@ -115,8 +116,11 @@ export function bindTrack(track, { change, interact, signal }) {
   }, { capture: true, signal });
 
   function resize() {
-    measure();
-    go(selected, true);
+    if (snapOnResize) go(selected, true);
+    else {
+      measure();
+      settled();
+    }
   }
   const observer = new ResizeObserver(resize);
   observer.observe(track);
@@ -125,6 +129,12 @@ export function bindTrack(track, { change, interact, signal }) {
     clearTimeout(settleTimer);
   }, { once: true });
   measure();
-  return { go, step, get index() { return selected; }, get atStart() { return offsets[selected] <= 1; },
-    get atEnd() { return offsets[selected] >= offsets.at(-1) - 1; } };
+  return {
+    go,
+    step,
+    get index() { return selected; },
+    get maxScroll() { return maxScroll; },
+    get atStart() { return offsets[selected] <= 1; },
+    get atEnd() { return offsets[selected] >= offsets.at(-1) - 1; }
+  };
 }

@@ -431,7 +431,6 @@ function bindRuler() {
   if (!ruler || !needle || !rail) return;
 
   const nav = document.querySelector(".jump");
-  const coverBar = nav?.closest(".bar-cover");
   const coverInk = bindCoverNavInk(nav);
   const jumps = nav ? [...nav.querySelectorAll("a[href^='#']")] : [];
   let marksHost = rail.querySelector(".ruler-marks");
@@ -524,7 +523,6 @@ function bindRuler() {
   };
 
   const showChapter = (active) => {
-    coverBar?.classList.toggle("on-dark", active?.id === "work" && !document.body.classList.contains("is-chamber"));
     chapters.forEach((item) => {
       const on = item === active;
       item.mark.classList.toggle("is-on", on);
@@ -1251,6 +1249,7 @@ function bindChamber() {
   const bar = document.querySelector(".bar-cover");
   const background = [main, document.querySelector("footer.site"), document.querySelector(".skip")].filter(Boolean);
   const entrances = [...document.querySelectorAll("a[data-chamber]")];
+  const workTrack = document.getElementById("work-track");
 
   const portrait = document.getElementById("case-portrait");
   const templates = {};
@@ -1262,6 +1261,7 @@ function bindChamber() {
   let chapter = "";
   let lastFocus = null;
   let lastY = 0;
+  let lastWorkLeft = 0;
   let stopInk;
   let closing = false;
 
@@ -1345,6 +1345,7 @@ function bindChamber() {
       heading?.setAttribute("tabindex", "-1");
       heading?.focus({ preventScroll: true });
     } else {
+      if (workTrack) workTrack.scrollLeft = lastWorkLeft;
       window.scrollTo({ top: lastY, behavior: "instant" });
     }
     closing = false;
@@ -1354,9 +1355,11 @@ function bindChamber() {
       // Fragment traversal can reset focus and scroll after popstate has fired.
       const returnUrl = location.href;
       const returnY = lastY;
+      const returnWorkLeft = lastWorkLeft;
       const trigger = lastFocus;
       requestAnimationFrame(() => {
         if (active || location.href !== returnUrl) return;
+        if (workTrack) workTrack.scrollLeft = returnWorkLeft;
         window.scrollTo({ top: returnY, behavior: "instant" });
         trigger?.focus({ preventScroll: true });
       });
@@ -1370,9 +1373,10 @@ function bindChamber() {
       const origin = !trigger && history.state?.yoneCase === id ? history.state.origin : null;
       lastFocus = trigger || entrances[origin?.entrance] || null;
       lastY = origin?.scrollY ?? window.scrollY;
+      lastWorkLeft = origin?.workLeft ?? workTrack?.scrollLeft ?? 0;
     }
     if (trigger) {
-      const origin = { entrance: entrances.indexOf(trigger), scrollY: lastY };
+      const origin = { entrance: entrances.indexOf(trigger), scrollY: lastY, workLeft: lastWorkLeft };
       history.pushState({ yoneCase: id, origin }, "", route);
     }
     const go = () => { if (location.hash === route) mount(id, nextChapter); };

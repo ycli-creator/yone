@@ -1,0 +1,255 @@
+#work.folio {
+  --paper: var(--yone-color-paper, #f7f5f0);
+  --ink: var(--yone-color-ink, #141413);
+  --mute: var(--yone-color-muted, #5c5a54);
+  --gallery-gutter: var(--yone-responsive-margin, clamp(24px, 27.5vw - 152px, 200px));
+  --action-accent: var(--action-blue);
+  height: auto;
+  min-height: var(--section-height);
+  grid-template-rows: auto auto;
+  align-content: center;
+}
+
+#work .folio-head p { font-size: clamp(1rem, 0.94rem + 0.28vw, 1.15rem); }
+
+.work-rack { min-width: 0; }
+
+.work-rack .ui-button-outline {
+  --button-bg: transparent;
+  --button-hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  --button-text: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 17%, transparent);
+}
+
+/* The cord and its five prints share one scroll surface, so the pegs stay
+   attached when the gallery is dragged or the viewport changes size. */
+.work-track {
+  --print-min: 184px;
+  --print-gap: clamp(18px, 2.1vw, 34px);
+  --line-end: clamp(24px, 2.6vw, 44px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--line-end);
+  scrollbar-width: thin;
+  background: radial-gradient(ellipse at 50% 40%, #eee9dd 0%, transparent 72%);
+}
+
+.work-track:has(+ .work-controls:not([hidden])) { scrollbar-width: none; }
+
+.work-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--print-gap);
+  min-width: calc(5 * var(--print-min) + 4 * var(--print-gap) + 2 * var(--line-end));
+  padding: 20px var(--line-end) 8px;
+  isolation: isolate;
+}
+.work-line:has(> [data-hover-video-open]) { z-index: 2; }
+
+.work-cord {
+  position: absolute;
+  inset: 20px 0 auto;
+  width: 100%;
+  height: 72px;
+  filter: drop-shadow(0 2px 1px rgb(78 57 31 / 14%));
+  pointer-events: none;
+}
+
+.work-line::before,
+.work-line::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 27%, #d6c8ae, #917a57 51%, #574939 82%);
+  box-shadow: 0 2px 2px #53443342;
+  pointer-events: none;
+}
+.work-line::before { left: calc(.5% - 4px); top: 33px; }
+.work-line::after { right: calc(.5% - 4px); top: 23px; }
+
+.work-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-inline: clamp(20px, 2.6vw, 44px);
+}
+.work-controls[hidden],
+.work-controls button[hidden],
+[data-work-play="paused"] .work-pause-icon,
+[data-work-play="playing"] .work-play-icon { display: none; }
+
+/* Heights follow the sag of the cord at the centre of each print. */
+.work-item {
+  --pin-y: 32px;
+  --tilt: -4deg;
+  --peg-tilt: 5deg;
+  --period: 7.6s;
+  --phase: -3s;
+  min-width: 0;
+  padding-top: calc(var(--pin-y) + 5px);
+}
+.work-item:nth-of-type(2) { --pin-y: 47px; --tilt: 3deg; --peg-tilt: -6deg; --period: 8.7s; --phase: -6s; }
+.work-item:nth-of-type(3) { --pin-y: 50.5px; --tilt: -2deg; --peg-tilt: 3deg; --period: 7.2s; --phase: -1s; }
+.work-item:nth-of-type(4) { --pin-y: 43px; --tilt: 4deg; --peg-tilt: -5deg; --period: 9.3s; --phase: -4s; }
+.work-item:nth-of-type(5) { --pin-y: 25px; --tilt: -3deg; --peg-tilt: 6deg; --period: 8.1s; --phase: -7s; }
+
+.work-card {
+  position: relative;
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+.work-card:focus-visible { outline: none; }
+.work-card:focus-visible .work-print {
+  outline: 2px solid var(--action-accent);
+  outline-offset: 4px;
+}
+
+.work-print {
+  position: relative;
+  padding: clamp(7px, .65vw, 11px);
+  padding-bottom: clamp(18px, 1.55vw, 26px);
+  background: linear-gradient(115deg, #fffefa, #faf7ee);
+  box-shadow: inset 0 0 0 1px #7563451b, 1px 2px 2px #46351d26, 2px 10px 13px -7px #5c493e57;
+  transform-origin: 50% -5px;
+  transform: rotate(var(--tilt));
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+
+/* One wooden peg with a narrow metal spring straddles the cord and paper. */
+.work-print::before,
+.work-print::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(var(--peg-tilt));
+}
+.work-print::before {
+  top: -24px;
+  width: 13px;
+  height: 36px;
+  border-radius: 2px 2px 1px 1px;
+  background: repeating-linear-gradient(87deg, transparent 0 3px, #8f5c272b 3.5px 4px),
+    linear-gradient(90deg, #a97945, #e0bd85 16%, #d5b27b 65%, #ae814e 70%, #c69b63 82%);
+  box-shadow: inset 0 1px #f0d6a7, 1px 2px 2px #4e381e59;
+}
+.work-print::after {
+  top: -8px;
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(0deg, #655f56 0 1px, #c3bfb2 1px 2px, #90887a 2px 3px);
+  box-shadow: 0 1px 1px #594a39a1;
+}
+
+.work-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eee9e0;
+  box-shadow: 0 0 0 1px #44372412;
+  pointer-events: none;
+}
+.work-stage img { display: block; }
+.work-stage-cover { aspect-ratio: 16 / 9; }
+.work-stage-cover img { width: 100%; height: auto; }
+.work-stage-zhongda img {
+  position: absolute;
+  width: 280%;
+  max-width: none;
+  height: auto;
+  left: -124%;
+  top: 50%;
+  transform: translateY(-66%);
+}
+
+.work-stage-dahuo { background: linear-gradient(142deg, #ddd5ef, #b4a2d3); }
+.work-stage-love { background: linear-gradient(140deg, #f1d6d6, #ca8996); }
+.print-phone {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  height: 112%;
+  border-radius: 11% / 5%;
+  box-shadow: 2px 6px 10px #21150b30;
+}
+.print-phone-back { left: 51%; top: 18%; height: 98%; transform: rotate(5deg); }
+.print-phone-front { left: 11%; top: 6%; transform: rotate(-5deg); }
+.work-stage-dahuo .print-phone-back { left: 10%; top: 12%; transform: rotate(-6deg); }
+.work-stage-dahuo .print-phone-front { left: 46%; top: 5%; transform: rotate(4deg); }
+.work-stage-love .print-phone-front { left: 12%; top: 9%; }
+.work-stage-love .print-phone-back { left: 52%; top: -7%; }
+
+.work-body {
+  margin: 19px 0 0;
+  padding-inline: 2px;
+  text-align: start;
+}
+.work-body h3 {
+  margin: 0 0 5px;
+  font: 750 clamp(1.1rem, 1.4vw, 1.4rem)/1.18 "Cabinet Grotesk", var(--action-font);
+  letter-spacing: -.03em;
+}
+.work-body p {
+  margin: 0;
+  color: var(--mute);
+  font-size: .9375rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.work-video-toggle:not([hidden]) { margin-top: 8px; }
+.work-video-toggle[hidden],
+.work-video-toggle[aria-expanded="true"] .work-video-play,
+.work-video-toggle[aria-expanded="false"] .work-video-close { display: none; }
+
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  .work-body { opacity: 0; transition: opacity 140ms ease; }
+  .work-card:is(:hover, :focus-visible) .work-body,
+  .work-item:is([data-hover-video-open], :has(.work-video-toggle:focus-visible)) .work-body { opacity: 1; }
+  .work-line:has([data-hover-video-open]) .work-item:not([data-hover-video-open]) .work-body,
+  .work-line:not(:has([data-hover-video-open])):has(.work-card:hover) .work-card:not(:hover) .work-body { opacity: 0; }
+  .work-line:has([data-hover-video-open]) .work-item:not([data-hover-video-open]) .work-print,
+  .work-line:not(:has([data-hover-video-open])):has(.work-card:hover) .work-card:not(:hover) .work-print,
+  .work-line:not(:has(.work-card:hover, [data-hover-video-open])):has(.work-card:focus-visible) .work-card:not(:focus-visible) .work-print {
+    filter: blur(2.5px);
+    opacity: .55;
+  }
+  .work-item:not(:hover, :focus-within, [data-hover-video-open]) .work-video-toggle { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-print { animation: print-sway var(--period) ease-in-out var(--phase) infinite alternate paused; }
+  .work-track:not(.has-overflow) .work-card { animation: print-drift 10s ease-in-out -5s infinite alternate paused; }
+  .work-track.is-playing .work-print,
+  .work-track.is-playing:not(.has-overflow) .work-card { animation-play-state: running; }
+}
+@keyframes print-sway {
+  from { transform: rotate(calc(var(--tilt) - 1.6deg)); }
+  to { transform: rotate(calc(var(--tilt) + 1.6deg)); }
+}
+@keyframes print-drift {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(12px); }
+}
+
+@media (max-width: 620px) {
+  .work-track {
+    --print-min: clamp(194px, 65vw, 272px);
+    --line-end: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-print,
+  .work-body { transition: none; }
+}

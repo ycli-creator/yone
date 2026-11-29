@@ -1,0 +1,55 @@
+.hover-video-panel {
+  position: fixed;
+  z-index: 5;
+  border-radius: 4px;
+  background: #151412;
+  box-shadow: 0 0 0 1px rgb(42 33 22 / 18%), 0 12px 32px rgb(42 33 22 / 20%);
+}
+
+.hover-video-panel[hidden],
+.hover-video-fallback[hidden] { display: none; }
+
+.hover-video-panel video {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.hover-video-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: #151412;
+  color: #fff;
+  text-underline-offset: .2em;
+}
+
+@media (any-hover: hover) {
+  :where([data-hover-video-trigger]) { position: relative; }
+  :where([data-hover-video-trigger])::after {
+    content: "";
+    position: absolute;
+    inset: -12px -10px;
+  }
+
+  /* Extend the panel's hit area and bridge the space back to the trigger. */
+  .hover-video-panel::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+  .hover-video-panel[data-side="right"]::before { left: calc(-1 * var(--hover-video-gap)); }
+  .hover-video-panel[data-side="left"]::before { right: calc(-1 * var(--hover-video-gap)); }
+  .hover-video-panel[data-side="above"]::before { bottom: calc(-1 * var(--hover-video-gap)); }
+  .hover-video-panel[data-side="below"]::before { top: calc(-1 * var(--hover-video-gap)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-video-panel:not([hidden]) { animation: hover-video-in 140ms ease-out both; }
+  @keyframes hover-video-in { from { opacity: 0; } }
+}
