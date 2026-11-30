@@ -1,6 +1,6 @@
 const I18N = {
   zh: {
-    skip: "跳到个人信息",
+    skip: "跳到主要内容",
     navLabel: "站点导航",
     practiceNav: "动效实验",
     navWork: "作品",
@@ -91,7 +91,7 @@ const I18N = {
     sk4d: "系统、状态、边界"
   },
   en: {
-    skip: "Skip to about",
+    skip: "Skip to main content",
     navLabel: "Site navigation",
     practiceNav: "Motion studies",
     navWork: "Work",
@@ -1172,6 +1172,7 @@ function playDoor({ name, onCovered, skipIn }) {
       document.dispatchEvent(new Event("yone:revealed"));
     }
   });
+  if (matchMedia("(max-width: 700px)").matches) tl.timeScale(1.5);
 
   if (skipIn) {
     gsap.set(curtain, { yPercent: 0 });
@@ -1328,7 +1329,6 @@ function bindChamber() {
   const mount = (id, nextChapter, animateBranch) => {
     const tpl = templates[id];
     if (!tpl) return false;
-    const switching = Boolean(active);
     pane.dataset.editScope = `case-${id}`;
     stopInk?.();
     pane.innerHTML = "";
@@ -1364,8 +1364,8 @@ function bindChamber() {
       ruler.setRoom(0, true);
       requestAnimationFrame(() => ruler.setRoomBeats(pane));
     }
-    const focusTarget = switching ? pane.querySelector("#chamber-title") : root.querySelector(".chamber-close");
-    if (switching) focusTarget?.setAttribute("tabindex", "-1");
+    const focusTarget = pane.querySelector("#chamber-title");
+    focusTarget?.setAttribute("tabindex", "-1");
     focusTarget?.focus({ preventScroll: true });
     document.dispatchEvent(new Event("yone:chamber"));
     return true;

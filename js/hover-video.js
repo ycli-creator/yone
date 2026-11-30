@@ -1,4 +1,4 @@
-const hover = matchMedia("(any-hover: hover)");
+const hover = matchMedia("(min-width: 701px) and (any-hover: hover)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const closeDelay = 400;
 const edge = 20;
@@ -18,12 +18,12 @@ function canOpen({ root }) {
     !document.documentElement.hasAttribute("data-style-picking");
 }
 
-function positionPanel({ trigger, panel, ratio }) {
+function positionPanel({ trigger, toggle, panel, ratio }) {
   const { clientWidth, clientHeight } = document.documentElement;
   const headerBottom = document.querySelector(".bar-cover")?.getBoundingClientRect().bottom ?? 0;
   const top = Math.max(edge, headerBottom + 12);
   const bottom = clientHeight - edge;
-  const anchor = trigger.getBoundingClientRect();
+  const anchor = (clientWidth < 701 ? toggle : trigger).getBoundingClientRect();
   if (bottom <= top || anchor.bottom <= Math.max(0, headerBottom) || anchor.top >= clientHeight ||
       anchor.right <= 0 || anchor.left >= clientWidth) return false;
 
@@ -144,6 +144,12 @@ function mountHoverVideos() {
 }
 
 mountHoverVideos();
+hover.addEventListener("change", () => {
+  if (active && !active.manual && !hover.matches) close();
+});
+reducedMotion.addEventListener("change", () => {
+  if (active && !active.manual && reducedMotion.matches) active.video.pause();
+});
 window.addEventListener("scroll", queueLayout, { capture: true, passive: true });
 window.addEventListener("resize", queueLayout);
 document.addEventListener("yone:lang", queueLayout);

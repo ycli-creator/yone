@@ -599,16 +599,43 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
   .dt-principles { grid-template-columns: 1fr; gap: 22px; }
   .dt-principle-list article { grid-template-columns: 34px 1fr; gap: 14px; }
   .dt-principle-list p { grid-column: 2; }
+  .lab { padding-block-start: 24px; }
   .lab-head { grid-template-columns: 1fr; gap: 14px; }
+  .lab-head { margin-block-end: 24px; }
   .touch-note { justify-self: start; }
-  .lab-body { grid-template-columns: 1fr; gap: 28px; }
+  .lab-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .lab-control { gap: 10px; }
+  input[type="range"] { height: 44px; }
   .lab-stage { height: 380px; }
+  #radius-lab { --radius-preview-height: 100px; }
+  .radius-stage {
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    height: var(--radius-preview-height);
+    padding: 12px;
+  }
+  .radius-sample {
+    max-inline-size: var(--radius-preview-limit, 100%);
+    padding-inline: 12px;
+    gap: 8px;
+  }
   .font-switch { margin: 0 0 18px; }
   .button-preview-bar { align-items: flex-start; flex-direction: column; gap: 12px; }
   .state-stage { height: 520px; }
   .interaction-shelf > header { grid-template-columns: 1fr; gap: 10px; }
   .type-stage h4 { font-size: 42px; }
   .viewport-shell { height: 500px; padding: 18px 0; }
+}
+
+@media (max-width: 860px) and (min-height: 540px) {
+  .radius-stage {
+    position: sticky;
+    inset-block-start: var(--dt-header-size);
+    z-index: 2;
+  }
+  #radius-lab .range-row :is(input, button) {
+    scroll-margin-block-start: calc(var(--radius-preview-height) + 12px);
+  }
 }
 
 @media (max-width: 560px) {

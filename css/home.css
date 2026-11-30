@@ -84,7 +84,7 @@
   align-content: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 701px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :root:has(body[data-page="home"]):not([data-style-editing], :has(body.is-chamber)) {
     scroll-snap-type: y proximity;
   }
@@ -976,7 +976,10 @@
 }
 
 @media (max-width: 860px) {
-  [data-page="home"] { --home-block-padding: clamp(24px, 5dvh, 48px); }
+  [data-page="home"] {
+    --section-height: calc(100svh - var(--bar));
+    --home-block-padding: clamp(24px, 5svh, 48px);
+  }
   [data-page="home"] .hero-stage {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1001,6 +1004,12 @@
   .about-facts {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+@media (max-width: 700px), (hover: none) {
+  .work-track:not(.is-playing, .is-dragging) { scroll-snap-type: x proximity; }
+  .work-item { scroll-snap-align: start; }
+  .work-controls { justify-content: center; }
 }
 
 @media (max-width: 680px) {

@@ -1,4 +1,4 @@
-import { placeFoodSpot } from "./pig-food-spot.js?v=20261123-pig-food";
+import { placeFoodSpot } from "./pig-food-spot.js?v=20261130-h5";
 
 const foods = {
   apple: {

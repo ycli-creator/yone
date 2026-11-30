@@ -112,6 +112,29 @@
   }
 }
 
+@media (max-width: 620px) {
+  [data-room="work"] .chamber-scroll > .page-inner {
+    padding-block-start: clamp(28px, 5svh, 42px);
+  }
+  [data-room="work"] .case-head .lead {
+    grid-column: 1 / -1;
+    margin-block-start: 14px;
+    font-size: 1.0625rem;
+  }
+  [data-room="work"] .case-meta {
+    grid-area: 3 / 1;
+    margin-block-start: 20px;
+  }
+  [data-room="work"] .case-meta div { padding: 10px 0; }
+  [data-room="work"] .case-scene {
+    grid-area: 3 / 2;
+    width: clamp(76px, 25vw, 132px);
+    margin-block-start: 20px;
+  }
+  [data-room="work"] .case-pig .pig-button { grid-template-columns: minmax(0, 1fr); }
+  [data-room="work"] .case-pig .pig-invite { justify-self: start; white-space: nowrap; }
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .case-nav[data-animate-branch] .case-nav-tree [data-current] { transition: stroke-dashoffset 280ms var(--ease); }
 }

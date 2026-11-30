@@ -75,6 +75,7 @@ function bindRadiusLab() {
     sample.style.borderRadius = `${value}px`;
     sample.style.height = `${height}px`;
     sample.style.width = `${width}px`;
+    sample.style.setProperty("--radius-preview-limit", `${width / Number(widthRange.max) * 100}%`);
     output.textContent = `${value} px`;
     $("[data-radius-height-output]").textContent = `${height} px`;
     $("[data-radius-width-output]").textContent = `${width} px`;

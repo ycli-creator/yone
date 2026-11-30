@@ -13,9 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=20261129-highlight" />
   <link rel="stylesheet" href="css/galleries.css?v=20261127-refactor" />
-  <link rel="stylesheet" href="css/home.css?v=20261129-hover-video" />
-  <link rel="stylesheet" href="css/hover-video.css?v=20261129" />
-  <link rel="stylesheet" href="css/portfolio-pages.css?v=20261129-case-alignment" />
+  <link rel="stylesheet" href="css/home.css?v=20261130-h5" />
+  <link rel="stylesheet" href="css/hover-video.css?v=20261130-h5" />
+  <link rel="stylesheet" href="css/portfolio-pages.css?v=20261130-h5" />
   <script src="js/mark.js?v=20261127-refactor"></script>
   <script>
     document.documentElement.classList.add("ink-opening");
@@ -60,7 +60,7 @@
       <span class="home-entry-ink">Yone.</span>
     </div>
   </div>
-  <a class="skip" href="#about" data-i="skip">Skip to about</a>
+  <a class="skip" href="#main-content" data-i="skip">Skip to main content</a>
   <aside class="ruler" data-ruler="page" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i-aria="progressLabel" aria-label="浏览进度">
     <div class="ruler-rail"></div>
     <div class="ruler-needle">
@@ -100,7 +100,7 @@
     </div>
   </header>
 
-  <main class="home-main">
+  <main class="home-main" id="main-content" tabindex="-1">
     <section class="hero home-panel" id="top" aria-labelledby="cover-title" data-pig-food-area="apple">
       <div class="home-container hero-inner">
         <div class="hero-stage">
@@ -270,6 +270,7 @@
               </button>
               <div class="hover-video-panel" id="youcai-video" data-hover-video-panel data-edit-ignore hidden>
                 <video controls playsinline muted preload="none" width="1920" height="1080"
+                  aria-label="Youcai Market project video" data-aria-en="Youcai Market project video" data-aria-zh="有菜市集宣传片"
                   src="media/projects/yourchoice-promo.mp4" poster="img/projects/highlights/youcai-cover.webp?v=20261129-2"
                   aria-label="Youcai Market promotional video" data-aria-en="Youcai Market promotional video" data-aria-zh="有菜市集宣传视频"></video>
                 <a class="hover-video-fallback" data-hover-video-fallback href="media/projects/yourchoice-promo.mp4" target="_blank" rel="noopener" hidden>
@@ -1186,11 +1187,11 @@
 
   <script src="js/vendor/gsap.min.js?v=3.13.0"></script>
   <script src="js/vendor/ScrollTrigger.min.js?v=3.13.0"></script>
-  <script src="js/site.js?v=20261129-case-nav"></script>
-  <script type="module" src="js/galleries.js?v=20261129-hover-video"></script>
-  <script type="module" src="js/hover-video.js?v=20261129"></script>
+  <script src="js/site.js?v=20261130-h5"></script>
+  <script type="module" src="js/galleries.js?v=20261130-h5"></script>
+  <script type="module" src="js/hover-video.js?v=20261130-h5"></script>
   <script type="module" src="js/style-editor.js?v=20261129-height"></script>
-  <script type="module" src="js/pig-food.js?v=20261123-pig-food"></script>
+  <script type="module" src="js/pig-food.js?v=20261130-h5"></script>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" data-edit-ignore style="position:absolute">
     <!-- MingCute Core Regular 3.1.0, Apache-2.0. See img/icons/LICENSE. -->
     <symbol id="yone-ui-arrow-right" viewBox="0 0 24 24">

@@ -2,6 +2,7 @@ const size = 56;
 const copy = "h1, h2, h3, h4, h5, h6, p";
 const occupied = [
   copy, "a, button:not(.pig-food-spot), input, select, textarea, label, img, svg:not(.pig-food-line), video, figure, dl",
+  ".work-track, .work-controls",
   ".hero-scene, .folio-scene, .case-scene, .cv-who, .cv-sec, .lab, .poster, .film, .studio-card, .promo-stage, .practice-module"
 ].join(", ");
 

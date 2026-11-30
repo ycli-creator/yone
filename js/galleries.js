@@ -18,8 +18,9 @@ function bindWorkTrack(track) {
   const previous = controls.querySelector("[data-work-prev]");
   const next = controls.querySelector("[data-work-next]");
   const toggle = controls.querySelector("[data-work-play]");
+  const compact = matchMedia("(max-width: 700px), (hover: none)");
   const pixelsPerSecond = 14;
-  let playing = true;
+  let playPreference;
   let visible = false;
   let hovered = false;
   let frame = 0;
@@ -42,6 +43,7 @@ function bindWorkTrack(track) {
 
   function syncPlayback() {
     const overflows = end > 1;
+    const playing = playPreference ?? !compact.matches;
     track.classList.toggle("has-overflow", overflows);
     controls.hidden = !overflows && motion.matches;
     previous.hidden = next.hidden = !overflows;
@@ -63,7 +65,7 @@ function bindWorkTrack(track) {
   }
 
   function pause() {
-    playing = false;
+    playPreference = false;
     syncPlayback();
   }
 
@@ -87,7 +89,7 @@ function bindWorkTrack(track) {
   previous.addEventListener("click", event => rail.step(-1, event.detail === 0));
   next.addEventListener("click", event => rail.step(1, event.detail === 0));
   toggle.addEventListener("click", () => {
-    playing = !playing;
+    playPreference = !(playPreference ?? !compact.matches);
     syncPlayback();
   });
   for (const card of cards) {
@@ -126,6 +128,7 @@ function bindWorkTrack(track) {
   document.addEventListener("yone:style-mode", syncPlayback);
   document.addEventListener("yone:lang", syncPlayback);
   motion.addEventListener("change", syncPlayback);
+  compact.addEventListener("change", syncPlayback);
 }
 
 function bindHighlights(root) {

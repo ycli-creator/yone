@@ -29,7 +29,7 @@
   text-underline-offset: .2em;
 }
 
-@media (any-hover: hover) {
+@media (min-width: 701px) and (any-hover: hover) {
   :where([data-hover-video-trigger]) { position: relative; }
   :where([data-hover-video-trigger])::after {
     content: "";
